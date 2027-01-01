@@ -1,0 +1,801 @@
+{
+    "site_url": "https://kirinonakar.github.io/github_pages/",
+    "entry_language": "en",
+    "languages": [
+        {
+            "code": "en",
+            "html_lang": "en",
+            "og_locale": "en_US",
+            "label": "English",
+            "dir": "",
+            "match": [
+                "en"
+            ]
+        },
+        {
+            "code": "ko",
+            "html_lang": "ko",
+            "og_locale": "ko_KR",
+            "label": "한국어",
+            "dir": "ko",
+            "match": [
+                "ko"
+            ]
+        },
+        {
+            "code": "ja",
+            "html_lang": "ja",
+            "og_locale": "ja_JP",
+            "label": "日本語",
+            "dir": "ja",
+            "match": [
+                "ja"
+            ]
+        },
+        {
+            "code": "zh-CN",
+            "html_lang": "zh-CN",
+            "og_locale": "zh_CN",
+            "label": "中文",
+            "dir": "zh-CN",
+            "match": [
+                "zh"
+            ]
+        }
+    ],
+    "pages": [
+        {
+            "id": "dark",
+            "variant": "dark",
+            "template": "templates/index.html",
+            "file": "index.html"
+        },
+        {
+            "id": "light",
+            "variant": "light",
+            "template": "templates/light.html",
+            "file": "index_light.html"
+        },
+        {
+            "id": "alt",
+            "variant": "alt",
+            "template": "templates/alt.html",
+            "file": "index_alt.html"
+        }
+    ],
+    "alt": {
+        "cat_order": [
+            "viewer",
+            "ai",
+            "vision",
+            "calc",
+            "game",
+            "system"
+        ],
+        "flagship": [
+            {
+                "id": "uviewer",
+                "repo": "Uviewer",
+                "shot": "Uviewer/Assets/screenshot.jpg",
+                "icon": "Uviewer/Assets/Uviewer2.png",
+                "lang_icon": "dotnet/3a9d6e",
+                "top": "C# · WinUI 3",
+                "stars": 19,
+                "badge": "★ Flagship · Viewer",
+                "gallery": "https://raw.githubusercontent.com/kirinonakar/Uviewer/main/Uviewer/Assets/screenshot.jpg"
+            },
+            {
+                "id": "txtaieditor",
+                "repo": "TxtAIEditor",
+                "shot": "screenshot.png",
+                "icon": "TxtAIEditor/Assets/TxtAIEditor.png",
+                "lang_icon": "dotnet/3a9d6e",
+                "top": "C# · .NET 10",
+                "stars": 16,
+                "badge": "★ Flagship · AI Editor",
+                "gallery": "https://raw.githubusercontent.com/kirinonakar/TxtAIEditor/main/TxtAIEditor/Assets/TxtAIEditor.png"
+            },
+            {
+                "id": "uviewer_android",
+                "repo": "Uviewer_android",
+                "shot": "assets/screenshot1.jpg",
+                "shot_class": "f-shot--contain",
+                "icon": null,
+                "lang_icon": "kotlin/7b68d4",
+                "top": "Kotlin · Compose",
+                "stars": 1,
+                "badge": "★ Flagship · Android",
+                "gallery": "https://raw.githubusercontent.com/kirinonakar/Uviewer_android/main/assets/screenshot3.jpg"
+            },
+            {
+                "id": "symvacas",
+                "repo": "symvacas",
+                "shot": "screenshot.png",
+                "icon": "web/app-icon.png",
+                "lang_icon": "python/4a8fc0",
+                "top": "SymPy · Kotlin · Web",
+                "stars": 10,
+                "badge": "★ Flagship · CAS",
+                "web": "https://kirinonakar.github.io/symvacas/"
+            }
+        ],
+        "gallery": [
+            {
+                "id": "uviewer",
+                "repo": "Uviewer",
+                "shot": "Uviewer/Assets/screenshot.jpg",
+                "icon": "Uviewer/Assets/Uviewer2.png"
+            },
+            {
+                "id": "txtaieditor",
+                "repo": "TxtAIEditor",
+                "shot": "screenshot.png",
+                "icon": "TxtAIEditor/Assets/TxtAIEditor.png"
+            },
+            {
+                "id": "pdf_simple_editor",
+                "repo": "PDF_simple_edit",
+                "shot": "screenshot.png",
+                "mono": "P"
+            },
+            {
+                "id": "archiverclick",
+                "repo": "ArchiveRclick",
+                "shot": "screenshot.png",
+                "mono": "A"
+            },
+            {
+                "id": "aimediaworker",
+                "repo": "AIMediaWorker",
+                "shot": "screenshot.png",
+                "icon": "AIMediaWorker/Assets/app.png"
+            },
+            {
+                "id": "novelgen",
+                "repo": "Novelgen",
+                "shot": "screenshot.png",
+                "icon": "src-tauri/icons/icon.png"
+            },
+            {
+                "id": "symvacas",
+                "repo": "symvacas",
+                "shot": "screenshot.png",
+                "icon": "web/app-icon.png"
+            },
+            {
+                "id": "wintarotai",
+                "repo": "WintarotAI",
+                "shot": "screenshot.png",
+                "icon": "app.png"
+            },
+            {
+                "id": "three_kingdoms",
+                "repo": "Three_kingdoms",
+                "shot": "screenshot01.jpg",
+                "mono": "三"
+            }
+        ],
+        "apps": [
+            {
+                "id": "investment_dashboard",
+                "href": "invest_dashboard.html",
+                "badge": "featured",
+                "tag_suffix": "ui.financial_analysis",
+                "tech": "LOCAL",
+                "cta": "launch_terminal",
+                "wide": true
+            },
+            {
+                "id": "economic_dashboard",
+                "href": "https://react-portfolio-7td.pages.dev/",
+                "badge": "featured",
+                "tech": "React",
+                "cta": "launch_app",
+                "external": true,
+                "style": "--a: rgba(74, 184, 212, .24)"
+            },
+            {
+                "id": "portfolio_backtester",
+                "href": "https://react-backtester.pages.dev/",
+                "badge": "new",
+                "tech": "React",
+                "cta": "launch_app",
+                "external": true,
+                "style": "--a: rgba(123, 104, 212, .24)"
+            },
+            {
+                "id": "fire_simulator",
+                "href": "fire_simulator.html",
+                "badge": "tool",
+                "tech": "React",
+                "cta": "launch_app",
+                "style": "--a: rgba(94, 196, 142, .22)"
+            },
+            {
+                "id": "symvacas",
+                "href": "https://kirinonakar.github.io/symvacas/",
+                "badge": "new",
+                "tech": "WASM",
+                "cta": "launch_app",
+                "external": true,
+                "style": "--a: rgba(224, 178, 90, .24)"
+            },
+            {
+                "id": "solar_system",
+                "href": "solar_system.html",
+                "badge": "tool",
+                "tech": "Three.js",
+                "cta": "launch_app",
+                "style": "--a: rgba(74, 143, 192, .24)"
+            },
+            {
+                "id": "gargantua",
+                "href": "gargantua.html",
+                "badge": "new",
+                "tech": "WebGL",
+                "cta": "launch_app",
+                "style": "--a: rgba(126, 96, 212, .24)"
+            },
+            {
+                "id": "chess",
+                "href": "chess.html",
+                "badge": "game",
+                "tech": "JavaScript",
+                "cta": "launch_app",
+                "style": "--a: rgba(192, 104, 74, .22)"
+            },
+            {
+                "id": "reversi",
+                "href": "reversi.html",
+                "badge": "game",
+                "tech": "JavaScript",
+                "cta": "launch_app",
+                "style": "--a: rgba(104, 148, 212, .22)"
+            },
+            {
+                "id": "gomoku",
+                "href": "omok.html",
+                "badge": "game",
+                "tech": "JavaScript",
+                "cta": "launch_app",
+                "style": "--a: rgba(212, 176, 96, .22)"
+            },
+            {
+                "id": "three_kingdoms",
+                "href": "https://kirinonakar.github.io/Three_kingdoms/",
+                "badge": "game",
+                "tech": "JavaScript",
+                "cta": "launch_app",
+                "external": true,
+                "style": "--a: rgba(224, 178, 90, .22)"
+            },
+            {
+                "id": "invest_archive",
+                "href": "invest/summary.html",
+                "badge": "research",
+                "tech": "HTML",
+                "cta": "open_archive",
+                "style": "--a: rgba(143, 212, 192, .2); grid-column: 1 / -1"
+            }
+        ],
+        "repos": [
+            {
+                "id": "uviewer",
+                "cat": "viewer",
+                "repo": "Uviewer",
+                "lang": "csharp",
+                "stars": 19,
+                "shot": "Uviewer/Assets/screenshot.jpg",
+                "icon": "Uviewer/Assets/Uviewer2.png"
+            },
+            {
+                "id": "txtaieditor",
+                "cat": "viewer",
+                "repo": "TxtAIEditor",
+                "lang": "csharp",
+                "stars": 16,
+                "shot": "screenshot.png",
+                "icon": "TxtAIEditor/Assets/TxtAIEditor.png"
+            },
+            {
+                "id": "uviewer_android",
+                "cat": "viewer",
+                "repo": "Uviewer_android",
+                "lang": "kotlin",
+                "stars": 1,
+                "shot": "assets/screenshot1.jpg",
+                "portrait": true
+            },
+            {
+                "id": "pdf_simple_editor",
+                "cat": "viewer",
+                "repo": "PDF_simple_edit",
+                "lang": "csharp",
+                "stars": 5,
+                "shot": "screenshot.png",
+                "icon": "Assets/pdf_edit.png"
+            },
+            {
+                "id": "novelgen",
+                "cat": "ai",
+                "repo": "Novelgen",
+                "lang": "typescript",
+                "stars": 40,
+                "shot": "screenshot.png",
+                "icon": "src-tauri/icons/icon.png"
+            },
+            {
+                "id": "ocr_translator",
+                "cat": "ai",
+                "repo": "ocr_trans",
+                "lang": "rust",
+                "stars": 23,
+                "shot": "screenshot1.png"
+            },
+            {
+                "id": "ocr_rs",
+                "cat": "ai",
+                "repo": "ocr-rs",
+                "lang": "rust",
+                "stars": 1,
+                "shot": "screenshot.png",
+                "icon": "app.png"
+            },
+            {
+                "id": "rseeklite",
+                "cat": "ai",
+                "repo": "RSeekLite",
+                "lang": "rust",
+                "stars": 1,
+                "shot": "screenshot.png",
+                "icon": "app.png"
+            },
+            {
+                "id": "rdocs2md",
+                "cat": "ai",
+                "repo": "rdocs2md",
+                "lang": "rust",
+                "stars": 1,
+                "shot": null,
+                "icon": "app.png"
+            },
+            {
+                "id": "ai_translator",
+                "cat": "ai",
+                "repo": "AItranslator",
+                "lang": "typescript",
+                "stars": 15,
+                "shot": "screenshot.png"
+            },
+            {
+                "id": "aimediaworker",
+                "cat": "ai",
+                "repo": "AIMediaWorker",
+                "lang": "csharp",
+                "stars": 3,
+                "shot": "screenshot.png",
+                "icon": "AIMediaWorker/Assets/app.png"
+            },
+            {
+                "id": "wintarotai",
+                "cat": "ai",
+                "repo": "WintarotAI",
+                "lang": "typescript",
+                "stars": 1,
+                "shot": "screenshot.png",
+                "icon": "app.png"
+            },
+            {
+                "id": "llm_translator",
+                "cat": "ai",
+                "repo": "python_llm_translator",
+                "lang": "python",
+                "stars": 2,
+                "shot": "screenshot.png"
+            },
+            {
+                "id": "python_novel",
+                "cat": "ai",
+                "repo": "Python_novel",
+                "lang": "python",
+                "stars": 2,
+                "shot": "screenshot.png"
+            },
+            {
+                "id": "imageworker",
+                "cat": "vision",
+                "repo": "ImageWorker",
+                "lang": "rust",
+                "stars": 1,
+                "shot": "screenshot.png",
+                "icon": "app.png"
+            },
+            {
+                "id": "rust_upscaler",
+                "cat": "vision",
+                "repo": "rust_upscaler",
+                "lang": "rust",
+                "stars": 7,
+                "shot": "screenshot.png"
+            },
+            {
+                "id": "rmbg",
+                "cat": "vision",
+                "repo": "rust_rmbg",
+                "lang": "rust",
+                "stars": 2,
+                "shot": "screenshot.png"
+            },
+            {
+                "id": "python_upscaler",
+                "cat": "vision",
+                "repo": "Python_upscaler",
+                "lang": "python",
+                "stars": 2,
+                "shot": "screenshot.png"
+            },
+            {
+                "id": "python_onnx",
+                "cat": "vision",
+                "repo": "Python_onnx",
+                "lang": "python",
+                "stars": 1,
+                "shot": null
+            },
+            {
+                "id": "rust_bmp",
+                "cat": "vision",
+                "repo": "rust_bmp",
+                "lang": "rust",
+                "stars": 1,
+                "shot": "screenshot1.png"
+            },
+            {
+                "id": "symvacas",
+                "cat": "calc",
+                "repo": "symvacas",
+                "lang": "python",
+                "stars": 10,
+                "shot": "screenshot.png",
+                "portrait": true,
+                "icon": "web/app-icon.png",
+                "home": "https://kirinonakar.github.io/symvacas/"
+            },
+            {
+                "id": "python_ppa",
+                "cat": "calc",
+                "repo": "Python_PPA",
+                "lang": "python",
+                "stars": 3,
+                "shot": "screenshot1.png"
+            },
+            {
+                "id": "three_kingdoms",
+                "cat": "game",
+                "repo": "Three_kingdoms",
+                "lang": "javascript",
+                "stars": 1,
+                "shot": "screenshot01.jpg",
+                "home": "https://kirinonakar.github.io/Three_kingdoms/"
+            },
+            {
+                "id": "jasofixer",
+                "cat": "system",
+                "repo": "JasoFixer",
+                "lang": "cpp",
+                "stars": 11,
+                "shot": "screenshot.png"
+            },
+            {
+                "id": "gputray",
+                "cat": "system",
+                "repo": "GPUtray",
+                "lang": "cpp",
+                "stars": 8,
+                "shot": "screenshot02.png"
+            },
+            {
+                "id": "archiverclick",
+                "cat": "system",
+                "repo": "ArchiveRclick",
+                "lang": "rust",
+                "stars": 4,
+                "shot": "screenshot.png",
+                "icon": "app.png"
+            },
+            {
+                "id": "video_encoder",
+                "cat": "system",
+                "repo": "VideoEncoder",
+                "lang": "rust",
+                "stars": 2,
+                "shot": "screenshot.png",
+                "icon": "src/app.png"
+            },
+            {
+                "id": "encoding_converter",
+                "cat": "system",
+                "repo": "EncodingConverter",
+                "lang": "cpp",
+                "stars": 1,
+                "shot": "screenshot.png"
+            }
+        ]
+    },
+    "sections": {
+        "investment": {
+            "text_group": "apps",
+            "items": [
+                {
+                    "id": "investment_dashboard",
+                    "href": "invest_dashboard.html",
+                    "tech": "Financial Analysis",
+                    "badge": "premium",
+                    "cta": "enter_dashboard",
+                    "card_style": "min-height: 200px; background: linear-gradient(135deg, rgba(88, 166, 255, 0.1), rgba(212, 168, 67, 0.1)); border-color: rgba(212, 168, 67, 0.3);",
+                    "badge_style": "background: linear-gradient(135deg, #d4a843, #8a6e2a);",
+                    "tech_style": "color: #d4a843; background: rgba(212, 168, 67, 0.1);",
+                    "link_style": "color: #d4a843;",
+                    "light": {
+                        "card_style": "min-height: 200px; background: linear-gradient(135deg, rgba(212, 163, 115, 0.1), rgba(204, 213, 174, 0.1)); border-color: rgba(212, 163, 115, 0.3);",
+                        "badge_style": "background: linear-gradient(135deg, var(--accent-color), #A98467);",
+                        "tech_style": "color: var(--accent-color); background: rgba(212, 163, 115, 0.1);",
+                        "link_style": "color: var(--accent-color);"
+                    }
+                }
+            ]
+        },
+        "apps": {
+            "text_group": "apps",
+            "items": [
+                {
+                    "id": "economic_dashboard",
+                    "href": "https://react-portfolio-7td.pages.dev/",
+                    "tech": "React",
+                    "badge": "featured",
+                    "cta": "launch_app",
+                    "external": true
+                },
+                {
+                    "id": "portfolio_backtester",
+                    "href": "https://react-backtester.pages.dev/",
+                    "tech": "React",
+                    "badge": "new",
+                    "cta": "launch_app",
+                    "external": true
+                },
+                {
+                    "id": "fire_simulator",
+                    "href": "fire_simulator.html",
+                    "tech": "React",
+                    "badge": "tool",
+                    "cta": "launch_app"
+                },
+                {
+                    "id": "symvacas",
+                    "href": "https://kirinonakar.github.io/symvacas/",
+                    "tech": "WASM",
+                    "badge": "new",
+                    "cta": "launch_app",
+                    "external": true
+                },
+                {
+                    "id": "solar_system",
+                    "href": "solar_system.html",
+                    "tech": "Three.js",
+                    "badge": "tool",
+                    "cta": "launch_app"
+                },
+                {
+                    "id": "gargantua",
+                    "href": "gargantua.html",
+                    "tech": "WebGL",
+                    "badge": "new",
+                    "cta": "launch_app"
+                },
+                {
+                    "id": "chess",
+                    "href": "chess.html",
+                    "tech": "JavaScript",
+                    "badge": "game",
+                    "cta": "launch_app"
+                },
+                {
+                    "id": "reversi",
+                    "href": "reversi.html",
+                    "tech": "JavaScript",
+                    "badge": "game",
+                    "cta": "launch_app"
+                },
+                {
+                    "id": "gomoku",
+                    "href": "omok.html",
+                    "tech": "JavaScript",
+                    "badge": "game",
+                    "cta": "launch_app"
+                },
+                {
+                    "id": "three_kingdoms",
+                    "href": "https://kirinonakar.github.io/Three_kingdoms/",
+                    "tech": "JavaScript",
+                    "badge": "game",
+                    "cta": "launch_app",
+                    "external": true
+                }
+            ]
+        },
+        "repos": {
+            "text_group": "repos",
+            "items": [
+                {
+                    "id": "uviewer",
+                    "href": "https://github.com/kirinonakar/Uviewer",
+                    "tech": "C#",
+                    "external": true
+                },
+                {
+                    "id": "uviewer_android",
+                    "href": "https://github.com/kirinonakar/Uviewer_android",
+                    "tech": "Kotlin",
+                    "external": true
+                },
+                {
+                    "id": "txtaieditor",
+                    "href": "https://github.com/kirinonakar/TxtAIEditor",
+                    "tech": "C#",
+                    "external": true
+                },
+                {
+                    "id": "symvacas",
+                    "href": "https://github.com/kirinonakar/symvacas",
+                    "tech": "Kotlin",
+                    "external": true
+                },
+                {
+                    "id": "aimediaworker",
+                    "href": "https://github.com/kirinonakar/AIMediaWorker",
+                    "tech": "C#",
+                    "external": true
+                },
+                {
+                    "id": "archiverclick",
+                    "href": "https://github.com/kirinonakar/ArchiveRclick",
+                    "tech": "Rust",
+                    "external": true
+                },
+                {
+                    "id": "novelgen",
+                    "href": "https://github.com/kirinonakar/Novelgen",
+                    "tech": "Rust",
+                    "external": true
+                },
+                {
+                    "id": "ocr_translator",
+                    "href": "https://github.com/kirinonakar/ocr_trans",
+                    "tech": "Rust",
+                    "external": true
+                },
+                {
+                    "id": "ocr_rs",
+                    "href": "https://github.com/kirinonakar/ocr-rs",
+                    "tech": "Rust",
+                    "external": true
+                },
+                {
+                    "id": "rseeklite",
+                    "href": "https://github.com/kirinonakar/RSeekLite",
+                    "tech": "Rust",
+                    "external": true
+                },
+                {
+                    "id": "rdocs2md",
+                    "href": "https://github.com/kirinonakar/rdocs2md",
+                    "tech": "Rust",
+                    "external": true
+                },
+                {
+                    "id": "ai_translator",
+                    "href": "https://github.com/kirinonakar/AItranslator",
+                    "tech": "Rust",
+                    "external": true
+                },
+                {
+                    "id": "wintarotai",
+                    "href": "https://github.com/kirinonakar/WintarotAI",
+                    "tech": "TypeScript",
+                    "external": true
+                },
+                {
+                    "id": "pdf_simple_editor",
+                    "href": "https://github.com/kirinonakar/PDF_simple_edit",
+                    "tech": "C#",
+                    "external": true
+                },
+                {
+                    "id": "three_kingdoms",
+                    "href": "https://github.com/kirinonakar/Three_kingdoms",
+                    "tech": "JavaScript",
+                    "external": true
+                },
+                {
+                    "id": "rmbg",
+                    "href": "https://github.com/kirinonakar/rust_rmbg",
+                    "tech": "Rust",
+                    "external": true
+                },
+                {
+                    "id": "rust_bmp",
+                    "href": "https://github.com/kirinonakar/rust_bmp",
+                    "tech": "Rust",
+                    "external": true
+                },
+                {
+                    "id": "video_encoder",
+                    "href": "https://github.com/kirinonakar/VideoEncoder",
+                    "tech": "Rust",
+                    "external": true
+                },
+                {
+                    "id": "imageworker",
+                    "href": "https://github.com/kirinonakar/ImageWorker",
+                    "tech": "Rust",
+                    "external": true
+                },
+                {
+                    "id": "rust_upscaler",
+                    "href": "https://github.com/kirinonakar/rust_upscaler",
+                    "tech": "Rust",
+                    "external": true
+                },
+                {
+                    "id": "python_ppa",
+                    "href": "https://github.com/kirinonakar/Python_PPA",
+                    "tech": "Python",
+                    "external": true
+                },
+                {
+                    "id": "python_upscaler",
+                    "href": "https://github.com/kirinonakar/Python_upscaler",
+                    "tech": "Python",
+                    "external": true
+                },
+                {
+                    "id": "python_onnx",
+                    "href": "https://github.com/kirinonakar/Python_onnx",
+                    "tech": "Python",
+                    "external": true
+                },
+                {
+                    "id": "llm_translator",
+                    "href": "https://github.com/kirinonakar/python_llm_translator",
+                    "tech": "Python",
+                    "external": true
+                },
+                {
+                    "id": "python_novel",
+                    "href": "https://github.com/kirinonakar/Python_novel",
+                    "tech": "Python",
+                    "external": true
+                },
+                {
+                    "id": "encoding_converter",
+                    "href": "https://github.com/kirinonakar/EncodingConverter",
+                    "tech": "C++",
+                    "external": true
+                },
+                {
+                    "id": "jasofixer",
+                    "href": "https://github.com/kirinonakar/JasoFixer",
+                    "tech": "C++",
+                    "external": true
+                },
+                {
+                    "id": "gputray",
+                    "href": "https://github.com/kirinonakar/GPUtray",
+                    "tech": "C++",
+                    "external": true
+                }
+            ]
+        }
+    }
+}

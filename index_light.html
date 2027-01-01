@@ -1,11 +1,25 @@
-﻿<!DOCTYPE html>
-<html lang="ko">
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>kirinonakar의 작업실 (Light Theme)</title>
-    <meta name="description" content="kirinonakar의 편안하고 따뜻한 작업실">
+    <title>kirinonakar’s Workshop (Light Theme)</title>
+    <meta name="description" content="kirinonakar’s warm and comfortable workspace.">
+    <link rel="canonical" href="https://kirinonakar.github.io/github_pages/index_light.html">
+    <link rel="alternate" hreflang="en" href="https://kirinonakar.github.io/github_pages/index_light.html">
+    <link rel="alternate" hreflang="ko" href="https://kirinonakar.github.io/github_pages/ko/index_light.html">
+    <link rel="alternate" hreflang="ja" href="https://kirinonakar.github.io/github_pages/ja/index_light.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://kirinonakar.github.io/github_pages/zh-CN/index_light.html">
+    <link rel="alternate" hreflang="x-default" href="https://kirinonakar.github.io/github_pages/index_light.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="kirinonakar’s Workshop (Light Theme)">
+    <meta property="og:description" content="kirinonakar’s warm and comfortable workspace.">
+    <meta property="og:url" content="https://kirinonakar.github.io/github_pages/index_light.html">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="kirinonakar’s Workshop (Light Theme)">
+    <meta name="twitter:description" content="kirinonakar’s warm and comfortable workspace.">
     <link rel="stylesheet" href="style_light.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,22 +73,89 @@
             box-shadow: 0 4px 15px rgba(212, 163, 115, 0.4);
         }
     </style>
+    <script>
+        // Remember the language picked from the switcher so the entry page
+        // never overrides an explicit choice on later visits.
+        (function () {
+            var STORAGE_KEY = 'kirinonakar-lang';
+            document.addEventListener('click', function (event) {
+                var link = event.target.closest ? event.target.closest('.lang-switch a[data-lang]') : null;
+                if (!link) {
+                    return;
+                }
+                try {
+                    localStorage.setItem(STORAGE_KEY, link.getAttribute('data-lang'));
+                } catch (error) {
+                    /* private mode or storage disabled */
+                }
+            });
+        })();
+    </script>
+
+    <script>
+        // Entry page only: redirect to the version matching the browser language.
+        (function () {
+            var STORAGE_KEY = 'kirinonakar-lang';
+            var LOCALES = [{"code": "ko", "href": "ko/index_light.html", "matches": ["ko"]}, {"code": "ja", "href": "ja/index_light.html", "matches": ["ja"]}, {"code": "zh-CN", "href": "zh-CN/index_light.html", "matches": ["zh"]}];
+
+            function hrefFor(code) {
+                for (var i = 0; i < LOCALES.length; i++) {
+                    if (LOCALES[i].code === code) {
+                        return LOCALES[i].href;
+                    }
+                }
+                return null;
+            }
+
+            var saved = null;
+            try {
+                saved = localStorage.getItem(STORAGE_KEY);
+            } catch (error) {
+                saved = null;
+            }
+
+            var target = saved ? hrefFor(saved) : null;
+
+            if (!target && !saved) {
+                var preferred = navigator.languages || [navigator.language || ''];
+                for (var i = 0; i < preferred.length && !target; i++) {
+                    var primary = String(preferred[i] || '').toLowerCase().split('-')[0];
+                    for (var j = 0; j < LOCALES.length; j++) {
+                        if (LOCALES[j].matches.indexOf(primary) !== -1) {
+                            target = LOCALES[j].href;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (target) {
+                location.replace(target);
+            }
+        })();
+    </script>
+
 </head>
 
 <body>
     <div class="background-gradient"></div>
 
     <main class="container">
+        <nav class="lang-switch" aria-label="Language">
+            <a href="index_light.html" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a>
+            <a href="ko/index_light.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a>
+            <a href="ja/index_light.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a>
+            <a href="zh-CN/index_light.html" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN">中文</a>
+        </nav>
+
         <header class="hero" id="home">
             <a href="index.html" class="title-link">
-                <h1 class="glow-text">kirinonakar의 작업실</h1>
+                <h1 class="glow-text">kirinonakar’s Workshop</h1>
             </a>
-            <p class="subtitle">C#, C++, Kotlin, Python, Rust 등 다양한 언어로 실용적인 도구를 만드는 개발자의 공간입니다. 일상의 불편함을 코드로 해결하는 즐거움을
-                기록합니다.
-            </p>
+            <p class="subtitle">A developer’s space for building practical tools in C#, C++, Kotlin, Python, Rust and more — documenting the joy of solving everyday friction with code.</p>
             <div class="cta-group">
-                <a href="#apps" class="btn btn-primary" id="btn-explore">프로젝트 보기</a>
-                <a href="https://github.com/kirinonakar" class="btn btn-secondary" target="_blank">GitHub 프로필</a>
+                <a href="#apps" class="btn btn-primary" id="btn-explore">Explore Projects</a>
+                <a href="https://github.com/kirinonakar" class="btn btn-secondary" target="_blank">GitHub Profile</a>
             </div>
         </header>
 
@@ -82,20 +163,15 @@
             style="width: 100%; margin-bottom: 4rem; animation: fadeInUp 1s ease-out 0.1s both;">
             <h2 class="section-title">Investment Research</h2>
             <div class="app-grid">
-                <a href="invest_dashboard.html" class="app-card"
-                    style="min-height: 200px; background: linear-gradient(135deg, rgba(212, 163, 115, 0.1), rgba(204, 213, 174, 0.1)); border-color: rgba(212, 163, 115, 0.3);">
-                    <div class="app-badge" style="background: linear-gradient(135deg, var(--accent-color), #A98467);">
-                        Premium</div>
+                <a href="invest_dashboard.html" class="app-card" style="min-height: 200px; background: linear-gradient(135deg, rgba(212, 163, 115, 0.1), rgba(204, 213, 174, 0.1)); border-color: rgba(212, 163, 115, 0.3);">
+                    <div class="app-badge" style="background: linear-gradient(135deg, var(--accent-color), #A98467);">Premium</div>
                     <div class="app-content">
                         <div class="repo-header">
-                            <span class="repo-lang"
-                                style="color: var(--accent-color); background: rgba(212, 163, 115, 0.1);">Financial
-                                Analysis</span>
+                            <span class="repo-lang" style="color: var(--accent-color); background: rgba(212, 163, 115, 0.1);">Financial Analysis</span>
                         </div>
                         <h3>Investment Research Dashboard</h3>
-                        <p>글로벌 경제 지표, 포트폴리오 백테스터, 그리고 주요 기업분석 대시보드를 한곳에서 확인하세요.</p>
-                        <div class="app-link" style="color: var(--accent-color);">Enter Dashboard <span
-                                class="arrow">→</span></div>
+                        <p>Global economic indicators, portfolio backtests and major company analysis dashboards in one place.</p>
+                        <div class="app-link" style="color: var(--accent-color);">Enter Dashboard <span class="arrow">→</span></div>
                     </div>
                 </a>
             </div>
@@ -104,26 +180,25 @@
         <section class="featured-apps" id="apps">
             <h2 class="section-title">Web Applications</h2>
             <div class="app-grid">
-                <a href="https://react-portfolio-7td.pages.dev/" class="app-card" target="_blank">
+                <a href="https://react-portfolio-7td.pages.dev/" class="app-card" target="_blank" rel="noopener">
                     <div class="app-badge">Featured</div>
                     <div class="app-content">
                         <div class="repo-header">
                             <span class="repo-lang">React</span>
                         </div>
                         <h3>Global Economic Dashboard</h3>
-                        <p>React, Recharts, TailwindCSS를 활용하여 글로벌 경제 지표와 주식 시장 데이터를 시각화하는 프리미엄 대시보드입니다.</p>
+                        <p>A premium dashboard that visualizes global economic indicators and stock market data with React, Recharts and TailwindCSS.</p>
                         <div class="app-link">Launch App <span class="arrow">→</span></div>
                     </div>
                 </a>
-                <a href="https://react-backtester.pages.dev/" class="app-card" target="_blank">
+                <a href="https://react-backtester.pages.dev/" class="app-card" target="_blank" rel="noopener">
                     <div class="app-badge">New</div>
                     <div class="app-content">
                         <div class="repo-header">
                             <span class="repo-lang">React</span>
                         </div>
                         <h3>Pro Portfolio Backtester</h3>
-                        <p>React, Vite, Cloudflare Pages를 기반으로 한 고성능 포트폴리오 백테스팅 및 분석 도구입니다. 과거 데이터를 통한 수익률 시뮬레이션과 리스크
-                            지표를 제공합니다.</p>
+                        <p>A high-performance portfolio backtesting and analysis tool built on React, Vite and Cloudflare Pages, with historical return simulation and risk metrics.</p>
                         <div class="app-link">Launch App <span class="arrow">→</span></div>
                     </div>
                 </a>
@@ -134,18 +209,18 @@
                             <span class="repo-lang">React</span>
                         </div>
                         <h3>FIRE Simulator</h3>
-                        <p>자산 축적과 인출률을 고려하여 은퇴 이후의 재정 현황을 시뮬레이션할 수 있는 고도화된 웹 도구입니다.</p>
+                        <p>An advanced web tool that simulates your finances after retirement while taking asset accumulation and withdrawal rates into account.</p>
                         <div class="app-link">Launch App <span class="arrow">→</span></div>
                     </div>
                 </a>
-                <a href="https://kirinonakar.github.io/symvacas/" class="app-card" target="_blank">
+                <a href="https://kirinonakar.github.io/symvacas/" class="app-card" target="_blank" rel="noopener">
                     <div class="app-badge">New</div>
                     <div class="app-content">
                         <div class="repo-header">
                             <span class="repo-lang">WASM</span>
                         </div>
                         <h3>SymvaCAS</h3>
-                        <p>SymvaCAS는 안드로이드와 웹을 지원하는 올인원 공학용 계산기, 컴퓨터 대수 시스템(CAS), 그래프 작성 도구이자 고급 통계 분석 플랫폼입니다.</p>
+                        <p>SymvaCAS is an all-in-one scientific calculator, computer algebra system (CAS), graphing tool and advanced statistics platform for Android and the web.</p>
                         <div class="app-link">Launch App <span class="arrow">→</span></div>
                     </div>
                 </a>
@@ -156,7 +231,7 @@
                             <span class="repo-lang">Three.js</span>
                         </div>
                         <h3>Solar System Simulator</h3>
-                        <p>Three.js와 WebGL 기반의 인터랙티브 태양계 시뮬레이터입니다. 행성 궤도와 자전을 3D로 탐색하고 시간 배속을 조절할 수 있습니다.</p>
+                        <p>An interactive solar system simulator built on Three.js and WebGL. Explore planetary orbits and rotation in 3D and adjust the time scale.</p>
                         <div class="app-link">Launch App <span class="arrow">→</span></div>
                     </div>
                 </a>
@@ -167,7 +242,7 @@
                             <span class="repo-lang">WebGL</span>
                         </div>
                         <h3>Gargantua Black Hole Simulator</h3>
-                        <p>WebGL2 셰이더로 구현한 슈바르츠실트 블랙홀 실시간 광선 추적 시뮬레이터입니다. 중력 렌즈와 강착원반, 도플러 비밍, 중력 적색편이를 관측 설정 슬라이더로 바꿔가며 볼 수 있습니다.</p>
+                        <p>A real-time Schwarzschild black hole ray-tracing simulator written with WebGL2 shaders. Change gravitational lensing, the accretion disk, Doppler beaming and gravitational redshift with the observation sliders.</p>
                         <div class="app-link">Launch App <span class="arrow">→</span></div>
                     </div>
                 </a>
@@ -178,7 +253,7 @@
                             <span class="repo-lang">JavaScript</span>
                         </div>
                         <h3>Chess</h3>
-                        <p>순수 JavaScript로 구현한 인터랙티브 체스 게임입니다. 컴퓨터 대전과 2인 대국, 난이도 조절, 무르기와 판 뒤집기를 지원합니다.</p>
+                        <p>An interactive chess game written in pure JavaScript, with computer play, two-player mode, difficulty levels, undo and board flipping.</p>
                         <div class="app-link">Launch App <span class="arrow">→</span></div>
                     </div>
                 </a>
@@ -189,7 +264,7 @@
                             <span class="repo-lang">JavaScript</span>
                         </div>
                         <h3>Reversi</h3>
-                        <p>8×8 보드의 리버시(오델로) 게임입니다. 2인 대국과 컴퓨터 대전, 3단계 난이도, 착수 가능 칸 표시, 무르기를 지원하며 마우스·터치·키보드로 조작할 수 있습니다.</p>
+                        <p>Reversi (Othello) on an 8×8 board with two-player and computer matches, three difficulty levels, legal-move hints and undo, controlled by mouse, touch or keyboard.</p>
                         <div class="app-link">Launch App <span class="arrow">→</span></div>
                     </div>
                 </a>
@@ -200,18 +275,18 @@
                             <span class="repo-lang">JavaScript</span>
                         </div>
                         <h3>Gomoku</h3>
-                        <p>15×15 보드의 오목 게임입니다. 가로·세로·대각 5목으로 승부하며 2인 대국과 컴퓨터 대전, 무르기, 마우스·터치·키보드 조작을 지원합니다.</p>
+                        <p>Gomoku on a 15×15 board. Win with five stones in a row horizontally, vertically or diagonally, with two-player and computer matches, undo and mouse, touch and keyboard controls.</p>
                         <div class="app-link">Launch App <span class="arrow">→</span></div>
                     </div>
                 </a>
-                <a href="https://kirinonakar.github.io/Three_kingdoms/" class="app-card" target="_blank">
+                <a href="https://kirinonakar.github.io/Three_kingdoms/" class="app-card" target="_blank" rel="noopener">
                     <div class="app-badge">Game</div>
                     <div class="app-content">
                         <div class="repo-header">
                             <span class="repo-lang">JavaScript</span>
                         </div>
-                        <h3>삼국지 : 천하통일</h3>
-                        <p>삼국지5 스타일의 턴제 전략 시뮬레이션 게임입니다. 30개 도시를 두고 세력 간 외교와 전투를 벌여 천하통일을 목표로 하며, 설치 없이 브라우저에서 바로 실행됩니다.</p>
+                        <h3>Romance of the Three Kingdoms: Unification</h3>
+                        <p>A turn-based strategy simulation in the style of Romance of the Three Kingdoms V. Fight diplomacy and battles between factions over 30 cities to unify the realm, running straight in your browser with no install.</p>
                         <div class="app-link">Launch App <span class="arrow">→</span></div>
                     </div>
                 </a>
@@ -221,212 +296,211 @@
         <section class="repos" id="repos">
             <h2 class="section-title">Featured Repositories</h2>
             <div class="repo-grid">
-                <a href="https://github.com/kirinonakar/Uviewer" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/Uviewer" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">C#</span>
                     </div>
                     <h3>Uviewer</h3>
-                    <p>이미지 및 텍스트를 위한 강력한 데스크톱 뷰어 프로그램입니다.</p>
+                    <p>A powerful desktop viewer for images and text.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/Uviewer_android" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/Uviewer_android" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Kotlin</span>
                     </div>
                     <h3>Uviewer Android</h3>
-                    <p>Uviewer의 모바일 버전으로, 안드로이드 최적화 뷰어 경험을 제공합니다.</p>
+                    <p>The mobile version of Uviewer, bringing a viewer experience optimized for Android.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/TxtAIEditor" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/TxtAIEditor" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">C#</span>
                     </div>
                     <h3>TxtAIEditor</h3>
-                    <p>WinUI 3와 WebView2 하이브리드 코어 기반의 AI 에이전트 통합 프리미엄 데스크톱 텍스트 에디터입니다.</p>
+                    <p>A premium desktop text editor with integrated AI agents, built on a hybrid WinUI 3 and WebView2 core.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/symvacas" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/symvacas" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Kotlin</span>
                     </div>
                     <h3>SymvaCAS</h3>
-                    <p>SymvaCAS는 안드로이드와 웹을 지원하는 올인원 공학용 계산기, 컴퓨터 대수 시스템(CAS), 그래프 작성 도구이자 고급 통계 분석 플랫폼입니다.</p>
+                    <p>SymvaCAS is an all-in-one scientific calculator, computer algebra system (CAS), graphing tool and advanced statistics platform for Android and the web.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/AIMediaWorker" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/AIMediaWorker" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">C#</span>
                     </div>
                     <h3>AIMediaWorker</h3>
-                    <p>WinUI 3와 libmpv 기반의 Windows용 AI 미디어 플레이어입니다. Qwen3-ASR로 오프라인 실시간 자동 자막을 생성하고, LLM·Gemini API로 자막 번역과 요약을 스트리밍으로 제공하며, RTX Video Super Resolution과 카메라/마이크 라이브 자막을 지원합니다.</p>
+                    <p>An AI media player for Windows built on WinUI 3 and libmpv. It generates offline real-time subtitles with Qwen3-ASR, streams subtitle translation and summaries through LLM and the Gemini API, and supports RTX Video Super Resolution plus live camera and microphone subtitles.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/ArchiveRclick" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/ArchiveRclick" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Rust</span>
                     </div>
                     <h3>ArchiveRclick</h3>
-                    <p>Slint GUI 기반의 휴대용 Windows x64 압축 관리자입니다. 번들된 7-Zip과 libarchive로 ZIP, 7z, RAR, TAR, ISO 등 다양한 포맷을 지원하며, 추출·압축 생성, 암호화, 탐색기 우클릭 통합을 제공합니다.</p>
+                    <p>A portable Windows x64 archive manager with a Slint GUI. Bundled 7-Zip and libarchive cover ZIP, 7z, RAR, TAR, ISO and more, with extraction, archive creation, encryption and Explorer context-menu integration.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/Novelgen" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/Novelgen" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Rust</span>
                     </div>
                     <h3>NovelGen AI</h3>
-                    <p>LLM을 활용한 고성능 소설 생성 도구입니다.</p>
+                    <p>A high-performance novel generation tool powered by LLMs.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/ocr_trans" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/ocr_trans" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Rust</span>
                     </div>
                     <h3>OCR Translator</h3>
-                    <p>VLM 기반 실시간 화면 OCR 및 지능형 번역 도구입니다. 화면 캡쳐 및 녹화, 창 확대 기능도 제공합니다.</p>
+                    <p>A VLM-based real-time screen OCR and intelligent translation tool that also offers screen capture, recording and window magnification.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/ocr-rs" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/ocr-rs" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Rust</span>
                     </div>
                     <h3>ocr-rs</h3>
-                    <p>Rust와 GPUI 기반의 로컬 Windows OCR 앱입니다. PaddleOCR-VL과 PP-OCRv6로 한국어·일본어 세로쓰기·수식·표·차트를 인식하고, Markdown·HTML·검색 가능한 PDF로 내보내며 GUI·CLI·MCP 서버를 함께 제공합니다.</p>
+                    <p>A local Windows OCR app built with Rust and GPUI. Using PaddleOCR-VL and PP-OCRv6 it recognizes Korean and Japanese vertical text, formulas, tables and charts, exports to Markdown, HTML and searchable PDF, and ships a GUI, CLI and MCP server.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/RSeekLite" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/RSeekLite" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Rust</span>
                     </div>
                     <h3>RSeekLite</h3>
-                    <p>Rust와 Slint 기반의 초경량 Windows 파일 검색 도구입니다. 파일명·경로 인덱싱과 문서 내용 검색(HWP, Office, PDF 등)을 지원하며, 정규식·불리언 질의, 파일 탐색기 연동, CLI 및 MCP 서버를 제공합니다.</p>
+                    <p>An ultra-light Windows file search tool built with Rust and Slint. It indexes file names and paths, searches document contents (HWP, Office, PDF and more), and supports regex and boolean queries, Explorer integration, a CLI and an MCP server.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/rdocs2md" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/rdocs2md" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Rust</span>
                     </div>
                     <h3>rdocs2md</h3>
-                    <p>Rust 기반의 경량 오프라인 문서 변환 CLI입니다. PDF, HWP/HWPX, Office, OpenDocument, RTF, EPUB 등 14개 형식을 Markdown·HTML·JSON으로 변환하며, MCP 서버와 CLI를 함께 제공합니다.</p>
+                    <p>A lightweight offline document conversion CLI written in Rust. It converts 14 formats including PDF, HWP/HWPX, Office, OpenDocument, RTF and EPUB into Markdown, HTML and JSON, and ships both an MCP server and a CLI.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/AItranslator" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/AItranslator" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Rust</span>
                     </div>
                     <h3>AI Translator</h3>
-                    <p>Tauri, Rust, React를 기반으로 한 고성능 데스크톱 번역 및 요약 도구입니다. OpenAI 호환 API와 Gemini를 지원합니다.</p>
+                    <p>A high-performance desktop translation and summarization tool based on Tauri, Rust and React, supporting OpenAI-compatible APIs and Gemini.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/WintarotAI" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/WintarotAI" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">TypeScript</span>
                     </div>
                     <h3>WintarotAI</h3>
-                    <p>Tauri, Rust, TypeScript 기반 프리미엄 AI 데스크톱 타로 리딩 애플리케이션입니다. 다양한 스프레드 배치와 LLM 기반 실시간 심층 해설을 제공합니다.</p>
+                    <p>A premium AI desktop tarot reading application built with Tauri, Rust and TypeScript, offering various spread layouts and LLM-powered real-time in-depth readings.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/PDF_simple_edit" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/PDF_simple_edit" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">C#</span>
                     </div>
                     <h3>PDF Simple Editor</h3>
-                    <p>WinUI 3(.NET 10) 기반의 가볍고 강력한 PDF 편집기입니다. iText 9 엔진으로 텍스트 편집, 페이지 관리, 주석, 서명 등을 지원합니다.</p>
+                    <p>A light yet powerful PDF editor built on WinUI 3 (.NET 10). Powered by the iText 9 engine, it supports text editing, page management, annotations and signatures.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/Three_kingdoms" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/Three_kingdoms" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">JavaScript</span>
                     </div>
-                    <h3>삼국지 : 천하통일</h3>
-                    <p>삼국지5 스타일의 턴제 전략 시뮬레이션 게임입니다. 30개 도시를 두고 세력 간 외교와 격자 전술 전투로 천하통일을 노리며, 설치 없이 브라우저에서 실행됩니다.</p>
+                    <h3>Romance of the Three Kingdoms: Unification</h3>
+                    <p>A turn-based strategy simulation in the style of Romance of the Three Kingdoms V. Aim to unify the realm through diplomacy and grid-based tactical battles over 30 cities, running in the browser with no install.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/rust_rmbg" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/rust_rmbg" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Rust</span>
                     </div>
-                    <h3>Image background removal tool</h3>
-                    <p>Slint GUI를 활용한 고성능 로컬 이미지 배경 제거 도구입니다. 다양한 ONNX 모델을 지원하며 빠른 하드웨어 가속을 제공합니다.</p>
+                    <h3>Image Background Removal Tool</h3>
+                    <p>A high-performance local image background removal tool using a Slint GUI. It supports a range of ONNX models and provides fast hardware acceleration.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/rust_bmp" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/rust_bmp" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Rust</span>
                     </div>
                     <h3>Alpha PNG to 32-bit BMP Converter</h3>
-                    <p>삼국지 시리즈 신무장용 배경 제거된 PNG를 알파 채널 BMP로 변환하는 도구입니다.</p>
+                    <p>A tool that converts background-removed PNGs into alpha-channel BMPs for custom officers in the Romance of the Three Kingdoms series.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/VideoEncoder" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/VideoEncoder" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Rust</span>
                     </div>
                     <h3>Video Encoder</h3>
-                    <p>FFmpeg와 Slint GUI를 활용한 고성능 일괄 비디오 인코딩 도구입니다. 드래그 앤 드롭과 직관적인 진행 상황 추적을 지원합니다.</p>
+                    <p>A high-performance batch video encoding tool built with FFmpeg and a Slint GUI, featuring drag and drop and intuitive progress tracking.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/ImageWorker" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/ImageWorker" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Rust</span>
                     </div>
                     <h3>ImageWorker</h3>
-                    <p>Rust와 GPUI로 만든 Windows용 이미지·영상 생성 앱입니다. stable-diffusion.cpp와 GGML CUDA 추론을 기반으로 SDXL, FLUX, Qwen-Image, Z-Image, Wan 2.2 등 다양한 모델과 LoRA, 인페인팅, 리전 편집, 업스케일, Hires fix를 지원하며 CLI·배치·MCP 서버를 내장합니다.</p>
+                    <p>An image and video generation app for Windows built with Rust and GPUI. Based on stable-diffusion.cpp and GGML CUDA inference it supports SDXL, FLUX, Qwen-Image, Z-Image, Wan 2.2 and many other models along with LoRA, inpainting, region editing, upscaling and Hires fix, and bundles a CLI, batch mode and MCP server.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/rust_upscaler" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/rust_upscaler" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Rust</span>
                     </div>
                     <h3>Rust Image Upscaler</h3>
-                    <p>Rust와 Slint UI를 기반으로 ONNX Runtime을 활용한 고성능 이미지 업스케일러입니다. DirectML을 통해 다양한 GPU에서 하드웨어 가속을 지원하며, 선택적 CUDA 빌드로 확산 기반 Kandinsky ImageSR 2.0 모델도 사용할 수 있습니다.
-                    </p>
+                    <p>A high-performance image upscaler built with Rust and a Slint UI on top of ONNX Runtime. Hardware acceleration works on many GPUs through DirectML, and an optional CUDA build enables the diffusion-based Kandinsky ImageSR 2.0 model.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/Python_PPA" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/Python_PPA" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Python</span>
                     </div>
                     <h3>Pro Portfolio Analyzer</h3>
-                    <p>백테스팅, 최적화 및 다중 포트폴리오 비교를 위한 정교한 금융 분석 도구입니다.</p>
+                    <p>A sophisticated financial analysis tool for backtesting, optimization and comparing multiple portfolios.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/Python_upscaler" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/Python_upscaler" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Python</span>
                     </div>
                     <h3>Python AI Image Upscaler</h3>
-                    <p>ESRGAN, HAT 등 최신 AI 모델을 지원하며, 데스크톱과 웹 인터페이스를 통해 간편하게 이미지를 고화질로 업스케일링하는 도구입니다.</p>
+                    <p>A tool supporting the latest AI models such as ESRGAN and HAT, making it easy to upscale images to high resolution through desktop and web interfaces.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/Python_onnx" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/Python_onnx" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Python</span>
                     </div>
                     <h3>AI Upscale Model ONNX Converter</h3>
-                    <p>PyTorch 기반의 이미지 업스케일링 모델을 ONNX 형식으로 변환하고 최적화하는 전문 도구 세트입니다.</p>
+                    <p>A professional toolkit that converts and optimizes PyTorch-based image upscaling models into the ONNX format.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/python_llm_translator" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/python_llm_translator" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Python</span>
                     </div>
                     <h3>LLM Translator</h3>
-                    <p>LLM 인공지능을 활용한 지능형 파이썬 번역 유틸리티입니다.</p>
+                    <p>An intelligent Python translation utility powered by LLM AI.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/Python_novel" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/Python_novel" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">Python</span>
                     </div>
                     <h3>AI Novel Generator</h3>
-                    <p>LLM 및 Gradio를 활용하여 고품질의 소설을 챕터별로 자동 생성해주는 지능형 도구입니다.</p>
+                    <p>An intelligent tool that automatically generates high-quality novels chapter by chapter using LLMs and Gradio.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/EncodingConverter" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/EncodingConverter" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">C++</span>
                     </div>
                     <h3>Encoding Converter</h3>
-                    <p>다양한 텍스트 파일의 인코딩을 자동으로 인식하여 UTF-8로 변환해주는 유틸리티입니다.</p>
+                    <p>A utility that detects the encoding of various text files and converts them to UTF-8.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/JasoFixer" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/JasoFixer" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">C++</span>
                     </div>
                     <h3>JasoFixer</h3>
-                    <p>맥(Mac)에서 윈도우(Windows)로 파일을 옮겼을 때 한글 파일명이 자소가 분리되는 현상을 해결해주는 유틸리티입니다.</p>
+                    <p>A utility that fixes Korean file names whose jamo get separated when files are moved from Mac to Windows.</p>
                 </a>
-                <a href="https://github.com/kirinonakar/GPUtray" class="repo-card" target="_blank">
+                <a href="https://github.com/kirinonakar/GPUtray" class="repo-card" target="_blank" rel="noopener">
                     <div class="repo-header">
                         <span class="repo-lang">C++</span>
                     </div>
                     <h3>GPUtray</h3>
-                    <p>시스템 트레이에서 GPU와 CPU의 상태를 실시간으로 모니터링할 수 있는 가벼운 도구입니다. 사용률, 온도, 메모리 점유율 등을 직관적인 그래프로 제공합니다.</p>
+                    <p>A lightweight tool that monitors GPU and CPU status in real time from the system tray, showing utilization, temperature and memory usage as intuitive graphs.</p>
                 </a>
             </div>
         </section>
 
         <footer class="footer">
-            <p>&copy; 2026 kirinonakar. All rights reserved.</p>
+            <p>© 2026 kirinonakar. All rights reserved.</p>
         </footer>
     </main>
 
-    <a href="index.html" class="theme-switch" title="다크 테마로 돌아가기">🌙 Dark</a>
+    <a href="index.html" class="theme-switch" title="Switch to the dark theme">🌙 Dark</a>
 
     <script>
         // 부드러운 스크롤 (btn-explore)

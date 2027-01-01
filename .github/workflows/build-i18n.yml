@@ -1,0 +1,39 @@
+name: Build localized pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site.json"
+      - "locales/**"
+      - "templates/**"
+      - "build.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate localized HTML
+        run: python build.py
+
+      - name: Commit generated pages
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Generated pages are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html index_light.html index_alt.html ko ja zh-CN
+          git commit -m "chore: rebuild localized pages"
+          git push

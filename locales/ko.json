@@ -1,0 +1,415 @@
+{
+    "meta": {
+        "title": "kirinonakar의 작업실",
+        "description": "C#, C++, Kotlin, Python, Rust 등 다양한 언어로 실용적인 도구를 만드는 개발자의 작업실입니다."
+    },
+    "nav": {
+        "language": "언어"
+    },
+    "hero": {
+        "title": "kirinonakar의 작업실",
+        "subtitle": "C#, C++, Kotlin, Python, Rust 등 다양한 언어로 실용적인 도구를 만드는 개발자의 공간입니다. 일상의 불편함을 코드로 해결하는 즐거움을 기록합니다.",
+        "cta_projects": "프로젝트 보기",
+        "cta_github": "GitHub 프로필"
+    },
+    "sections": {
+        "investment": "투자 리서치",
+        "apps": "웹 애플리케이션",
+        "repos": "주요 저장소"
+    },
+    "ui": {
+        "premium": "프리미엄",
+        "featured": "추천",
+        "new": "신규",
+        "tool": "도구",
+        "game": "게임",
+        "enter_dashboard": "대시보드 열기",
+        "launch_app": "앱 실행",
+        "research": "리서치",
+        "financial_analysis": "금융 분석",
+        "launch_terminal": "터미널 열기",
+        "open_archive": "아카이브 열기"
+    },
+    "theme": {
+        "light": "라이트",
+        "light_title": "라이트 테마로 전환",
+        "dark": "다크",
+        "dark_title": "다크 테마로 전환"
+    },
+    "footer": {
+        "copyright": "© 2026 kirinonakar. All rights reserved."
+    },
+    "apps": {
+        "investment_dashboard": {
+            "title": "Investment Research Dashboard",
+            "desc": "글로벌 경제 지표, 포트폴리오 백테스터, 그리고 주요 기업분석 대시보드를 한곳에서 확인하세요."
+        },
+        "economic_dashboard": {
+            "title": "Global Economic Dashboard",
+            "desc": "React, Recharts, TailwindCSS를 활용하여 글로벌 경제 지표와 주식 시장 데이터를 시각화하는 프리미엄 대시보드입니다."
+        },
+        "portfolio_backtester": {
+            "title": "Pro Portfolio Backtester",
+            "desc": "React, Vite, Cloudflare Pages를 기반으로 한 고성능 포트폴리오 백테스팅 및 분석 도구입니다. 과거 데이터를 통한 수익률 시뮬레이션과 리스크 지표를 제공합니다."
+        },
+        "fire_simulator": {
+            "title": "FIRE Simulator",
+            "desc": "자산 축적과 인출률을 고려하여 은퇴 이후의 재정 현황을 시뮬레이션할 수 있는 고도화된 웹 도구입니다."
+        },
+        "symvacas": {
+            "title": "SymvaCAS",
+            "desc": "SymvaCAS는 안드로이드와 웹을 지원하는 올인원 공학용 계산기, 컴퓨터 대수 시스템(CAS), 그래프 작성 도구이자 고급 통계 분석 플랫폼입니다."
+        },
+        "solar_system": {
+            "title": "Solar System Simulator",
+            "desc": "Three.js와 WebGL 기반의 인터랙티브 태양계 시뮬레이터입니다. 행성 궤도와 자전을 3D로 탐색하고 시간 배속을 조절할 수 있습니다."
+        },
+        "gargantua": {
+            "title": "Gargantua Black Hole Simulator",
+            "desc": "WebGL2 셰이더로 구현한 슈바르츠실트 블랙홀 실시간 광선 추적 시뮬레이터입니다. 중력 렌즈와 강착원반, 도플러 비밍, 중력 적색편이를 관측 설정 슬라이더로 바꿔가며 볼 수 있습니다."
+        },
+        "chess": {
+            "title": "Chess",
+            "desc": "순수 JavaScript로 구현한 인터랙티브 체스 게임입니다. 컴퓨터 대전과 2인 대국, 난이도 조절, 무르기와 판 뒤집기를 지원합니다."
+        },
+        "reversi": {
+            "title": "Reversi",
+            "desc": "8×8 보드의 리버시(오델로) 게임입니다. 2인 대국과 컴퓨터 대전, 3단계 난이도, 착수 가능 칸 표시, 무르기를 지원하며 마우스·터치·키보드로 조작할 수 있습니다."
+        },
+        "gomoku": {
+            "title": "Gomoku",
+            "desc": "15×15 보드의 오목 게임입니다. 가로·세로·대각 5목으로 승부하며 2인 대국과 컴퓨터 대전, 무르기, 마우스·터치·키보드 조작을 지원합니다."
+        },
+        "three_kingdoms": {
+            "title": "삼국지 : 천하통일",
+            "desc": "삼국지5 스타일의 턴제 전략 시뮬레이션 게임입니다. 30개 도시를 두고 세력 간 외교와 전투를 벌여 천하통일을 목표로 하며, 설치 없이 브라우저에서 바로 실행됩니다."
+        }
+    },
+    "repos": {
+        "uviewer": {
+            "title": "Uviewer",
+            "desc": "이미지 및 텍스트를 위한 강력한 데스크톱 뷰어 프로그램입니다."
+        },
+        "uviewer_android": {
+            "title": "Uviewer Android",
+            "desc": "Uviewer의 모바일 버전으로, 안드로이드 최적화 뷰어 경험을 제공합니다."
+        },
+        "txtaieditor": {
+            "title": "TxtAIEditor",
+            "desc": "WinUI 3와 WebView2 하이브리드 코어 기반의 AI 에이전트 통합 프리미엄 데스크톱 텍스트 에디터입니다."
+        },
+        "symvacas": {
+            "title": "SymvaCAS",
+            "desc": "SymvaCAS는 안드로이드와 웹을 지원하는 올인원 공학용 계산기, 컴퓨터 대수 시스템(CAS), 그래프 작성 도구이자 고급 통계 분석 플랫폼입니다."
+        },
+        "aimediaworker": {
+            "title": "AIMediaWorker",
+            "desc": "WinUI 3와 libmpv 기반의 Windows용 AI 미디어 플레이어입니다. Qwen3-ASR로 오프라인 실시간 자동 자막을 생성하고, LLM·Gemini API로 자막 번역과 요약을 스트리밍으로 제공하며, RTX Video Super Resolution과 카메라/마이크 라이브 자막을 지원합니다."
+        },
+        "archiverclick": {
+            "title": "ArchiveRclick",
+            "desc": "Slint GUI 기반의 휴대용 Windows x64 압축 관리자입니다. 번들된 7-Zip과 libarchive로 ZIP, 7z, RAR, TAR, ISO 등 다양한 포맷을 지원하며, 추출·압축 생성, 암호화, 탐색기 우클릭 통합을 제공합니다."
+        },
+        "novelgen": {
+            "title": "NovelGen AI",
+            "desc": "LLM을 활용한 고성능 소설 생성 도구입니다."
+        },
+        "ocr_translator": {
+            "title": "OCR Translator",
+            "desc": "VLM 기반 실시간 화면 OCR 및 지능형 번역 도구입니다. 화면 캡쳐 및 녹화, 창 확대 기능도 제공합니다."
+        },
+        "ocr_rs": {
+            "title": "ocr-rs",
+            "desc": "Rust와 GPUI 기반의 로컬 Windows OCR 앱입니다. PaddleOCR-VL과 PP-OCRv6로 한국어·일본어 세로쓰기·수식·표·차트를 인식하고, Markdown·HTML·검색 가능한 PDF로 내보내며 GUI·CLI·MCP 서버를 함께 제공합니다."
+        },
+        "rseeklite": {
+            "title": "RSeekLite",
+            "desc": "Rust와 Slint 기반의 초경량 Windows 파일 검색 도구입니다. 파일명·경로 인덱싱과 문서 내용 검색(HWP, Office, PDF 등)을 지원하며, 정규식·불리언 질의, 파일 탐색기 연동, CLI 및 MCP 서버를 제공합니다."
+        },
+        "rdocs2md": {
+            "title": "rdocs2md",
+            "desc": "Rust 기반의 경량 오프라인 문서 변환 CLI입니다. PDF, HWP/HWPX, Office, OpenDocument, RTF, EPUB 등 14개 형식을 Markdown·HTML·JSON으로 변환하며, MCP 서버와 CLI를 함께 제공합니다."
+        },
+        "ai_translator": {
+            "title": "AI Translator",
+            "desc": "Tauri, Rust, React를 기반으로 한 고성능 데스크톱 번역 및 요약 도구입니다. OpenAI 호환 API와 Gemini를 지원합니다."
+        },
+        "wintarotai": {
+            "title": "WintarotAI",
+            "desc": "Tauri, Rust, TypeScript 기반 프리미엄 AI 데스크톱 타로 리딩 애플리케이션입니다. 다양한 스프레드 배치와 LLM 기반 실시간 심층 해설을 제공합니다."
+        },
+        "pdf_simple_editor": {
+            "title": "PDF Simple Editor",
+            "desc": "WinUI 3(.NET 10) 기반의 가볍고 강력한 PDF 편집기입니다. iText 9 엔진으로 텍스트 편집, 페이지 관리, 주석, 서명 등을 지원합니다."
+        },
+        "three_kingdoms": {
+            "title": "삼국지 : 천하통일",
+            "desc": "삼국지5 스타일의 턴제 전략 시뮬레이션 게임입니다. 30개 도시를 두고 세력 간 외교와 격자 전술 전투로 천하통일을 노리며, 설치 없이 브라우저에서 실행됩니다."
+        },
+        "rmbg": {
+            "title": "Image background removal tool",
+            "desc": "Slint GUI를 활용한 고성능 로컬 이미지 배경 제거 도구입니다. 다양한 ONNX 모델을 지원하며 빠른 하드웨어 가속을 제공합니다."
+        },
+        "rust_bmp": {
+            "title": "Alpha PNG to 32-bit BMP Converter",
+            "desc": "삼국지 시리즈 신무장용 배경 제거된 PNG를 알파 채널 BMP로 변환하는 도구입니다."
+        },
+        "video_encoder": {
+            "title": "Video Encoder",
+            "desc": "FFmpeg와 Slint GUI를 활용한 고성능 일괄 비디오 인코딩 도구입니다. 드래그 앤 드롭과 직관적인 진행 상황 추적을 지원합니다."
+        },
+        "imageworker": {
+            "title": "ImageWorker",
+            "desc": "Rust와 GPUI로 만든 Windows용 이미지·영상 생성 앱입니다. stable-diffusion.cpp와 GGML CUDA 추론을 기반으로 SDXL, FLUX, Qwen-Image, Z-Image, Wan 2.2 등 다양한 모델과 LoRA, 인페인팅, 리전 편집, 업스케일, Hires fix를 지원하며 CLI·배치·MCP 서버를 내장합니다."
+        },
+        "rust_upscaler": {
+            "title": "Rust Image Upscaler",
+            "desc": "Rust와 Slint UI를 기반으로 ONNX Runtime을 활용한 고성능 이미지 업스케일러입니다. DirectML을 통해 다양한 GPU에서 하드웨어 가속을 지원하며, 선택적 CUDA 빌드로 확산 기반 Kandinsky ImageSR 2.0 모델도 사용할 수 있습니다."
+        },
+        "python_ppa": {
+            "title": "Pro Portfolio Analyzer",
+            "desc": "백테스팅, 최적화 및 다중 포트폴리오 비교를 위한 정교한 금융 분석 도구입니다."
+        },
+        "python_upscaler": {
+            "title": "Python AI Image Upscaler",
+            "desc": "ESRGAN, HAT 등 최신 AI 모델을 지원하며, 데스크톱과 웹 인터페이스를 통해 간편하게 이미지를 고화질로 업스케일링하는 도구입니다."
+        },
+        "python_onnx": {
+            "title": "AI Upscale Model ONNX Converter",
+            "desc": "PyTorch 기반의 이미지 업스케일링 모델을 ONNX 형식으로 변환하고 최적화하는 전문 도구 세트입니다."
+        },
+        "llm_translator": {
+            "title": "LLM Translator",
+            "desc": "LLM 인공지능을 활용한 지능형 파이썬 번역 유틸리티입니다."
+        },
+        "python_novel": {
+            "title": "AI Novel Generator",
+            "desc": "LLM 및 Gradio를 활용하여 고품질의 소설을 챕터별로 자동 생성해주는 지능형 도구입니다."
+        },
+        "encoding_converter": {
+            "title": "Encoding Converter",
+            "desc": "다양한 텍스트 파일의 인코딩을 자동으로 인식하여 UTF-8로 변환해주는 유틸리티입니다."
+        },
+        "jasofixer": {
+            "title": "JasoFixer",
+            "desc": "맥(Mac)에서 윈도우(Windows)로 파일을 옮겼을 때 한글 파일명이 자소가 분리되는 현상을 해결해주는 유틸리티입니다."
+        },
+        "gputray": {
+            "title": "GPUtray",
+            "desc": "시스템 트레이에서 GPU와 CPU의 상태를 실시간으로 모니터링할 수 있는 가벼운 도구입니다. 사용률, 온도, 메모리 점유율 등을 직관적인 그래프로 제공합니다."
+        }
+    },
+    "light": {
+        "title": "kirinonakar의 작업실 (Light Theme)",
+        "description": "kirinonakar의 편안하고 따뜻한 작업실"
+    },
+    "alt": {
+        "meta": {
+            "title": "kirinonakar의 작업실 — Portfolio",
+            "description": "C#, Kotlin, Rust, Python으로 데스크톱·안드로이드·웹·AI 도구를 만드는 개발자 kirinonakar의 포트폴리오. 프로젝트 스크린샷과 저장소 모음.",
+            "og_title": "kirinonakar의 작업실",
+            "og_description": "불편함을 발견하면 직접 만듭니다. 프로젝트, 스크린샷, 저장소 아카이브.",
+            "ld_description": "데스크톱, 안드로이드, 웹, AI 도구를 만드는 개발자"
+        },
+        "nav": {
+            "about": "소개",
+            "flagship": "주요 프로젝트",
+            "gallery": "스크린샷",
+            "apps": "웹 앱",
+            "repos": "저장소",
+            "contact": "연락"
+        },
+        "hero": {
+            "line1": "불편함을 발견하면",
+            "line2": "직접 만듭니다.",
+            "lede": "C#, Kotlin, Rust, Python — 데스크톱부터 안드로이드, 웹, AI 파이프라인까지. 문제에 맞는 도구를 골라 아이디어를 끝까지 완성된 제품으로 가져갑니다.",
+            "cta_projects": "주요 프로젝트 보기",
+            "cta_repos": "저장소 아카이브",
+            "metric_repos": "공개 저장소",
+            "metric_stars": "GitHub stars",
+            "metric_langs": "언어",
+            "metric_platforms": "플랫폼"
+        },
+        "id": {
+            "label": "프로필 요약",
+            "avatar_alt": "kirinonakar 프로필 아이콘",
+            "status": "OPEN TO BUILD",
+            "bio": "렌더링 엔진, 파일 처리, 온디바이스 추론까지. 특정 분야에 국한되지 않고 필요한 것을 직접 설계하고 구현하는 개발자입니다.",
+            "main_label": "주력",
+            "interest_label": "관심",
+            "interest": "AI Agent · ONNX · 뷰어",
+            "site_label": "사이트",
+            "link_classic": "Classic 버전",
+            "link_light": "Light 버전"
+        },
+        "about": {
+            "title": "어떻게 만드는가",
+            "sub": "기술 스택보다 문제를 먼저 봅니다. 그리고 완성도까지 책임집니다.",
+            "p1_title": "필요한 것은 직접",
+            "p1_desc": "복잡한 렌더링, 파일 처리, AI 추론까지. 언어와 플랫폼을 가리지 않고 가장 적합한 조합을 선택합니다.",
+            "p2_title": "끝까지 완성",
+            "p2_desc": "프로토타입에서 멈추지 않습니다. 페이지네이션, 캐싱, 가상화 같은 디테일을 다듬어 실제로 쓸 수 있는 제품으로 만듭니다.",
+            "p3_title": "기록하고 공개",
+            "p3_desc": "모든 프로젝트와 스크린샷을 공개 저장소에 남깁니다. 문서와 결과물이 곧 작업 방식입니다."
+        },
+        "flagship": {
+            "title": "주요 프로젝트",
+            "sub": "가장 많은 시간을 쏟은 4개의 제품. 이미지는 각 저장소의 실제 스크린샷입니다.",
+            "app_label": "앱 아이콘",
+            "shot_link": "스크린샷 원본",
+            "web_link": "웹에서 실행",
+            "items": {
+                "uviewer": {
+                    "desc": "이미지 · PDF · EPUB · 텍스트(소설)를 하나의 앱에서. Win2D 캔버스에 커스텀 페이지네이션과 스크롤 엔진을 직접 구현한 데스크톱 뷰어.",
+                    "pills": [
+                        "Win2D",
+                        "PDF 렌더링",
+                        "아오조라 포맷",
+                        "가상화",
+                        "세마포어 프리로드"
+                    ],
+                    "points": [
+                        "가상화로 대용량 텍스트도 끊김 없이 탐색",
+                        "DirectWrite 기반 아오조라 가로쓰기 · 세로쓰기 렌더링",
+                        "이미지 캐싱 최적화와 빠른 페이지 이동"
+                    ]
+                },
+                "txtaieditor": {
+                    "desc": "WinUI 3 + WebView2 하이브리드 코어에 AI 에이전트를 통합한 프리미엄 텍스트 에디터. 200MB+ 로그 파일도 부드럽게 편집합니다.",
+                    "pills": [
+                        "WinUI 3",
+                        "WebView2",
+                        "AI Agent",
+                        "가상 스크롤",
+                        "MCP"
+                    ],
+                    "points": [
+                        "가상 스크롤로 200MB+ 대용량 파일 고속 렌더링",
+                        "Gemini · OpenAI 등 다중 프로바이더와 안전한 자격 증명 연동",
+                        "마크다운 · HTML · LaTeX 미리보기, 터미널 · Git 패널 통합"
+                    ]
+                },
+                "uviewer_android": {
+                    "desc": "Uviewer의 안드로이드 버전. WebView + JavaScript 주입으로 EPUB/소설 e-reader를 구현하고, CSS multi-column 기반 페이지네이션 엔진을 직접 작성했습니다.",
+                    "pills": [
+                        "Jetpack Compose",
+                        "WebView",
+                        "JS 페이지네이션",
+                        "CSS 세로쓰기",
+                        "RAR5"
+                    ],
+                    "points": [
+                        "Range.getClientRects() 기반 시각적 라인 단위 정밀 페이지네이션",
+                        "수직 모드 스크롤 델타 공식 및 마스킹 보정",
+                        "sevenzipjbinding으로 RAR5 아카이브 추출 지원"
+                    ]
+                },
+                "symvacas": {
+                    "desc": "안드로이드와 웹을 아우르는 올인원 공학용 계산기, 컴퓨터 대수 시스템(CAS), 그래프 작성 도구이자 고급 통계 분석 플랫폼.",
+                    "pills": [
+                        "SymPy",
+                        "Chaquopy",
+                        "LaTeX 입력",
+                        "WebAssembly",
+                        "Compose"
+                    ],
+                    "points": [
+                        "SymPy 엔진 내장으로 오프라인 기호 연산 지원",
+                        "미분 · 적분 · 극한 · 행렬 · ODE · Laplace 변환 워크스페이스",
+                        "3D 곡면 · 미분방정식 그래프, Python · 통계 · 환율 워크스페이스"
+                    ]
+                }
+            }
+        },
+        "media": {
+            "shot_alt": "스크린샷",
+            "icon_alt": "앱 아이콘"
+        },
+        "gallery": {
+            "title": "스크린샷 & 앱 아이콘",
+            "sub": "저장소에 포함된 실제 이미지입니다. 클릭하면 원본 크기로 열립니다.",
+            "open": "원본"
+        },
+        "apps": {
+            "title": "바로 실행해 보기",
+            "sub": "이 사이트와 연결된 대시보드, 시뮬레이터, 게임 모음.",
+            "investment_dashboard": {
+                "title": "Investment Research Dashboard",
+                "desc": "글로벌 경제 지표, 포트폴리오 백테스터, 주요 기업 분석 대시보드를 한곳에서 관리하는 리서치 허브."
+            },
+            "economic_dashboard": {
+                "title": "Global Economic Dashboard",
+                "desc": "Recharts · TailwindCSS로 글로벌 경제 지표와 주식 시장 데이터를 시각화."
+            },
+            "portfolio_backtester": {
+                "title": "Pro Portfolio Backtester",
+                "desc": "주식 · 채권 등 다양한 자산의 수익률 시뮬레이션과 포트폴리오 분석."
+            },
+            "fire_simulator": {
+                "title": "FIRE Simulator",
+                "desc": "자산 축적과 인출률로 조기 은퇴 재정 현황을 시뮬레이션."
+            },
+            "symvacas": {
+                "title": "SymvaCAS Web",
+                "desc": "브라우저에서 바로 쓰는 CAS · 그래프 · 통계 워크스페이스."
+            },
+            "solar_system": {
+                "title": "Solar System Simulator",
+                "desc": "인터랙티브 3D 태양계. 행성 궤도와 자전, 시간 배속을 조절."
+            },
+            "gargantua": {
+                "title": "Gargantua Black Hole Simulator",
+                "desc": "슈바르츠실트 블랙홀 실시간 광선 추적. 중력 렌즈 · 강착원반 · 도플러 비밍."
+            },
+            "chess": {
+                "title": "Chess",
+                "desc": "순수 JavaScript 체스. 컴퓨터 대전 · 2인 대국 · 난이도 조절 · 무르기."
+            },
+            "reversi": {
+                "title": "Reversi",
+                "desc": "8×8 리버시(오델로). 컴퓨터 대전 · 난이도 3단계 · 착수 힌트 · 무르기."
+            },
+            "gomoku": {
+                "title": "Gomoku",
+                "desc": "15×15 오목. 5목 승부 · 컴퓨터 대전 · 무르기 · 캔버스 렌더링."
+            },
+            "three_kingdoms": {
+                "title": "삼국지 : 천하통일",
+                "desc": "삼국지5 스타일 턴제 전력. 30개 도시의 외교와 전투로 천하통일을 노립니다."
+            },
+            "invest_archive": {
+                "title": "투자 리서치 아카이브",
+                "desc": "지표별 분석 리포트와 미국 상속세 계산기 등 리서치 도구 모음."
+            }
+        },
+        "repos": {
+            "title": "저장소 아카이브",
+            "sub": "분야별로 정리한 공개 저장소. 카드의 미리보기는 각 레포의 실제 스크린샷입니다.",
+            "filter_label": "저장소 분류 필터",
+            "chip_all": "전체",
+            "note": "// {count}개 저장소 표시 중 · 카드를 누르면 GitHub 또는 라이브 데모로 이동합니다",
+            "noscript": "저장소 목록은 JavaScript로 표시됩니다.",
+            "noscript_link": "GitHub에서 전체 보기",
+            "badge_shot": "Screenshot",
+            "badge_repo": "Repository",
+            "open_web": "웹에서 열기",
+            "cat_viewer": "뷰어 · 에디터",
+            "cat_ai": "AI · 미디어",
+            "cat_vision": "이미지 · 비전",
+            "cat_calc": "계산 · 금융",
+            "cat_game": "게임 · 시뮬레이션",
+            "cat_system": "시스템 유틸리티"
+        },
+        "contact": {
+            "title": "함께 만들어요",
+            "sub": "프로젝트 협업, 기술적 논의, 또는 단순한 인사도 환영합니다.",
+            "cta_github": "GitHub 프로필",
+            "cta_repos": "프로젝트 둘러보기"
+        },
+        "footer": {
+            "classic": "Classic",
+            "light": "Light",
+            "top": "Back to top"
+        }
+    }
+}

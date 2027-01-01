@@ -1,0 +1,415 @@
+{
+    "meta": {
+        "title": "kirinonakar 的工作室",
+        "description": "用 C#、C++、Kotlin、Python、Rust 等多种语言打造实用工具的开发者工作室。"
+    },
+    "nav": {
+        "language": "语言"
+    },
+    "hero": {
+        "title": "kirinonakar 的工作室",
+        "subtitle": "用 C#、C++、Kotlin、Python、Rust 等多种语言打造实用工具的开发者空间，记录用代码解决日常不便的乐趣。",
+        "cta_projects": "浏览项目",
+        "cta_github": "GitHub 主页"
+    },
+    "sections": {
+        "investment": "投资研究",
+        "apps": "网页应用",
+        "repos": "精选仓库"
+    },
+    "ui": {
+        "premium": "高级版",
+        "featured": "精选",
+        "new": "新增",
+        "tool": "工具",
+        "game": "游戏",
+        "enter_dashboard": "进入仪表盘",
+        "launch_app": "启动应用",
+        "research": "研究",
+        "financial_analysis": "财务分析",
+        "launch_terminal": "打开终端",
+        "open_archive": "打开归档"
+    },
+    "theme": {
+        "light": "浅色",
+        "light_title": "切换到浅色主题",
+        "dark": "深色",
+        "dark_title": "切换到深色主题"
+    },
+    "footer": {
+        "copyright": "© 2026 kirinonakar. 保留所有权利。"
+    },
+    "apps": {
+        "investment_dashboard": {
+            "title": "投资研究仪表盘",
+            "desc": "在一处查看全球经济指标、投资组合回测器以及主要企业分析仪表盘。"
+        },
+        "economic_dashboard": {
+            "title": "全球经济仪表盘",
+            "desc": "使用 React、Recharts 与 TailwindCSS 可视化全球经济指标与股市数据的高级仪表盘。"
+        },
+        "portfolio_backtester": {
+            "title": "专业投资组合回测器",
+            "desc": "基于 React、Vite 与 Cloudflare Pages 的高性能投资组合回测与分析工具，提供基于历史数据的收益模拟与风险指标。"
+        },
+        "fire_simulator": {
+            "title": "FIRE 模拟器",
+            "desc": "一款高级网页工具，可结合资产积累与提取率模拟退休后的财务状况。"
+        },
+        "symvacas": {
+            "title": "SymvaCAS",
+            "desc": "SymvaCAS 是一款支持 Android 与网页的全能科学计算器、计算机代数系统（CAS）、绘图工具及高级统计分析平台。"
+        },
+        "solar_system": {
+            "title": "太阳系模拟器",
+            "desc": "基于 Three.js 与 WebGL 的交互式太阳系模拟器，可在 3D 中探索行星轨道与自转，并调整时间倍速。"
+        },
+        "gargantua": {
+            "title": "Gargantua 黑洞模拟器",
+            "desc": "使用 WebGL2 着色器实现的史瓦西黑洞实时光线追踪模拟器，可通过观测滑块调整引力透镜、吸积盘、多普勒集束与引力红移。"
+        },
+        "chess": {
+            "title": "国际象棋",
+            "desc": "纯 JavaScript 实现的交互式国际象棋游戏，支持电脑对战、双人对局、难度调节、悔棋与翻转棋盘。"
+        },
+        "reversi": {
+            "title": "黑白棋",
+            "desc": "8×8 棋盘的黑白棋（奥赛罗），支持双人对局与电脑对战、三档难度、可落子提示与悔棋，可用鼠标、触屏或键盘操作。"
+        },
+        "gomoku": {
+            "title": "五子棋",
+            "desc": "15×15 棋盘的连珠五子棋，以横、竖、斜线五连取胜，支持双人对局与电脑对战、悔棋，以及鼠标、触屏和键盘操作。"
+        },
+        "three_kingdoms": {
+            "title": "三国志：天下统一",
+            "desc": "三国志V 风格的回合制策略模拟游戏，围绕 30 座城市展开势力间外交与战斗以统一天下，无需安装即可在浏览器中直接运行。"
+        }
+    },
+    "repos": {
+        "uviewer": {
+            "title": "Uviewer",
+            "desc": "强大的图片与文本桌面查看器程序。"
+        },
+        "uviewer_android": {
+            "title": "Uviewer Android",
+            "desc": "Uviewer 的移动版本，提供针对 Android 优化的查看体验。"
+        },
+        "txtaieditor": {
+            "title": "TxtAIEditor",
+            "desc": "基于 WinUI 3 与 WebView2 混合内核、集成 AI 代理的高级桌面文本编辑器。"
+        },
+        "symvacas": {
+            "title": "SymvaCAS",
+            "desc": "SymvaCAS 是一款支持 Android 与网页的全能科学计算器、计算机代数系统（CAS）、绘图工具及高级统计分析平台。"
+        },
+        "aimediaworker": {
+            "title": "AIMediaWorker",
+            "desc": "基于 WinUI 3 与 libmpv 的 Windows AI 媒体播放器。通过 Qwen3-ASR 生成离线实时自动字幕，并用 LLM 与 Gemini API 流式提供字幕翻译和摘要，支持 RTX Video Super Resolution 以及摄像头/麦克风实时字幕。"
+        },
+        "archiverclick": {
+            "title": "ArchiveRclick",
+            "desc": "基于 Slint GUI 的便携式 Windows x64 压缩管理器。内置 7-Zip 与 libarchive，支持 ZIP、7z、RAR、TAR、ISO 等多种格式，并提供解压、创建压缩包、加密与资源管理器右键集成。"
+        },
+        "novelgen": {
+            "title": "NovelGen AI",
+            "desc": "利用 LLM 的高性能小说生成工具。"
+        },
+        "ocr_translator": {
+            "title": "OCR Translator",
+            "desc": "基于 VLM 的实时屏幕 OCR 与智能翻译工具，同时提供屏幕截图、录制和窗口放大功能。"
+        },
+        "ocr_rs": {
+            "title": "ocr-rs",
+            "desc": "基于 Rust 与 GPUI 的本地 Windows OCR 应用。使用 PaddleOCR-VL 与 PP-OCRv6 识别韩语、日语竖排文本、公式、表格和图表，可导出为 Markdown、HTML 和可搜索 PDF，并提供 GUI、CLI 与 MCP 服务器。"
+        },
+        "rseeklite": {
+            "title": "RSeekLite",
+            "desc": "基于 Rust 与 Slint 的超轻量 Windows 文件搜索工具。支持文件名与路径索引以及文档内容搜索（HWP、Office、PDF 等），提供正则与布尔查询、资源管理器集成、CLI 与 MCP 服务器。"
+        },
+        "rdocs2md": {
+            "title": "rdocs2md",
+            "desc": "基于 Rust 的轻量离线文档转换 CLI。可将 PDF、HWP/HWPX、Office、OpenDocument、RTF、EPUB 等 14 种格式转换为 Markdown、HTML 与 JSON，并提供 MCP 服务器与 CLI。"
+        },
+        "ai_translator": {
+            "title": "AI Translator",
+            "desc": "基于 Tauri、Rust 与 React 的高性能桌面翻译与摘要工具，支持 OpenAI 兼容 API 与 Gemini。"
+        },
+        "wintarotai": {
+            "title": "WintarotAI",
+            "desc": "基于 Tauri、Rust 与 TypeScript 的高级 AI 桌面塔罗占卜应用，提供多种牌阵布局与基于 LLM 的实时深度解读。"
+        },
+        "pdf_simple_editor": {
+            "title": "PDF Simple Editor",
+            "desc": "基于 WinUI 3（.NET 10）的轻量而强大的 PDF 编辑器，采用 iText 9 引擎，支持文本编辑、页面管理、注释与签名等功能。"
+        },
+        "three_kingdoms": {
+            "title": "三国志：天下统一",
+            "desc": "三国志V 风格的回合制策略模拟游戏。围绕 30 座城市展开外交与网格战术战斗，力争统一天下，无需安装即可在浏览器中运行。"
+        },
+        "rmbg": {
+            "title": "图像背景去除工具",
+            "desc": "基于 Slint GUI 的高性能本地图片背景去除工具，支持多种 ONNX 模型并提供快速硬件加速。"
+        },
+        "rust_bmp": {
+            "title": "Alpha PNG 转 32 位 BMP 转换器",
+            "desc": "将去除背景的 PNG 转换为带 Alpha 通道 BMP 的工具，用于三国志系列的新武将头像。"
+        },
+        "video_encoder": {
+            "title": "视频编码器",
+            "desc": "基于 FFmpeg 与 Slint GUI 的高性能批量视频编码工具，支持拖拽操作与直观的进度跟踪。"
+        },
+        "imageworker": {
+            "title": "ImageWorker",
+            "desc": "使用 Rust 与 GPUI 打造的 Windows 图像/视频生成应用。基于 stable-diffusion.cpp 与 GGML CUDA 推理，支持 SDXL、FLUX、Qwen-Image、Z-Image、Wan 2.2 等多种模型以及 LoRA、局部重绘、区域编辑、放大和 Hires fix，并内置 CLI、批处理与 MCP 服务器。"
+        },
+        "rust_upscaler": {
+            "title": "Rust Image Upscaler",
+            "desc": "基于 Rust 与 Slint UI、利用 ONNX Runtime 的高性能图片放大工具。通过 DirectML 可在多种 GPU 上实现硬件加速，可选的 CUDA 构建还支持基于扩散的 Kandinsky ImageSR 2.0 模型。"
+        },
+        "python_ppa": {
+            "title": "专业投资组合分析器",
+            "desc": "用于回测、优化和多组合比较的精密金融分析工具。"
+        },
+        "python_upscaler": {
+            "title": "Python AI Image Upscaler",
+            "desc": "支持 ESRGAN、HAT 等最新 AI 模型，可通过桌面与网页界面轻松将图片放大为高画质。"
+        },
+        "python_onnx": {
+            "title": "AI Upscale Model ONNX Converter",
+            "desc": "将基于 PyTorch 的图像放大模型转换并优化为 ONNX 格式的专业工具集。"
+        },
+        "llm_translator": {
+            "title": "LLM Translator",
+            "desc": "利用 LLM 人工智能的智能 Python 翻译工具。"
+        },
+        "python_novel": {
+            "title": "AI Novel Generator",
+            "desc": "利用 LLM 与 Gradio，按章节自动生成高质量小说的智能工具。"
+        },
+        "encoding_converter": {
+            "title": "编码转换工具",
+            "desc": "自动识别各种文本文件编码并转换为 UTF-8 的实用工具。"
+        },
+        "jasofixer": {
+            "title": "JasoFixer",
+            "desc": "解决文件从 Mac 移到 Windows 后韩文文件名辅音元音分离问题的实用工具。"
+        },
+        "gputray": {
+            "title": "GPUtray",
+            "desc": "可从系统托盘实时监控 GPU 与 CPU 状态的轻量工具，以直观图表显示利用率、温度和显存/内存占用等。"
+        }
+    },
+    "light": {
+        "title": "kirinonakar 的工作室（浅色主题）",
+        "description": "kirinonakar 舒适温馨的工作室。"
+    },
+    "alt": {
+        "meta": {
+            "title": "kirinonakar — 作品集",
+            "description": "用 C#、Kotlin、Rust、Python 打造桌面、Android、网页与 AI 工具的开发者 kirinonakar 的作品集。项目截图与仓库合集。",
+            "og_title": "kirinonakar 的工作室",
+            "og_description": "发现不便之处就亲手打造。项目、截图与仓库归档。",
+            "ld_description": "打造桌面、Android、网页与 AI 工具的开发者"
+        },
+        "nav": {
+            "about": "关于",
+            "flagship": "精选项目",
+            "gallery": "截图",
+            "apps": "网页应用",
+            "repos": "仓库",
+            "contact": "联系"
+        },
+        "hero": {
+            "line1": "发现不便之处",
+            "line2": "就亲手打造。",
+            "lede": "C#、Kotlin、Rust、Python —— 从桌面到 Android、网页与 AI 流水线。为问题挑选合适的工具，把想法一路做到完整产品。",
+            "cta_projects": "查看精选项目",
+            "cta_repos": "仓库归档",
+            "metric_repos": "公开仓库",
+            "metric_stars": "GitHub stars",
+            "metric_langs": "语言",
+            "metric_platforms": "平台"
+        },
+        "id": {
+            "label": "个人简介",
+            "avatar_alt": "kirinonakar 头像",
+            "status": "OPEN TO BUILD",
+            "bio": "从渲染引擎、文件处理到终端侧推理。不局限于某一领域，自己设计并实现所需之物的开发者。",
+            "main_label": "主力",
+            "interest_label": "关注",
+            "interest": "AI Agent · ONNX · 阅读器",
+            "site_label": "站点",
+            "link_classic": "Classic 版",
+            "link_light": "Light 版"
+        },
+        "about": {
+            "title": "如何打造",
+            "sub": "先看问题，再看技术栈。并且对完成度负责。",
+            "p1_title": "需要的就自己实现",
+            "p1_desc": "从复杂渲染、文件处理到 AI 推理。不挑语言与平台，选择最合适的组合。",
+            "p2_title": "做到最后一步",
+            "p2_desc": "不止于原型。打磨分页、缓存、虚拟化等细节，做成真正可用的产品。",
+            "p3_title": "记录并公开",
+            "p3_desc": "所有项目与截图都留在公开仓库。文档和成果就是工作方式。"
+        },
+        "flagship": {
+            "title": "精选项目",
+            "sub": "投入时间最多的四款产品。图片均为各仓库的真实截图。",
+            "app_label": "应用图标",
+            "shot_link": "原始截图",
+            "web_link": "在网页中运行",
+            "items": {
+                "uviewer": {
+                    "desc": "图片、PDF、EPUB 与文本（小说）合于一个应用。在 Win2D 画布上自行实现分页与滚动引擎的桌面阅读器。",
+                    "pills": [
+                        "Win2D",
+                        "PDF 渲染",
+                        "青空文库格式",
+                        "虚拟化",
+                        "信号量预加载"
+                    ],
+                    "points": [
+                        "通过虚拟化让大文本也能流畅浏览",
+                        "基于 DirectWrite 的青空文库横排与竖排渲染",
+                        "图片缓存优化与快速翻页"
+                    ]
+                },
+                "txtaieditor": {
+                    "desc": "在 WinUI 3 + WebView2 混合内核中集成 AI 代理的高级文本编辑器，可流畅编辑 200MB+ 的日志文件。",
+                    "pills": [
+                        "WinUI 3",
+                        "WebView2",
+                        "AI Agent",
+                        "虚拟滚动",
+                        "MCP"
+                    ],
+                    "points": [
+                        "虚拟滚动高速渲染 200MB+ 大文件",
+                        "与 Gemini、OpenAI 等多个提供商及安全凭据的集成",
+                        "Markdown、HTML、LaTeX 预览，集成终端与 Git 面板"
+                    ]
+                },
+                "uviewer_android": {
+                    "desc": "Uviewer 的 Android 版本。通过 WebView 与 JavaScript 注入实现 EPUB／小说阅读器，并自行编写基于 CSS multi-column 的分页引擎。",
+                    "pills": [
+                        "Jetpack Compose",
+                        "WebView",
+                        "JS 分页",
+                        "CSS 竖排",
+                        "RAR5"
+                    ],
+                    "points": [
+                        "基于 Range.getClientRects() 的视觉行级精确分页",
+                        "竖排模式滚动差值公式与遮罩校正",
+                        "通过 sevenzipjbinding 支持解压 RAR5 归档"
+                    ]
+                },
+                "symvacas": {
+                    "desc": "横跨 Android 与网页的全能科学计算器、计算机代数系统（CAS）、绘图工具与高级统计分析平台。",
+                    "pills": [
+                        "SymPy",
+                        "Chaquopy",
+                        "LaTeX 输入",
+                        "WebAssembly",
+                        "Compose"
+                    ],
+                    "points": [
+                        "内置 SymPy 引擎，支持离线符号运算",
+                        "微分、积分、极限、矩阵、ODE、Laplace 变换工作区",
+                        "3D 曲面与微分方程图形，以及 Python、统计、汇率工作区"
+                    ]
+                }
+            }
+        },
+        "media": {
+            "shot_alt": "截图",
+            "icon_alt": "应用图标"
+        },
+        "gallery": {
+            "title": "截图与应用图标",
+            "sub": "仓库中附带的真实图片，点击可打开原图。",
+            "open": "原图"
+        },
+        "apps": {
+            "title": "立即试用",
+            "sub": "与本网站相连的仪表盘、模拟器与游戏合集。",
+            "investment_dashboard": {
+                "title": "投资研究仪表盘",
+                "desc": "在一处管理全球经济指标、投资组合回测器与主要企业分析仪表盘的研究中心。"
+            },
+            "economic_dashboard": {
+                "title": "全球经济仪表盘",
+                "desc": "用 Recharts 与 TailwindCSS 可视化全球经济指标与股市数据。"
+            },
+            "portfolio_backtester": {
+                "title": "专业投资组合回测器",
+                "desc": "对股票、债券等多种资产进行收益模拟与投资组合分析。"
+            },
+            "fire_simulator": {
+                "title": "FIRE 模拟器",
+                "desc": "根据资产积累与提取率模拟提前退休的财务状况。"
+            },
+            "symvacas": {
+                "title": "SymvaCAS Web",
+                "desc": "在浏览器中直接使用的 CAS、绘图与统计工作区。"
+            },
+            "solar_system": {
+                "title": "太阳系模拟器",
+                "desc": "交互式 3D 太阳系，可调节行星轨道、自转与时间倍速。"
+            },
+            "gargantua": {
+                "title": "Gargantua 黑洞模拟器",
+                "desc": "史瓦西黑洞实时光线追踪：引力透镜、吸积盘与多普勒集束。"
+            },
+            "chess": {
+                "title": "国际象棋",
+                "desc": "纯 JavaScript 国际象棋，支持电脑对战、双人对局、难度调节与悔棋。"
+            },
+            "reversi": {
+                "title": "黑白棋",
+                "desc": "8×8 黑白棋（奥赛罗），支持电脑对战、三档难度、落子提示与悔棋。"
+            },
+            "gomoku": {
+                "title": "五子棋",
+                "desc": "15×15 五子棋，五连取胜、电脑对战、悔棋与画布渲染。"
+            },
+            "three_kingdoms": {
+                "title": "三国志：天下统一",
+                "desc": "三国志V 风格的回合制策略，围绕 30 座城市的外交与战斗力争统一天下。"
+            },
+            "invest_archive": {
+                "title": "投资研究归档",
+                "desc": "按指标分类的分析报告以及美国遗产税计算器等研究工具合集。"
+            }
+        },
+        "repos": {
+            "title": "仓库归档",
+            "sub": "按领域整理的公开仓库。卡片预览均为各仓库的真实截图。",
+            "filter_label": "仓库分类筛选",
+            "chip_all": "全部",
+            "note": "// 正在显示 {count} 个仓库 · 点击卡片可前往 GitHub 或在线演示",
+            "noscript": "仓库列表由 JavaScript 显示。",
+            "noscript_link": "在 GitHub 查看全部",
+            "badge_shot": "Screenshot",
+            "badge_repo": "Repository",
+            "open_web": "在网页中打开",
+            "cat_viewer": "阅读器 · 编辑器",
+            "cat_ai": "AI · 媒体",
+            "cat_vision": "图像 · 视觉",
+            "cat_calc": "计算 · 金融",
+            "cat_game": "游戏 · 模拟",
+            "cat_system": "系统工具"
+        },
+        "contact": {
+            "title": "一起打造",
+            "sub": "欢迎项目合作、技术讨论，或者只是打个招呼。",
+            "cta_github": "GitHub 主页",
+            "cta_repos": "浏览项目"
+        },
+        "footer": {
+            "classic": "Classic",
+            "light": "Light",
+            "top": "回到顶部"
+        }
+    }
+}

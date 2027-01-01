@@ -1,0 +1,415 @@
+{
+    "meta": {
+        "title": "kirinonakarの作業室",
+        "description": "C#、C++、Kotlin、Python、Rust など様々な言語で実用的なツールを作る開発者の作業室です。"
+    },
+    "nav": {
+        "language": "言語"
+    },
+    "hero": {
+        "title": "kirinonakarの作業室",
+        "subtitle": "C#、C++、Kotlin、Python、Rust など様々な言語で実用的なツールを作る開発者のスペースです。日常の不便をコードで解決する楽しさを記録しています。",
+        "cta_projects": "プロジェクトを見る",
+        "cta_github": "GitHub プロフィール"
+    },
+    "sections": {
+        "investment": "投資リサーチ",
+        "apps": "Web アプリケーション",
+        "repos": "注目リポジトリ"
+    },
+    "ui": {
+        "premium": "プレミアム",
+        "featured": "注目",
+        "new": "新着",
+        "tool": "ツール",
+        "game": "ゲーム",
+        "enter_dashboard": "ダッシュボードを開く",
+        "launch_app": "アプリを起動",
+        "research": "リサーチ",
+        "financial_analysis": "財務分析",
+        "launch_terminal": "ターミナルを開く",
+        "open_archive": "アーカイブを開く"
+    },
+    "theme": {
+        "light": "ライト",
+        "light_title": "ライトテーマに切り替える",
+        "dark": "ダーク",
+        "dark_title": "ダークテーマに切り替える"
+    },
+    "footer": {
+        "copyright": "© 2026 kirinonakar. All rights reserved."
+    },
+    "apps": {
+        "investment_dashboard": {
+            "title": "投資リサーチ・ダッシュボード",
+            "desc": "世界の経済指標、ポートフォリオ・バックテスター、主要企業の分析ダッシュボードを一か所で確認できます。"
+        },
+        "economic_dashboard": {
+            "title": "グローバル経済ダッシュボード",
+            "desc": "React、Recharts、TailwindCSS を使って世界の経済指標と株式市場データを可視化するプレミアムダッシュボードです。"
+        },
+        "portfolio_backtester": {
+            "title": "プロ・ポートフォリオ・バックテスター",
+            "desc": "React、Vite、Cloudflare Pages を基盤とした高性能ポートフォリオ・バックテスト／分析ツールです。過去データによる収益率シミュレーションとリスク指標を提供します。"
+        },
+        "fire_simulator": {
+            "title": "FIRE シミュレーター",
+            "desc": "資産形成と取り崩し率を考慮し、引退後の家計状況をシミュレーションできる高度な Web ツールです。"
+        },
+        "symvacas": {
+            "title": "SymvaCAS",
+            "desc": "SymvaCAS は Android と Web に対応したオールインワン関数電卓・数式処理システム（CAS）・グラフ作成ツールであり、高度な統計分析プラットフォームです。"
+        },
+        "solar_system": {
+            "title": "太陽系シミュレーター",
+            "desc": "Three.js と WebGL によるインタラクティブな太陽系シミュレーターです。惑星の軌道と自転を 3D で探索し、時間の倍速を調整できます。"
+        },
+        "gargantua": {
+            "title": "ガルガンチュア・ブラックホール・シミュレーター",
+            "desc": "WebGL2 シェーダーで実装したシュヴァルツシルト・ブラックホールのリアルタイム光線追跡シミュレーターです。重力レンズ・降着円盤・ドップラー・ビーミング・重力赤方偏移を観測設定スライダーで切り替えられます。"
+        },
+        "chess": {
+            "title": "チェス",
+            "desc": "ピュア JavaScript で実装したインタラクティブなチェスゲームです。コンピュータ対戦、二人対戦、難易度調整、待った、盤面反転に対応しています。"
+        },
+        "reversi": {
+            "title": "リバーシ",
+            "desc": "8×8 盤のリバーシ（オセロ）です。二人対戦とコンピュータ対戦、3 段階の難易度、着手可能マスの表示、待ったに対応し、マウス・タッチ・キーボードで操作できます。"
+        },
+        "gomoku": {
+            "title": "五目並べ",
+            "desc": "15×15 盤の五目並べです。縦・横・斜めに 5 連を並べて勝負し、二人対戦とコンピュータ対戦、待った、マウス・タッチ・キーボード操作に対応しています。"
+        },
+        "three_kingdoms": {
+            "title": "三国志：天下統一",
+            "desc": "三国志V 風のターン制ストラテジーシミュレーションゲームです。30 の都市をめぐり勢力間の外交と戦闘を繰り広げて天下統一を目指し、インストール不要でブラウザからすぐに実行できます。"
+        }
+    },
+    "repos": {
+        "uviewer": {
+            "title": "Uviewer",
+            "desc": "画像とテキストのための強力なデスクトップビューアーです。"
+        },
+        "uviewer_android": {
+            "title": "Uviewer Android",
+            "desc": "Uviewer のモバイル版で、Android に最適化されたビューアー体験を提供します。"
+        },
+        "txtaieditor": {
+            "title": "TxtAIEditor",
+            "desc": "WinUI 3 と WebView2 のハイブリッドコアを基盤とした、AI エージェント統合型のプレミアムデスクトップテキストエディターです。"
+        },
+        "symvacas": {
+            "title": "SymvaCAS",
+            "desc": "SymvaCAS は Android と Web に対応したオールインワン関数電卓・数式処理システム（CAS）・グラフ作成ツールであり、高度な統計分析プラットフォームです。"
+        },
+        "aimediaworker": {
+            "title": "AIMediaWorker",
+            "desc": "WinUI 3 と libmpv による Windows 向け AI メディアプレーヤーです。Qwen3-ASR でオフラインのリアルタイム自動字幕を生成し、LLM・Gemini API で字幕翻訳と要約をストリーミング提供、RTX Video Super Resolution やカメラ／マイクのライブ字幕にも対応します。"
+        },
+        "archiverclick": {
+            "title": "ArchiveRclick",
+            "desc": "Slint GUI によるポータブルな Windows x64 圧縮マネージャーです。同梱の 7-Zip と libarchive により ZIP、7z、RAR、TAR、ISO などの形式に対応し、展開・圧縮作成・暗号化・エクスプローラーの右クリック統合を提供します。"
+        },
+        "novelgen": {
+            "title": "NovelGen AI",
+            "desc": "LLM を活用した高性能な小説生成ツールです。"
+        },
+        "ocr_translator": {
+            "title": "OCR Translator",
+            "desc": "VLM ベースのリアルタイム画面 OCR とインテリジェント翻訳ツールです。画面キャプチャや録画、ウィンドウ拡大機能も備えています。"
+        },
+        "ocr_rs": {
+            "title": "ocr-rs",
+            "desc": "Rust と GPUI によるローカル Windows OCR アプリです。PaddleOCR-VL と PP-OCRv6 で韓国語・日本語の縦書き・数式・表・グラフを認識し、Markdown・HTML・検索可能な PDF に出力、GUI・CLI・MCP サーバーを提供します。"
+        },
+        "rseeklite": {
+            "title": "RSeekLite",
+            "desc": "Rust と Slint による超軽量 Windows ファイル検索ツールです。ファイル名・パスのインデックスと文書内容の検索（HWP、Office、PDF など）に対応し、正規表現・ブール検索、エクスプローラー連携、CLI と MCP サーバーを提供します。"
+        },
+        "rdocs2md": {
+            "title": "rdocs2md",
+            "desc": "Rust 製の軽量オフライン文書変換 CLI です。PDF、HWP/HWPX、Office、OpenDocument、RTF、EPUB など 14 形式を Markdown・HTML・JSON に変換し、MCP サーバーと CLI を提供します。"
+        },
+        "ai_translator": {
+            "title": "AI Translator",
+            "desc": "Tauri、Rust、React をベースにした高性能デスクトップ翻訳・要約ツールです。OpenAI 互換 API と Gemini に対応しています。"
+        },
+        "wintarotai": {
+            "title": "WintarotAI",
+            "desc": "Tauri、Rust、TypeScript によるプレミアム AI デスクトップタロットリーディングアプリです。多彩なスプレッド配置と LLM によるリアルタイムの深い解説を提供します。"
+        },
+        "pdf_simple_editor": {
+            "title": "PDF Simple Editor",
+            "desc": "WinUI 3（.NET 10）ベースの軽量で強力な PDF エディターです。iText 9 エンジンによりテキスト編集、ページ管理、注釈、署名などをサポートします。"
+        },
+        "three_kingdoms": {
+            "title": "三国志：天下統一",
+            "desc": "三国志V 風のターン制ストラテジーシミュレーションゲームです。30 の都市をめぐって外交とグリッド戦術の戦闘を繰り広げ、天下統一を目指します。インストール不要でブラウザから実行できます。"
+        },
+        "rmbg": {
+            "title": "画像背景除去ツール",
+            "desc": "Slint GUI を活用した高性能なローカル画像背景除去ツールです。多様な ONNX モデルに対応し、高速なハードウェアアクセラレーションを提供します。"
+        },
+        "rust_bmp": {
+            "title": "アルファ付き PNG → 32bit BMP 変換ツール",
+            "desc": "三国志シリーズの新武将用に、背景を除去した PNG をアルファチャンネル付き BMP に変換するツールです。"
+        },
+        "video_encoder": {
+            "title": "動画エンコーダー",
+            "desc": "FFmpeg と Slint GUI を活用した高性能な一括動画エンコードツールです。ドラッグ＆ドロップと直感的な進捗表示に対応しています。"
+        },
+        "imageworker": {
+            "title": "ImageWorker",
+            "desc": "Rust と GPUI で作った Windows 向け画像・動画生成アプリです。stable-diffusion.cpp と GGML CUDA 推論を基盤に SDXL、FLUX、Qwen-Image、Z-Image、Wan 2.2 など多彩なモデルと LoRA、インペインティング、領域編集、アップスケール、Hires fix に対応し、CLI・バッチ・MCP サーバーを内蔵しています。"
+        },
+        "rust_upscaler": {
+            "title": "Rust Image Upscaler",
+            "desc": "Rust と Slint UI をベースに ONNX Runtime を活用した高性能画像アップスケーラーです。DirectML により多くの GPU でハードウェアアクセラレーションが利用でき、オプションの CUDA ビルドでは拡散ベースの Kandinsky ImageSR 2.0 モデルも使用できます。"
+        },
+        "python_ppa": {
+            "title": "プロ・ポートフォリオ・アナライザー",
+            "desc": "バックテスト、最適化、複数ポートフォリオの比較のための高度な金融分析ツールです。"
+        },
+        "python_upscaler": {
+            "title": "Python AI Image Upscaler",
+            "desc": "ESRGAN、HAT などの最新 AI モデルに対応し、デスクトップと Web インターフェースから手軽に画像を高画質化できるツールです。"
+        },
+        "python_onnx": {
+            "title": "AI Upscale Model ONNX Converter",
+            "desc": "PyTorch ベースの画像アップスケーリングモデルを ONNX 形式に変換・最適化する専門ツールセットです。"
+        },
+        "llm_translator": {
+            "title": "LLM Translator",
+            "desc": "LLM を活用したインテリジェントな Python 翻訳ユーティリティです。"
+        },
+        "python_novel": {
+            "title": "AI Novel Generator",
+            "desc": "LLM と Gradio を活用し、高品質な小説を章ごとに自動生成するインテリジェントツールです。"
+        },
+        "encoding_converter": {
+            "title": "文字コード変換ツール",
+            "desc": "さまざまなテキストファイルの文字コードを自動認識し、UTF-8 に変換するユーティリティです。"
+        },
+        "jasofixer": {
+            "title": "JasoFixer",
+            "desc": "Mac から Windows にファイルを移動した際にハングルファイル名の字母が分離する現象を解決するユーティリティです。"
+        },
+        "gputray": {
+            "title": "GPUtray",
+            "desc": "システムトレイから GPU と CPU の状態をリアルタイムに監視できる軽量ツールです。使用率、温度、メモリ占有率などを直感的なグラフで提供します。"
+        }
+    },
+    "light": {
+        "title": "kirinonakarの作業室 (Light Theme)",
+        "description": "kirinonakar の心地よく温かい作業室。"
+    },
+    "alt": {
+        "meta": {
+            "title": "kirinonakar — ポートフォリオ",
+            "description": "C#、Kotlin、Rust、Python でデスクトップ・Android・Web・AI ツールを作る開発者 kirinonakar のポートフォリオ。プロジェクトのスクリーンショットとリポジトリ集。",
+            "og_title": "kirinonakarの作業室",
+            "og_description": "不便を見つけたら自分で作る。プロジェクト、スクリーンショット、リポジトリのアーカイブ。",
+            "ld_description": "デスクトップ、Android、Web、AI ツールを作る開発者"
+        },
+        "nav": {
+            "about": "紹介",
+            "flagship": "主要プロジェクト",
+            "gallery": "スクリーンショット",
+            "apps": "Web アプリ",
+            "repos": "リポジトリ",
+            "contact": "お問い合わせ"
+        },
+        "hero": {
+            "line1": "不便を見つけたら",
+            "line2": "自分で作ります。",
+            "lede": "C#、Kotlin、Rust、Python — デスクトップから Android、Web、AI パイプラインまで。問題に合った道具を選び、アイデアを完成品まで仕上げます。",
+            "cta_projects": "主要プロジェクトを見る",
+            "cta_repos": "リポジトリのアーカイブ",
+            "metric_repos": "公開リポジトリ",
+            "metric_stars": "GitHub stars",
+            "metric_langs": "言語",
+            "metric_platforms": "プラットフォーム"
+        },
+        "id": {
+            "label": "プロフィール概要",
+            "avatar_alt": "kirinonakar プロフィールアイコン",
+            "status": "OPEN TO BUILD",
+            "bio": "レンダリングエンジン、ファイル処理、オンデバイス推論まで。特定の分野に限らず、必要なものを自ら設計し実装する開発者です。",
+            "main_label": "主力",
+            "interest_label": "関心",
+            "interest": "AI Agent · ONNX · ビューアー",
+            "site_label": "サイト",
+            "link_classic": "Classic 版",
+            "link_light": "Light 版"
+        },
+        "about": {
+            "title": "どう作るか",
+            "sub": "技術スタックより先に問題を見ます。そして完成度まで責任を持ちます。",
+            "p1_title": "必要なものは自分で",
+            "p1_desc": "複雑なレンダリング、ファイル処理、AI 推論まで。言語とプラットフォームを問わず最適な組み合わせを選びます。",
+            "p2_title": "最後まで完成させる",
+            "p2_desc": "プロトタイプで止まりません。ページネーション、キャッシュ、仮想化といった細部を磨き、実際に使える製品にします。",
+            "p3_title": "記録して公開する",
+            "p3_desc": "すべてのプロジェクトとスクリーンショットを公開リポジトリに残します。ドキュメントと成果物がそのまま仕事の作法です。"
+        },
+        "flagship": {
+            "title": "主要プロジェクト",
+            "sub": "最も時間を注いだ 4 つの製品。画像は各リポジトリの実際のスクリーンショットです。",
+            "app_label": "アプリアイコン",
+            "shot_link": "スクリーンショット原本",
+            "web_link": "Web で実行",
+            "items": {
+                "uviewer": {
+                    "desc": "画像・PDF・EPUB・テキスト（小説）を 1 つのアプリで。Win2D キャンバスに独自のページネーションとスクロールエンジンを実装したデスクトップビューアー。",
+                    "pills": [
+                        "Win2D",
+                        "PDF レンダリング",
+                        "青空文庫フォーマット",
+                        "仮想化",
+                        "セマフォ先読み"
+                    ],
+                    "points": [
+                        "仮想化により大容量テキストも途切れず探索",
+                        "DirectWrite ベースの横書き・縦書きレンダリング",
+                        "画像キャッシュの最適化と高速なページ移動"
+                    ]
+                },
+                "txtaieditor": {
+                    "desc": "WinUI 3 + WebView2 のハイブリッドコアに AI エージェントを統合したプレミアムテキストエディター。200MB+ のログファイルも快適に編集できます。",
+                    "pills": [
+                        "WinUI 3",
+                        "WebView2",
+                        "AI Agent",
+                        "仮想スクロール",
+                        "MCP"
+                    ],
+                    "points": [
+                        "仮想スクロールで 200MB+ の大容量ファイルを高速描画",
+                        "Gemini や OpenAI など複数プロバイダーと安全な認証情報の連携",
+                        "Markdown・HTML・LaTeX プレビュー、ターミナル・Git パネル統合"
+                    ]
+                },
+                "uviewer_android": {
+                    "desc": "Uviewer の Android 版。WebView と JavaScript 注入で EPUB／小説の e-reader を実装し、CSS multi-column ベースのページネーションエンジンを自ら書きました。",
+                    "pills": [
+                        "Jetpack Compose",
+                        "WebView",
+                        "JS ページネーション",
+                        "CSS 縦書き",
+                        "RAR5"
+                    ],
+                    "points": [
+                        "Range.getClientRects() による視覚的ライン単位の精密ページネーション",
+                        "縦書きモードのスクロール差分式とマスク補正",
+                        "sevenzipjbinding による RAR5 アーカイブ抽出"
+                    ]
+                },
+                "symvacas": {
+                    "desc": "Android と Web を横断するオールインワン関数電卓・数式処理システム（CAS）・グラフ作成ツール・高度な統計分析プラットフォーム。",
+                    "pills": [
+                        "SymPy",
+                        "Chaquopy",
+                        "LaTeX 入力",
+                        "WebAssembly",
+                        "Compose"
+                    ],
+                    "points": [
+                        "SymPy エンジン内蔵でオフラインの記号演算に対応",
+                        "微分・積分・極限・行列・ODE・Laplace 変換ワークスペース",
+                        "3D 曲面・微分方程式グラフ、Python・統計・為替ワークスペース"
+                    ]
+                }
+            }
+        },
+        "media": {
+            "shot_alt": "スクリーンショット",
+            "icon_alt": "アプリアイコン"
+        },
+        "gallery": {
+            "title": "スクリーンショット & アプリアイコン",
+            "sub": "リポジトリに含まれる実際の画像です。クリックすると原寸で開きます。",
+            "open": "原本"
+        },
+        "apps": {
+            "title": "すぐに試す",
+            "sub": "このサイトとつながるダッシュボード、シミュレーター、ゲーム集。",
+            "investment_dashboard": {
+                "title": "投資リサーチ・ダッシュボード",
+                "desc": "世界の経済指標、ポートフォリオ・バックテスター、主要企業の分析ダッシュボードを一か所で管理するリサーチハブ。"
+            },
+            "economic_dashboard": {
+                "title": "グローバル経済ダッシュボード",
+                "desc": "Recharts と TailwindCSS で世界の経済指標と株式市場データを可視化。"
+            },
+            "portfolio_backtester": {
+                "title": "プロ・ポートフォリオ・バックテスター",
+                "desc": "株式・債券など多様な資産の収益率シミュレーションとポートフォリオ分析。"
+            },
+            "fire_simulator": {
+                "title": "FIRE シミュレーター",
+                "desc": "資産形成と取り崩し率から早期退職の家計状況をシミュレーション。"
+            },
+            "symvacas": {
+                "title": "SymvaCAS Web",
+                "desc": "ブラウザですぐに使える CAS・グラフ・統計ワークスペース。"
+            },
+            "solar_system": {
+                "title": "太陽系シミュレーター",
+                "desc": "インタラクティブな 3D 太陽系。惑星の軌道と自転、時間の倍速を調整。"
+            },
+            "gargantua": {
+                "title": "ガルガンチュア・ブラックホール・シミュレーター",
+                "desc": "シュヴァルツシルト・ブラックホールのリアルタイム光線追跡。重力レンズ・降着円盤・ドップラー・ビーミング。"
+            },
+            "chess": {
+                "title": "チェス",
+                "desc": "ピュア JavaScript のチェス。コンピュータ対戦・二人対戦・難易度調整・待った。"
+            },
+            "reversi": {
+                "title": "リバーシ",
+                "desc": "8×8 リバーシ（オセロ）。コンピュータ対戦・3 段階の難易度・着手ヒント・待った。"
+            },
+            "gomoku": {
+                "title": "五目並べ",
+                "desc": "15×15 の五目並べ。5 連の勝負・コンピュータ対戦・待った・キャンバス描画。"
+            },
+            "three_kingdoms": {
+                "title": "三国志：天下統一",
+                "desc": "三国志V 風のターン制戦略。30 の都市の外交と戦闘で天下統一を目指します。"
+            },
+            "invest_archive": {
+                "title": "投資リサーチ・アーカイブ",
+                "desc": "指標ごとの分析レポートと米国相続税計算機などのリサーチツール集。"
+            }
+        },
+        "repos": {
+            "title": "リポジトリのアーカイブ",
+            "sub": "分野ごとに整理した公開リポジトリ。カードのプレビューは各リポジトリの実際のスクリーンショットです。",
+            "filter_label": "リポジトリ分類フィルター",
+            "chip_all": "全体",
+            "note": "// {count} 件のリポジトリを表示中 · カードを押すと GitHub またはライブデモへ移動します",
+            "noscript": "リポジトリ一覧は JavaScript で表示されます。",
+            "noscript_link": "GitHub で全体を見る",
+            "badge_shot": "Screenshot",
+            "badge_repo": "Repository",
+            "open_web": "Web で開く",
+            "cat_viewer": "ビューアー・エディター",
+            "cat_ai": "AI・メディア",
+            "cat_vision": "画像・ビジョン",
+            "cat_calc": "計算・金融",
+            "cat_game": "ゲーム・シミュレーション",
+            "cat_system": "システムユーティリティ"
+        },
+        "contact": {
+            "title": "一緒に作りましょう",
+            "sub": "プロジェクトの協業、技術的な議論、または簡単な挨拶も歓迎します。",
+            "cta_github": "GitHub プロフィール",
+            "cta_repos": "プロジェクトを見る"
+        },
+        "footer": {
+            "classic": "Classic",
+            "light": "Light",
+            "top": "ページ上部へ"
+        }
+    }
+}

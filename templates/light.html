@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="{{html_lang}}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{light.title}}</title>
+    <meta name="description" content="{{light.description}}">
+    <link rel="canonical" href="{{canonical_url}}">
+{{hreflang_links}}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{light.title}}">
+    <meta property="og:description" content="{{light.description}}">
+    <meta property="og:url" content="{{canonical_url}}">
+    <meta property="og:locale" content="{{og_locale}}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{light.title}}">
+    <meta name="twitter:description" content="{{light.description}}">
+    <link rel="stylesheet" href="{{base}}style_light.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Outfit:wght@500;800&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="{{base}}git_profile.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="{{base}}git_profile.ico" type="image/x-icon">
+    <style>
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .app-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .app-card {
+                padding: 1.5rem;
+                min-height: auto;
+            }
+
+            .repo-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        /* 딥/다크 테마 이동용 버튼 */
+        .theme-switch {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(45, 40, 35, 0.4);
+            color: #fff;
+            padding: 0.8rem 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .theme-switch:hover {
+            background: var(--accent-color);
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(212, 163, 115, 0.4);
+        }
+    </style>
+    <script>
+        // Remember the language picked from the switcher so the entry page
+        // never overrides an explicit choice on later visits.
+        (function () {
+            var STORAGE_KEY = 'kirinonakar-lang';
+            document.addEventListener('click', function (event) {
+                var link = event.target.closest ? event.target.closest('.lang-switch a[data-lang]') : null;
+                if (!link) {
+                    return;
+                }
+                try {
+                    localStorage.setItem(STORAGE_KEY, link.getAttribute('data-lang'));
+                } catch (error) {
+                    /* private mode or storage disabled */
+                }
+            });
+        })();
+    </script>
+{{#if is_entry}}
+    <script>
+        // Entry page only: redirect to the version matching the browser language.
+        (function () {
+            var STORAGE_KEY = 'kirinonakar-lang';
+            var LOCALES = {{entry_locales_js}};
+
+            function hrefFor(code) {
+                for (var i = 0; i < LOCALES.length; i++) {
+                    if (LOCALES[i].code === code) {
+                        return LOCALES[i].href;
+                    }
+                }
+                return null;
+            }
+
+            var saved = null;
+            try {
+                saved = localStorage.getItem(STORAGE_KEY);
+            } catch (error) {
+                saved = null;
+            }
+
+            var target = saved ? hrefFor(saved) : null;
+
+            if (!target && !saved) {
+                var preferred = navigator.languages || [navigator.language || ''];
+                for (var i = 0; i < preferred.length && !target; i++) {
+                    var primary = String(preferred[i] || '').toLowerCase().split('-')[0];
+                    for (var j = 0; j < LOCALES.length; j++) {
+                        if (LOCALES[j].matches.indexOf(primary) !== -1) {
+                            target = LOCALES[j].href;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (target) {
+                location.replace(target);
+            }
+        })();
+    </script>
+{{/if}}
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <main class="container">
+        <nav class="lang-switch" aria-label="{{nav.language}}">{{#each lang_links}}
+            <a href="{{href}}" hreflang="{{hreflang}}" lang="{{hreflang}}" data-lang="{{code}}"{{current_attrs}}>{{label}}</a>{{/each}}
+        </nav>
+
+        <header class="hero" id="home">
+            <a href="{{base}}index.html" class="title-link">
+                <h1 class="glow-text">{{hero.title}}</h1>
+            </a>
+            <p class="subtitle">{{hero.subtitle}}</p>
+            <div class="cta-group">
+                <a href="#apps" class="btn btn-primary" id="btn-explore">{{hero.cta_projects}}</a>
+                <a href="https://github.com/kirinonakar" class="btn btn-secondary" target="_blank">{{hero.cta_github}}</a>
+            </div>
+        </header>
+
+        <section class="investment-research" id="investment"
+            style="width: 100%; margin-bottom: 4rem; animation: fadeInUp 1s ease-out 0.1s both;">
+            <h2 class="section-title">{{sections.investment}}</h2>
+            <div class="app-grid">{{#each investment}}
+                <a href="{{href}}" class="app-card"{{card_attrs}}{{link_attrs}}>
+                    <div class="app-badge"{{badge_attrs}}>{{badge}}</div>
+                    <div class="app-content">
+                        <div class="repo-header">
+                            <span class="repo-lang"{{tech_attrs}}>{{tech}}</span>
+                        </div>
+                        <h3>{{title}}</h3>
+                        <p>{{desc}}</p>
+                        <div class="app-link"{{cta_attrs}}>{{cta}} <span class="arrow">→</span></div>
+                    </div>
+                </a>{{/each}}
+            </div>
+        </section>
+
+        <section class="featured-apps" id="apps">
+            <h2 class="section-title">{{sections.apps}}</h2>
+            <div class="app-grid">{{#each apps}}
+                <a href="{{href}}" class="app-card"{{card_attrs}}{{link_attrs}}>
+                    <div class="app-badge"{{badge_attrs}}>{{badge}}</div>
+                    <div class="app-content">
+                        <div class="repo-header">
+                            <span class="repo-lang"{{tech_attrs}}>{{tech}}</span>
+                        </div>
+                        <h3>{{title}}</h3>
+                        <p>{{desc}}</p>
+                        <div class="app-link"{{cta_attrs}}>{{cta}} <span class="arrow">→</span></div>
+                    </div>
+                </a>{{/each}}
+            </div>
+        </section>
+
+        <section class="repos" id="repos">
+            <h2 class="section-title">{{sections.repos}}</h2>
+            <div class="repo-grid">{{#each repos}}
+                <a href="{{href}}" class="repo-card"{{link_attrs}}>
+                    <div class="repo-header">
+                        <span class="repo-lang">{{tech}}</span>
+                    </div>
+                    <h3>{{title}}</h3>
+                    <p>{{desc}}</p>
+                </a>{{/each}}
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>{{footer.copyright}}</p>
+        </footer>
+    </main>
+
+    <a href="{{base}}index.html" class="theme-switch" title="{{theme.dark_title}}">🌙 {{theme.dark}}</a>
+
+    <script>
+        // 부드러운 스크롤 (btn-explore)
+        document.getElementById('btn-explore').addEventListener('click', function (e) {
+            e.preventDefault();
+            document.getElementById('apps').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+
+</html>

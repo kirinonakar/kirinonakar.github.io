@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="{{html_lang}}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08080a">
+    <title>{{alt.meta.title}}</title>
+        <meta name="description" content="{{alt.meta.description}}">
+    <link rel="canonical" href="{{canonical_url}}">
+{{hreflang_links}}
+    <meta property="og:type" content="website">
+        <meta property="og:title" content="{{alt.meta.og_title}}">
+        <meta property="og:description" content="{{alt.meta.og_description}}">
+    <meta property="og:image" content="https://github.com/kirinonakar.png?size=400">
+    <meta property="og:url" content="{{canonical_url}}">
+    <meta property="og:locale" content="{{og_locale}}">
+    <link rel="icon" href="git_profile.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="git_profile.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://raw.githubusercontent.com">
+    <link rel="preconnect" href="https://cdn.simpleicons.org">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "kirinonakar",
+        "url": "https://kirinonakar.github.io/",
+        "sameAs": ["https://github.com/kirinonakar"],
+        "description": "{{alt.meta.ld_description}}"
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg: #08080a;
+            --card: rgba(255, 255, 255, .035);
+            --card-hi: rgba(255, 255, 255, .06);
+            --line: rgba(255, 255, 255, .085);
+            --line-hi: rgba(255, 255, 255, .17);
+            --text: #eae8e1;
+            --muted: #a09e95;
+            --faint: #6e6c65;
+            --gold: #e0b25a;
+            --gold-soft: rgba(224, 178, 90, .13);
+            --mint: #8fd4c0;
+            --radius: 16px;
+            --maxw: 1120px;
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --font-mono: 'DM Mono', monospace;
+        }
+
+        *,
+        *::before,
+        *::after { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 15.5px;
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(900px 620px at 12% -12%, rgba(224, 178, 90, .16), transparent 62%),
+                radial-gradient(820px 520px at 90% 4%, rgba(74, 143, 192, .13), transparent 62%),
+                radial-gradient(760px 700px at 50% 108%, rgba(123, 104, 212, .11), transparent 62%),
+                #08080a;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+            -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+        }
+
+        img { max-width: 100%; display: block; }
+        a { color: inherit; }
+        ::selection { background: rgba(224, 178, 90, .3); color: #fff; }
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+        .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+        /* ── progress + nav ── */
+        .progress {
+            position: fixed; top: 0; left: 0; height: 2px; width: 0;
+            background: linear-gradient(90deg, var(--gold), var(--mint));
+            z-index: 120; transition: width .08s linear;
+        }
+
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(8, 8, 10, .72);
+            backdrop-filter: blur(16px) saturate(150%);
+            -webkit-backdrop-filter: blur(16px) saturate(150%);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-in {
+            max-width: var(--maxw); margin: 0 auto; padding: 0 24px;
+            height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 18px;
+        }
+
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
+        .brand img { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-hi); }
+        .brand b { font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; color: var(--gold); letter-spacing: .02em; }
+
+        .nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+        .nav-links a {
+            display: block; padding: 7px 12px; border-radius: 999px;
+            font-size: 12.5px; color: var(--muted); text-decoration: none; transition: .18s;
+        }
+        .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
+        .nav-links a.active { color: var(--gold); background: var(--gold-soft); }
+
+        .nav-cta {
+            flex: none; font-family: var(--font-mono); font-size: 11.5px;
+            color: var(--text); text-decoration: none; padding: 7px 14px;
+            border: 1px solid var(--line-hi); border-radius: 999px; transition: .18s;
+        }
+        .nav-cta:hover { border-color: var(--gold); color: var(--gold); }
+
+        /* ── hero ── */
+        .hero {
+            padding: 138px 0 74px;
+            display: grid; grid-template-columns: 1.3fr .82fr; gap: 52px; align-items: center;
+        }
+
+        .eyebrow {
+            font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .18em;
+            text-transform: uppercase; color: var(--gold); display: flex; align-items: center;
+            gap: 10px; margin: 0 0 22px;
+        }
+        .eyebrow::before { content: ''; width: 30px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+
+        h1 {
+            font-family: var(--font-display); font-size: clamp(38px, 5.4vw, 64px);
+            line-height: 1.05; letter-spacing: -.028em; font-weight: 800;
+            margin: 0 0 20px; text-wrap: balance;
+        }
+        .grad {
+            background: linear-gradient(100deg, #f6d99b, var(--gold) 46%, #b98b3d);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .lede { color: var(--muted); font-size: 16px; max-width: 48ch; margin: 0 0 28px; }
+
+        .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+        .btn {
+            font-size: 13.5px; font-weight: 500; padding: 11px 22px; border-radius: 999px;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: .2s;
+        }
+        .btn-primary { background: var(--gold); color: #14120c; box-shadow: 0 10px 30px -14px rgba(224, 178, 90, .8); }
+        .btn-primary:hover { transform: translateY(-2px); background: #edc273; }
+        .btn-ghost { border: 1px solid var(--line-hi); color: var(--muted); }
+        .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+        .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; border-top: 1px solid var(--line); padding-top: 22px; }
+        .metric b { display: block; font-family: var(--font-display); font-size: 23px; font-weight: 800; line-height: 1.1; }
+        .metric span { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+
+        /* ── identity card ── */
+        .id-card {
+            position: relative; border-radius: 20px; padding: 24px;
+            background: linear-gradient(165deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .018));
+            border: 1px solid var(--line);
+            box-shadow: 0 34px 70px -38px rgba(0, 0, 0, .95);
+        }
+        .id-card::after {
+            content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+            background: linear-gradient(140deg, rgba(224, 178, 90, .55), transparent 42%, rgba(143, 212, 192, .35));
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+        }
+        .id-top { display: flex; align-items: center; gap: 12px; }
+        .avatar { width: 52px; height: 52px; border-radius: 14px; border: 1px solid var(--line-hi); flex: none; }
+        .id-name { font-family: var(--font-display); font-weight: 700; font-size: 17px; margin: 0; }
+        .id-role { font-family: var(--font-mono); font-size: 10.5px; color: var(--faint); margin: 2px 0 0; }
+        .id-status {
+            margin-left: auto; font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em;
+            color: var(--mint); border: 1px solid rgba(143, 212, 192, .3); background: rgba(143, 212, 192, .08);
+            padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+        }
+        .id-bio { font-size: 13px; color: var(--muted); margin: 20px 0 18px; }
+        .id-meta { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+        .id-meta li { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 11px; border-bottom: 1px dashed var(--line); padding-bottom: 8px; }
+        .id-meta li span { color: var(--faint); }
+        .id-meta li b { font-weight: 500; color: var(--text); }
+        .id-links { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+        .id-links a {
+            font-family: var(--font-mono); font-size: 11px; text-decoration: none; color: var(--muted);
+            border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; transition: .18s;
+        }
+        .id-links a:hover { color: var(--gold); border-color: var(--gold); }
+
+        /* ── sections ── */
+        .section { padding: 76px 0; border-top: 1px solid var(--line); }
+        .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+        .sec-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; }
+        .sec-head h2 { font-family: var(--font-display); font-size: clamp(24px, 3vw, 32px); font-weight: 700; letter-spacing: -.02em; margin: 0; }
+        .sec-head p { margin: 0; color: var(--faint); font-size: 13px; max-width: 44ch; }
+
+        .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .pillar { border: 1px solid var(--line); border-radius: 14px; padding: 22px; background: var(--card); }
+        .pillar .num { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; color: var(--gold); }
+        .pillar h3 { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin: 14px 0 8px; }
+        .pillar p { font-size: 13px; color: var(--muted); margin: 0; }
+        .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+        .stack span {
+            display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono);
+            font-size: 11px; color: var(--muted); border: 1px solid var(--line);
+            background: rgba(255, 255, 255, .03); padding: 6px 11px; border-radius: 999px;
+        }
+        .stack img { width: 13px; height: 13px; }
+
+        /* ── flagship ── */
+        .flagship-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+        .f-card {
+            display: flex; flex-direction: column; border-radius: var(--radius);
+            border: 1px solid var(--line); background: var(--card); overflow: hidden;
+            text-decoration: none; transition: transform .22s, border-color .22s, box-shadow .22s;
+        }
+        .f-card:hover {
+            transform: translateY(-4px); border-color: rgba(224, 178, 90, .4);
+            box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .95);
+        }
+        .f-shot {
+            position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden;
+            background: radial-gradient(circle at 30% 20%, rgba(224, 178, 90, .16), transparent 62%), #0c0d10;
+            border-bottom: 1px solid var(--line);
+        }
+        .f-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s ease; }
+        .f-card:hover .f-shot img { transform: scale(1.035); }
+        .f-shot--contain img { object-fit: contain; padding: 12px; }
+        .f-shot .f-app-icon {
+            position: absolute; right: 12px; bottom: 12px; width: 54px; height: 54px;
+            object-fit: cover; border-radius: 13px; border: 1px solid rgba(255, 255, 255, .28);
+            background: rgba(8, 8, 10, .72); box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .9);
+            transition: transform .25s ease;
+        }
+        .f-card:hover .f-shot .f-app-icon { transform: translateY(-3px); }
+        .f-app-label {
+            position: absolute; right: 74px; bottom: 16px; font-family: var(--font-mono);
+            font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: #dedbd2;
+            background: rgba(8, 8, 10, .72); border: 1px solid rgba(255, 255, 255, .16);
+            border-radius: 999px; padding: 3px 9px;
+        }
+        .f-badge {
+            position: absolute; top: 12px; left: 12px; font-family: var(--font-mono); font-size: 9.5px;
+            letter-spacing: .1em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
+            color: var(--gold); background: rgba(8, 8, 10, .78); border: 1px solid rgba(224, 178, 90, .4);
+            backdrop-filter: blur(6px);
+        }
+        .f-body { padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+        .f-top { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10.5px; color: var(--faint); }
+        .f-top .lang-ico { width: 15px; height: 15px; }
+        .f-top .f-stars { margin-left: auto; color: var(--muted); }
+        .f-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -.01em; margin: 0; }
+        .f-title a { color: inherit; text-decoration: none; }
+        .f-title a:hover { color: var(--gold); }
+        .f-desc { font-size: 13.5px; color: var(--muted); margin: 0; }
+        .pills { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+        .pill {
+            font-family: var(--font-mono); font-size: 10.5px; padding: 3px 9px; border-radius: 999px;
+            border: 1px solid var(--line); color: #b9b7ae; background: rgba(255, 255, 255, .03);
+        }
+        .points { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+        .points li { font-size: 12.5px; color: var(--faint); display: flex; gap: 8px; }
+        .points li::before { content: '›'; color: var(--gold); flex: none; }
+        .f-foot {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            border-top: 1px solid var(--line); padding: 12px 22px;
+            font-family: var(--font-mono); font-size: 10.5px; color: var(--faint); letter-spacing: .03em;
+        }
+        .f-foot a { color: var(--gold); text-decoration: none; }
+        .f-foot a:hover { text-decoration: underline; }
+
+        /* ── gallery ── */
+        .gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .gal {
+            display: block; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+            background: var(--card); text-decoration: none; transition: transform .2s, border-color .2s;
+        }
+        .gal:hover { transform: translateY(-3px); border-color: rgba(224, 178, 90, .4); }
+        .gal-shot { aspect-ratio: 16 / 10; overflow: hidden; background: #0b0c0f; }
+        .gal-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s; }
+        .gal:hover .gal-shot img { transform: scale(1.04); }
+        .gal-cap { display: flex; align-items: center; gap: 9px; padding: 11px 13px; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+        .gal-cap .gal-ico { width: 20px; height: 20px; border-radius: 5px; object-fit: cover; flex: none; }
+        .gal-cap .mono-ico {
+            width: 20px; height: 20px; border-radius: 5px; display: grid; place-items: center;
+            background: var(--gold-soft); color: var(--gold); font-size: 9px; font-weight: 700; flex: none;
+        }
+        .gal-cap .gal-name { color: var(--text); }
+        .gal-cap .open { margin-left: auto; color: var(--gold); white-space: nowrap; }
+
+        /* ── apps ── */
+        .apps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .app {
+            position: relative; border-radius: 14px; border: 1px solid var(--line); background: var(--card);
+            padding: 20px; text-decoration: none; overflow: hidden; display: flex; flex-direction: column;
+            gap: 10px; min-height: 172px; transition: transform .2s, border-color .2s, background .2s;
+        }
+        .app::before {
+            content: ''; position: absolute; inset: -45% 35% 35% -45%; pointer-events: none;
+            background: radial-gradient(circle, var(--a, rgba(224, 178, 90, .22)), transparent 70%);
+        }
+        .app:hover { transform: translateY(-3px); border-color: rgba(224, 178, 90, .38); background: var(--card-hi); }
+        .app-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; position: relative; }
+        .tag {
+            font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
+            color: #d2cfc6; border: 1px solid var(--line); padding: 2px 8px; border-radius: 999px;
+            background: rgba(0, 0, 0, .35);
+        }
+        .app .tech { font-family: var(--font-mono); font-size: 10px; color: var(--faint); }
+        .app h3 { font-family: var(--font-display); font-size: 16.5px; font-weight: 700; margin: 0; position: relative; }
+        .app p { margin: 0; font-size: 12.5px; color: var(--muted); position: relative; }
+        .app .go { margin-top: auto; font-family: var(--font-mono); font-size: 11.5px; color: var(--gold); position: relative; }
+        .app--wide {
+            grid-column: span 2; min-height: 172px; border-color: rgba(224, 178, 90, .32);
+            background: linear-gradient(135deg, rgba(224, 178, 90, .11), rgba(255, 255, 255, .03) 48%, rgba(143, 212, 192, .07));
+        }
+        .app--wide h3 { font-size: 22px; }
+
+        /* ── repos ── */
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+        .chip {
+            font-family: var(--font-mono); font-size: 11.5px; padding: 7px 14px; border-radius: 999px;
+            border: 1px solid var(--line); background: rgba(255, 255, 255, .03); color: var(--muted);
+            cursor: pointer; transition: .18s;
+        }
+        .chip:hover { color: var(--text); border-color: var(--line-hi); }
+        .chip.active { background: var(--gold); border-color: var(--gold); color: #14120c; }
+        .chip .n { opacity: .65; margin-left: 5px; font-size: 10px; }
+        .filter-note { font-family: var(--font-mono); font-size: 11px; color: var(--faint); margin: -14px 0 24px; }
+
+        .repo-group { margin-bottom: 34px; }
+        .group-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+        .group-head h3 { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 0; font-weight: 500; }
+        .group-head .count { font-family: var(--font-mono); font-size: 10px; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 1px 7px; }
+        .group-head::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+        .repo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .repo-card {
+            border-radius: 14px; border: 1px solid var(--line); background: var(--card); overflow: hidden;
+            text-decoration: none; display: flex; flex-direction: column;
+            transition: transform .2s, border-color .2s, background .2s;
+        }
+        .repo-card:hover { transform: translateY(-3px); border-color: rgba(224, 178, 90, .38); background: var(--card-hi); }
+        .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0b0c0f; border-bottom: 1px solid var(--line); }
+        .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .45s; }
+        .repo-card:hover .shot img { transform: scale(1.04); }
+        .shot--portrait img { object-fit: contain; padding: 10px; }
+        .shot .shot-icon {
+            position: absolute; inset: auto 8px 8px auto; z-index: 2;
+            width: 34px; height: 34px; padding: 0; object-fit: cover;
+            border-radius: 9px; border: 1px solid rgba(255, 255, 255, .28);
+            background: rgba(8, 8, 10, .72); box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .9);
+            transition: transform .25s ease;
+        }
+        .repo-card:hover .shot .shot-icon { transform: translateY(-2px); }
+        .ph {
+            position: absolute; inset: 0; display: grid; place-items: center;
+            font-family: var(--font-display); font-weight: 800; font-size: 26px; letter-spacing: .06em;
+            color: rgba(255, 255, 255, .16);
+            background: radial-gradient(circle at 30% 20%, rgba(224, 178, 90, .18), transparent 65%), linear-gradient(140deg, #15161b, #0b0c0f);
+        }
+        .shot-badge {
+            position: absolute; top: 8px; left: 8px; font-family: var(--font-mono); font-size: 9.5px;
+            letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px;
+            background: rgba(8, 8, 10, .74); border: 1px solid rgba(255, 255, 255, .14);
+            color: #dedbd2; backdrop-filter: blur(6px);
+        }
+        .repo-body { padding: 14px 15px 13px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .repo-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+        .repo-title h4 { font-family: var(--font-display); font-size: 14px; font-weight: 700; margin: 0; letter-spacing: -.01em; }
+        .stars { font-family: var(--font-mono); font-size: 10.5px; color: var(--faint); white-space: nowrap; }
+        .repo-body p { font-size: 12px; color: var(--faint); margin: 0; line-height: 1.55; }
+        .repo-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+        .lang { display: inline-flex; align-items: center; gap: 6px; }
+        .lang i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+        .foot-link { color: var(--gold); }
+
+        /* ── contact + footer ── */
+        .contact-card {
+            position: relative; border-radius: 22px; padding: 50px 30px; overflow: hidden; text-align: center;
+            border: 1px solid rgba(224, 178, 90, .28);
+            background: radial-gradient(620px 320px at 22% 0%, rgba(224, 178, 90, .17), transparent 70%), linear-gradient(160deg, #101116, #0a0a0d);
+        }
+        .contact-card h2 { font-family: var(--font-display); font-size: clamp(26px, 4vw, 38px); font-weight: 800; letter-spacing: -.02em; margin: 0 0 10px; }
+        .contact-card p { color: var(--muted); font-size: 14px; margin: 0 auto 26px; max-width: 46ch; }
+        .contact-card .actions { justify-content: center; margin: 0; }
+
+        .foot {
+            border-top: 1px solid var(--line); padding: 26px 0 40px;
+            display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+            font-family: var(--font-mono); font-size: 11px; color: var(--faint);
+        }
+        .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+        .foot a { text-decoration: none; color: var(--muted); }
+        .foot a:hover { color: var(--gold); }
+
+        /* ── reveal ── */
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+        .reveal.visible { opacity: 1; transform: none; }
+
+        /* ── responsive ── */
+        @media (max-width: 980px) {
+            .hero { grid-template-columns: 1fr; padding-top: 112px; gap: 36px; }
+            .id-card { max-width: 520px; }
+            .flagship-grid, .apps-grid { grid-template-columns: repeat(2, 1fr); }
+            .gal-grid, .repo-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 620px) {
+            .wrap, .nav-in { padding-left: 18px; padding-right: 18px; }
+            .section { padding: 56px 0; }
+            .flagship-grid, .apps-grid, .gal-grid, .repo-grid, .pillars { grid-template-columns: 1fr; }
+            .app--wide { grid-column: span 1; }
+            .metrics { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+            .contact-card { padding: 34px 20px; }
+            .id-status { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+            /* ── language switcher ── */
+        .lang-switch { display: flex; align-items: center; gap: 4px; flex: none; margin-left: auto; }
+
+        .lang-switch a {
+            font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em;
+            text-decoration: none; padding: 6px 10px; border-radius: 999px;
+            border: 1px solid var(--line); color: var(--muted);
+            transition: color .18s, border-color .18s, background .18s;
+        }
+
+        .lang-switch a:hover { color: var(--text); border-color: var(--line-hi); }
+
+        .lang-switch a[aria-current="true"] { color: #08080a; background: var(--gold); border-color: var(--gold); }
+
+        @media (max-width: 620px) {
+            .lang-switch a { padding: 5px 8px; font-size: 10px; }
+        }
+    </style>
+    <script>
+        // Remember the language picked from the switcher so the entry page
+        // never overrides an explicit choice on later visits.
+        (function () {
+            var STORAGE_KEY = 'kirinonakar-lang';
+            document.addEventListener('click', function (event) {
+                var link = event.target.closest ? event.target.closest('.lang-switch a[data-lang]') : null;
+                if (!link) {
+                    return;
+                }
+                try {
+                    localStorage.setItem(STORAGE_KEY, link.getAttribute('data-lang'));
+                } catch (error) {
+                    /* private mode or storage disabled */
+                }
+            });
+        })();
+    </script>
+{{#if is_entry}}
+    <script>
+        // Entry page only: redirect to the version matching the browser language.
+        (function () {
+            var STORAGE_KEY = 'kirinonakar-lang';
+            var LOCALES = {{entry_locales_js}};
+
+            function hrefFor(code) {
+                for (var i = 0; i < LOCALES.length; i++) {
+                    if (LOCALES[i].code === code) {
+                        return LOCALES[i].href;
+                    }
+                }
+                return null;
+            }
+
+            var saved = null;
+            try {
+                saved = localStorage.getItem(STORAGE_KEY);
+            } catch (error) {
+                saved = null;
+            }
+
+            var target = saved ? hrefFor(saved) : null;
+
+            if (!target && !saved) {
+                var preferred = navigator.languages || [navigator.language || ''];
+                for (var i = 0; i < preferred.length && !target; i++) {
+                    var primary = String(preferred[i] || '').toLowerCase().split('-')[0];
+                    for (var j = 0; j < LOCALES.length; j++) {
+                        if (LOCALES[j].matches.indexOf(primary) !== -1) {
+                            target = LOCALES[j].href;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (target) {
+                location.replace(target);
+            }
+        })();
+    </script>
+{{/if}}
+</head>
+
+<body>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <nav class="nav">
+        <div class="nav-in">
+            <a href="#home" class="brand">
+                <img src="https://github.com/kirinonakar.png?size=80" alt="" width="26" height="26">
+                <b>~/kirinonakar</b>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">{{alt.nav.about}}</a></li>
+                <li><a href="#flagship">{{alt.nav.flagship}}</a></li>
+                <li><a href="#gallery">{{alt.nav.gallery}}</a></li>
+                <li><a href="#apps">{{alt.nav.apps}}</a></li>
+                <li><a href="#repos">{{alt.nav.repos}}</a></li>
+                <li><a href="#contact">{{alt.nav.contact}}</a></li>
+            </ul>
+            <div class="lang-switch" role="group" aria-label="{{nav.language}}">{{#each lang_links}}<a href="{{href}}" hreflang="{{hreflang}}" lang="{{hreflang}}" data-lang="{{code}}"{{current_attrs}}>{{label}}</a>{{/each}}</div>
+            <a href="https://github.com/kirinonakar" class="nav-cta" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+    </nav>
+
+    <main class="wrap">
+
+        <!-- HERO -->
+        <header class="hero" id="home">
+            <div class="reveal">
+                <p class="eyebrow">Portfolio · 2026</p>
+                <h1>{{alt.hero.line1}}<br><span class="grad">{{alt.hero.line2}}</span></h1>
+                <p class="lede">{{alt.hero.lede}}</p>
+                <div class="actions">
+                    <a href="#flagship" class="btn btn-primary">{{alt.hero.cta_projects}} <span>→</span></a>
+                    <a href="#repos" class="btn btn-ghost">{{alt.hero.cta_repos}}</a>
+                </div>
+                <div class="metrics">
+                    <div class="metric"><b>30</b><span>{{alt.hero.metric_repos}}</span></div>
+                    <div class="metric"><b>180+</b><span>{{alt.hero.metric_stars}}</span></div>
+                    <div class="metric"><b>8</b><span>{{alt.hero.metric_langs}}</span></div>
+                    <div class="metric"><b>4</b><span>{{alt.hero.metric_platforms}}</span></div>
+                </div>
+            </div>
+
+            <aside class="id-card reveal" aria-label="{{alt.id.label}}">
+                <div class="id-top">
+                    <img class="avatar" src="https://github.com/kirinonakar.png?size=160" alt="{{alt.id.avatar_alt}}" width="52" height="52">
+                    <div>
+                        <p class="id-name">kirinonakar</p>
+                        <p class="id-role">Desktop · Android · Web · AI</p>
+                    </div>
+                    <span class="id-status">{{alt.id.status}}</span>
+                </div>
+                <p class="id-bio">{{alt.id.bio}}</p>
+                <ul class="id-meta">
+                    <li><span>{{alt.id.main_label}}</span><b>C# / WinUI 3 · Rust</b></li>
+                    <li><span>{{alt.id.interest_label}}</span><b>{{alt.id.interest}}</b></li>
+                    <li><span>{{alt.id.site_label}}</span><b>kirinonakar.github.io</b></li>
+                </ul>
+                <div class="id-links">
+                    <a href="https://github.com/kirinonakar" target="_blank" rel="noopener">GitHub ↗</a>
+                    <a href="{{base}}index.html">{{alt.id.link_classic}} ↗</a>
+                    <a href="{{base}}index_light.html">{{alt.id.link_light}} ↗</a>
+                </div>
+            </aside>
+        </header>
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="sec-head reveal">
+                <div>
+                    <p class="sec-kicker">// 01 — About</p>
+                    <h2>{{alt.about.title}}</h2>
+                </div>
+                <p>{{alt.about.sub}}</p>
+            </div>
+            <div class="pillars">
+                <article class="pillar reveal">
+                    <span class="num">01 / BUILD</span>
+                    <h3>{{alt.about.p1_title}}</h3>
+                    <p>{{alt.about.p1_desc}}</p>
+                </article>
+                <article class="pillar reveal">
+                    <span class="num">02 / SHIP</span>
+                    <h3>{{alt.about.p2_title}}</h3>
+                    <p>{{alt.about.p2_desc}}</p>
+                </article>
+                <article class="pillar reveal">
+                    <span class="num">03 / SHARE</span>
+                    <h3>{{alt.about.p3_title}}</h3>
+                    <p>{{alt.about.p3_desc}}</p>
+                </article>
+            </div>
+            <div class="stack reveal">
+                <span><img src="https://cdn.simpleicons.org/dotnet/c9c7be" alt="" loading="lazy" onerror="this.remove()">C# / WinUI 3</span>
+                <span><img src="https://cdn.simpleicons.org/kotlin/c9c7be" alt="" loading="lazy" onerror="this.remove()">Kotlin</span>
+                <span><img src="https://cdn.simpleicons.org/rust/c9c7be" alt="" loading="lazy" onerror="this.remove()">Rust / Slint</span>
+                <span><img src="https://cdn.simpleicons.org/python/c9c7be" alt="" loading="lazy" onerror="this.remove()">Python / ML</span>
+                <span><img src="https://cdn.simpleicons.org/cplusplus/c9c7be" alt="" loading="lazy" onerror="this.remove()">C++</span>
+                <span><img src="https://cdn.simpleicons.org/typescript/c9c7be" alt="" loading="lazy" onerror="this.remove()">TypeScript</span>
+                <span><img src="https://cdn.simpleicons.org/react/c9c7be" alt="" loading="lazy" onerror="this.remove()">React</span>
+                <span><img src="https://cdn.simpleicons.org/webassembly/c9c7be" alt="" loading="lazy" onerror="this.remove()">WASM</span>
+            </div>
+        </section>
+
+        <!-- FLAGSHIP -->
+        <section class="section" id="flagship">
+            <div class="sec-head reveal">
+                <div>
+                    <p class="sec-kicker">// 02 — Flagship</p>
+                    <h2>{{alt.flagship.title}}</h2>
+                </div>
+                <p>{{alt.flagship.sub}}</p>
+            </div>
+
+            <div class="flagship-grid">{{#each flagship}}
+                <article class="f-card reveal">
+                    <a class="f-shot{{shot_class}}" href="{{url}}" target="_blank" rel="noopener">
+                        <img src="{{shot_url}}" alt="{{name}} {{alt_screenshot}}" loading="lazy" decoding="async">{{#if icon_url}}
+                        <img class="f-app-icon" src="{{icon_url}}" alt="{{name}} {{alt_icon}}" loading="lazy" decoding="async">
+                        <span class="f-app-label">{{app_label}}</span>{{/if}}
+                        <span class="f-badge">{{badge}}</span>
+                    </a>
+                    <div class="f-body">
+                        <div class="f-top">
+                            <img class="lang-ico" src="https://cdn.simpleicons.org/{{lang_icon}}" alt="" loading="lazy" onerror="this.remove()">
+                            <span>{{top}}</span><span class="f-stars">★ {{stars}}</span>
+                        </div>
+                        <h3 class="f-title"><a href="{{repo_url}}" target="_blank" rel="noopener">{{name}}</a></h3>
+                        <p class="f-desc">{{desc}}</p>
+                        <ul class="pills">{{#each pills}}<li class="pill">{{.}}</li>{{/each}}</ul>
+                        <ul class="points">{{#each points}}<li>{{.}}</li>{{/each}}</ul>
+                    </div>
+                    <div class="f-foot">
+                        <span>{{top}}</span>
+                        <span><a href="{{repo_url}}" target="_blank" rel="noopener">GitHub ↗</a> · <a href="{{footer_url}}" target="_blank" rel="noopener">{{footer_label}} ↗</a></span>
+                    </div>
+                </article>{{/each}}
+            </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section class="section" id="gallery">
+            <div class="sec-head reveal">
+                <div>
+                    <p class="sec-kicker">// 03 — Gallery</p>
+                    <h2>{{alt.gallery.title}}</h2>
+                </div>
+                <p>{{alt.gallery.sub}}</p>
+            </div>
+
+            <div class="gal-grid">{{#each gallery}}
+                <a class="gal reveal" href="{{shot_url}}" target="_blank" rel="noopener">
+                    <div class="gal-shot"><img src="{{shot_url}}" alt="{{name}} {{alt_screenshot}}" loading="lazy" decoding="async"></div>
+                    <div class="gal-cap">{{#if icon_url}}<img class="gal-ico" src="{{icon_url}}" alt="{{name}} {{alt_icon}}" loading="lazy" decoding="async">{{/if}}{{#if mono}}<span class="mono-ico">{{mono}}</span>{{/if}}<span class="gal-name">{{name}}</span><span class="open">{{open_label}} ↗</span></div>
+                </a>{{/each}}
+            </div>
+        </section>
+
+        <!-- WEB APPS -->
+        <section class="section" id="apps">
+            <div class="sec-head reveal">
+                <div>
+                    <p class="sec-kicker">// 04 — Live Apps</p>
+                    <h2>{{alt.apps.title}}</h2>
+                </div>
+                <p>{{alt.apps.sub}}</p>
+            </div>
+
+            <div class="apps-grid">{{#each alt_apps}}
+                <a class="app{{wide_class}} reveal" href="{{href}}"{{link_attrs}}{{style_attrs}}>
+                    <div class="app-top"><span class="tag">{{tag}}</span><span class="tech">{{tech}}</span></div>
+                    <h3>{{title}}</h3>
+                    <p>{{desc}}</p>
+                    <span class="go">{{cta}} {{arrow}}</span>
+                </a>{{/each}}
+            </div>
+        </section>
+
+        <!-- REPOS -->
+        <section class="section" id="repos">
+            <div class="sec-head reveal">
+                <div>
+                    <p class="sec-kicker">// 05 — Repositories</p>
+                    <h2>{{alt.repos.title}}</h2>
+                </div>
+                <p>{{alt.repos.sub}}</p>
+            </div>
+
+            <div class="chips reveal" id="chips" role="group" aria-label="{{alt.repos.filter_label}}"></div>
+            <p class="filter-note" id="filterNote"></p>
+            <div id="repoList"></div>
+            <noscript><p class="filter-note">{{alt.repos.noscript}} <a href="https://github.com/kirinonakar?tab=repositories" style="color:var(--gold)">{{alt.repos.noscript_link}} ↗</a></p></noscript>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section" id="contact">
+            <div class="contact-card reveal">
+                <p class="sec-kicker">// 06 — Contact</p>
+                <h2>{{alt.contact.title}}</h2>
+                <p>{{alt.contact.sub}}</p>
+                <div class="actions">
+                    <a href="https://github.com/kirinonakar" class="btn btn-primary" target="_blank" rel="noopener">{{alt.contact.cta_github}} ↗</a>
+                    <a href="#repos" class="btn btn-ghost">{{alt.contact.cta_repos}}</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="foot">
+            <span>© 2026 kirinonakar · Built with vanilla HTML / CSS / JS</span>
+            <div class="foot-links">
+                <a href="https://github.com/kirinonakar" target="_blank" rel="noopener">GitHub</a>
+                <a href="{{base}}index.html">{{alt.footer.classic}}</a>
+                <a href="{{base}}index_light.html">{{alt.footer.light}}</a>
+                <a href="#home">{{alt.footer.top}} ↑</a>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // ── data ─────────────────────────────────────────────────────────────
+        const RAW = 'https://raw.githubusercontent.com/kirinonakar/';
+
+        const LANGS = {
+            csharp:     { label: 'C#',          color: '#3a9d6e' },
+            kotlin:     { label: 'Kotlin',      color: '#7b68d4' },
+            rust:       { label: 'Rust',        color: '#c0684a' },
+            python:     { label: 'Python',      color: '#4a8fc0' },
+            cpp:        { label: 'C++',         color: '#a0a8c0' },
+            typescript: { label: 'TypeScript',  color: '#3178c6' },
+            javascript: { label: 'JavaScript',  color: '#d9bb3f' }
+        };
+
+        const I18N = {{alt_client_js}};
+        const CATS = I18N.cats;
+        const REPOS = I18N.repos;
+        const L = I18N.labels;
+
+        // ── helpers ─────────────────────────────────────────────────────────
+        function mono(name) {
+            const words = name.replace(/[^A-Za-z0-9가-힣 ]/g, '').split(' ').filter(Boolean);
+            if (words.length > 1) return (words[0][0] + words[1][0]).toUpperCase();
+            return name.replace(/[^A-Za-z0-9가-힣]/g, '').slice(0, 2).toUpperCase();
+        }
+
+        function card(r) {
+            const l = LANGS[r.lang] || { label: 'Code', color: '#8a8880' };
+            const href = r.home || 'https://github.com/kirinonakar/' + r.repo;
+            const ph = '<span class="ph" aria-hidden="true">' + mono(r.name) + '</span>';
+            const img = r.shot
+                ? '<img src="' + RAW + r.repo + '/main/' + r.shot + '" alt="' + r.name + ' ' + L.shotAlt + '" loading="lazy" decoding="async" onerror="this.remove()">'
+                : '';
+            const icon = r.icon
+                ? '<img class="shot-icon" src="' + RAW + r.repo + '/main/' + r.icon + '" alt="' + r.name + ' ' + L.iconAlt + '" loading="lazy" decoding="async" onerror="this.remove()">'
+                : '';
+            return '<a class="repo-card" href="' + href + '" target="_blank" rel="noopener">' +
+                '<div class="shot' + (r.portrait ? ' shot--portrait' : '') + '">' + ph + img + icon +
+                    '<span class="shot-badge">' + (r.shot ? L.badgeShot : L.badgeRepo) + '</span>' +
+                '</div>' +
+                '<div class="repo-body">' +
+                    '<div class="repo-title"><h4>' + r.name + '</h4><span class="stars">★ ' + r.stars + '</span></div>' +
+                    '<p>' + r.desc + '</p>' +
+                    '<div class="repo-foot"><span class="lang"><i style="background:' + l.color + '"></i>' + l.label + '</span>' +
+                        (r.home ? '<span class="foot-link">' + L.openWeb + ' ↗</span>' : '<span>GitHub ↗</span>') +
+                    '</div>' +
+                '</div></a>';
+        }
+
+        // ── render ──────────────────────────────────────────────────────────
+        const list = document.getElementById('repoList');
+        list.innerHTML = CATS.map(function (c) {
+            const items = REPOS.filter(function (r) { return r.cat === c.id; });
+            if (!items.length) return '';
+            return '<section class="repo-group" data-cat="' + c.id + '">' +
+                '<div class="group-head"><h3>' + c.label + '</h3><span class="count">' + items.length + '</span></div>' +
+                '<div class="repo-grid">' + items.map(card).join('') + '</div></section>';
+        }).join('');
+
+        const chips = document.getElementById('chips');
+        chips.innerHTML = '<button class="chip active" type="button" data-cat="all">' + L.chipAll + ' <span class="n">' + REPOS.length + '</span></button>' +
+            CATS.map(function (c) {
+                const n = REPOS.filter(function (r) { return r.cat === c.id; }).length;
+                return '<button class="chip" type="button" data-cat="' + c.id + '">' + c.label + ' <span class="n">' + n + '</span></button>';
+            }).join('');
+
+        const note = document.getElementById('filterNote');
+        function applyFilter(cat) {
+            let shown = 0;
+            list.querySelectorAll('.repo-group').forEach(function (g) {
+                const match = cat === 'all' || g.dataset.cat === cat;
+                g.hidden = !match;
+                if (match) shown += g.querySelectorAll('.repo-card').length;
+            });
+            chips.querySelectorAll('.chip').forEach(function (b) { b.classList.toggle('active', b.dataset.cat === cat); });
+            note.textContent = L.note.replace('{count}', shown);
+        }
+        chips.addEventListener('click', function (e) {
+            const btn = e.target.closest('.chip');
+            if (btn) applyFilter(btn.dataset.cat);
+        });
+        applyFilter('all');
+
+        // ── scroll progress + active nav ───────────────────────────────────
+        const progress = document.getElementById('progress');
+        let ticking = false;
+        window.addEventListener('scroll', function () {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(function () {
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+                ticking = false;
+            });
+        }, { passive: true });
+
+        const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+        const sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+        const spy = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                navLinks.forEach(function (a) {
+                    a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+                });
+            });
+        }, { rootMargin: '-25% 0px -65% 0px' });
+        sections.forEach(function (s) { spy.observe(s); });
+
+        // ── reveal on scroll ───────────────────────────────────────────────
+        const reveal = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    reveal.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+        document.querySelectorAll('.reveal').forEach(function (el) { reveal.observe(el); });
+
+        // ── smooth scroll for in-page links ────────────────────────────────
+        document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

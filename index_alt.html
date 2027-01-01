@@ -1,16 +1,24 @@
-﻿<!DOCTYPE html>
-<html lang="ko">
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#08080a">
-    <title>kirinonakar의 작업실 — Portfolio</title>
-    <meta name="description" content="C#, Kotlin, Rust, Python으로 데스크톱·안드로이드·웹·AI 도구를 만드는 개발자 kirinonakar의 포트폴리오. 프로젝트 스크린샷과 저장소 모음.">
+    <title>kirinonakar — Portfolio</title>
+        <meta name="description" content="Portfolio of kirinonakar, a developer building desktop, Android, web and AI tools with C#, Kotlin, Rust and Python. Project screenshots and repository archive.">
+    <link rel="canonical" href="https://kirinonakar.github.io/github_pages/index_alt.html">
+    <link rel="alternate" hreflang="en" href="https://kirinonakar.github.io/github_pages/index_alt.html">
+    <link rel="alternate" hreflang="ko" href="https://kirinonakar.github.io/github_pages/ko/index_alt.html">
+    <link rel="alternate" hreflang="ja" href="https://kirinonakar.github.io/github_pages/ja/index_alt.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://kirinonakar.github.io/github_pages/zh-CN/index_alt.html">
+    <link rel="alternate" hreflang="x-default" href="https://kirinonakar.github.io/github_pages/index_alt.html">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="kirinonakar의 작업실">
-    <meta property="og:description" content="불편함을 발견하면 직접 만듭니다. 프로젝트, 스크린샷, 저장소 아카이브.">
+        <meta property="og:title" content="kirinonakar’s Workshop">
+        <meta property="og:description" content="Spot a problem and build it yourself. Projects, screenshots and a repository archive.">
     <meta property="og:image" content="https://github.com/kirinonakar.png?size=400">
+    <meta property="og:url" content="https://kirinonakar.github.io/github_pages/index_alt.html">
+    <meta property="og:locale" content="en_US">
     <link rel="icon" href="git_profile.ico" type="image/x-icon">
     <link rel="shortcut icon" href="git_profile.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +33,7 @@
         "name": "kirinonakar",
         "url": "https://kirinonakar.github.io/",
         "sameAs": ["https://github.com/kirinonakar"],
-        "description": "데스크톱, 안드로이드, 웹, AI 도구를 만드는 개발자"
+        "description": "A developer building desktop, Android, web and AI tools"
     }
     </script>
 
@@ -445,7 +453,86 @@
             *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
             .reveal { opacity: 1; transform: none; }
         }
+            /* ── language switcher ── */
+        .lang-switch { display: flex; align-items: center; gap: 4px; flex: none; margin-left: auto; }
+
+        .lang-switch a {
+            font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em;
+            text-decoration: none; padding: 6px 10px; border-radius: 999px;
+            border: 1px solid var(--line); color: var(--muted);
+            transition: color .18s, border-color .18s, background .18s;
+        }
+
+        .lang-switch a:hover { color: var(--text); border-color: var(--line-hi); }
+
+        .lang-switch a[aria-current="true"] { color: #08080a; background: var(--gold); border-color: var(--gold); }
+
+        @media (max-width: 620px) {
+            .lang-switch a { padding: 5px 8px; font-size: 10px; }
+        }
     </style>
+    <script>
+        // Remember the language picked from the switcher so the entry page
+        // never overrides an explicit choice on later visits.
+        (function () {
+            var STORAGE_KEY = 'kirinonakar-lang';
+            document.addEventListener('click', function (event) {
+                var link = event.target.closest ? event.target.closest('.lang-switch a[data-lang]') : null;
+                if (!link) {
+                    return;
+                }
+                try {
+                    localStorage.setItem(STORAGE_KEY, link.getAttribute('data-lang'));
+                } catch (error) {
+                    /* private mode or storage disabled */
+                }
+            });
+        })();
+    </script>
+
+    <script>
+        // Entry page only: redirect to the version matching the browser language.
+        (function () {
+            var STORAGE_KEY = 'kirinonakar-lang';
+            var LOCALES = [{"code": "ko", "href": "ko/index_alt.html", "matches": ["ko"]}, {"code": "ja", "href": "ja/index_alt.html", "matches": ["ja"]}, {"code": "zh-CN", "href": "zh-CN/index_alt.html", "matches": ["zh"]}];
+
+            function hrefFor(code) {
+                for (var i = 0; i < LOCALES.length; i++) {
+                    if (LOCALES[i].code === code) {
+                        return LOCALES[i].href;
+                    }
+                }
+                return null;
+            }
+
+            var saved = null;
+            try {
+                saved = localStorage.getItem(STORAGE_KEY);
+            } catch (error) {
+                saved = null;
+            }
+
+            var target = saved ? hrefFor(saved) : null;
+
+            if (!target && !saved) {
+                var preferred = navigator.languages || [navigator.language || ''];
+                for (var i = 0; i < preferred.length && !target; i++) {
+                    var primary = String(preferred[i] || '').toLowerCase().split('-')[0];
+                    for (var j = 0; j < LOCALES.length; j++) {
+                        if (LOCALES[j].matches.indexOf(primary) !== -1) {
+                            target = LOCALES[j].href;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (target) {
+                location.replace(target);
+            }
+        })();
+    </script>
+
 </head>
 
 <body>
@@ -458,13 +545,14 @@
                 <b>~/kirinonakar</b>
             </a>
             <ul class="nav-links">
-                <li><a href="#about">소개</a></li>
-                <li><a href="#flagship">주요 프로젝트</a></li>
-                <li><a href="#gallery">스크린샷</a></li>
-                <li><a href="#apps">웹 앱</a></li>
-                <li><a href="#repos">저장소</a></li>
-                <li><a href="#contact">연락</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#flagship">Flagship</a></li>
+                <li><a href="#gallery">Screenshots</a></li>
+                <li><a href="#apps">Web Apps</a></li>
+                <li><a href="#repos">Repositories</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
+            <div class="lang-switch" role="group" aria-label="Language"><a href="index_alt.html" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a><a href="ko/index_alt.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="ja/index_alt.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="zh-CN/index_alt.html" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN">中文</a></div>
             <a href="https://github.com/kirinonakar" class="nav-cta" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
     </nav>
@@ -475,45 +563,39 @@
         <header class="hero" id="home">
             <div class="reveal">
                 <p class="eyebrow">Portfolio · 2026</p>
-                <h1>불편함을 발견하면<br><span class="grad">직접 만듭니다.</span></h1>
-                <p class="lede">
-                    C#, Kotlin, Rust, Python — 데스크톱부터 안드로이드, 웹, AI 파이프라인까지.
-                    문제에 맞는 도구를 골라 아이디어를 끝까지 완성된 제품으로 가져갑니다.
-                </p>
+                <h1>Spot a problem,<br><span class="grad">build it yourself.</span></h1>
+                <p class="lede">C#, Kotlin, Rust, Python — from desktop to Android, the web and AI pipelines. Pick the tool that fits the problem and carry ideas all the way to finished products.</p>
                 <div class="actions">
-                    <a href="#flagship" class="btn btn-primary">주요 프로젝트 보기 <span>→</span></a>
-                    <a href="#repos" class="btn btn-ghost">저장소 아카이브</a>
+                    <a href="#flagship" class="btn btn-primary">See flagship projects <span>→</span></a>
+                    <a href="#repos" class="btn btn-ghost">Repository archive</a>
                 </div>
                 <div class="metrics">
-                    <div class="metric"><b>30</b><span>공개 저장소</span></div>
+                    <div class="metric"><b>30</b><span>public repositories</span></div>
                     <div class="metric"><b>180+</b><span>GitHub stars</span></div>
-                    <div class="metric"><b>8</b><span>언어</span></div>
-                    <div class="metric"><b>4</b><span>플랫폼</span></div>
+                    <div class="metric"><b>8</b><span>languages</span></div>
+                    <div class="metric"><b>4</b><span>platforms</span></div>
                 </div>
             </div>
 
-            <aside class="id-card reveal" aria-label="프로필 요약">
+            <aside class="id-card reveal" aria-label="Profile summary">
                 <div class="id-top">
-                    <img class="avatar" src="https://github.com/kirinonakar.png?size=160" alt="kirinonakar 프로필 아이콘" width="52" height="52">
+                    <img class="avatar" src="https://github.com/kirinonakar.png?size=160" alt="kirinonakar profile icon" width="52" height="52">
                     <div>
                         <p class="id-name">kirinonakar</p>
                         <p class="id-role">Desktop · Android · Web · AI</p>
                     </div>
                     <span class="id-status">OPEN TO BUILD</span>
                 </div>
-                <p class="id-bio">
-                    렌더링 엔진, 파일 처리, 온디바이스 추론까지. 특정 분야에 국한되지 않고
-                    필요한 것을 직접 설계하고 구현하는 개발자입니다.
-                </p>
+                <p class="id-bio">From rendering engines and file processing to on-device inference — a developer who designs and implements what is needed instead of staying in one lane.</p>
                 <ul class="id-meta">
-                    <li><span>주력</span><b>C# / WinUI 3 · Rust</b></li>
-                    <li><span>관심</span><b>AI Agent · ONNX · 뷰어</b></li>
-                    <li><span>사이트</span><b>kirinonakar.github.io</b></li>
+                    <li><span>Main</span><b>C# / WinUI 3 · Rust</b></li>
+                    <li><span>Focus</span><b>AI Agent · ONNX · Viewers</b></li>
+                    <li><span>Site</span><b>kirinonakar.github.io</b></li>
                 </ul>
                 <div class="id-links">
                     <a href="https://github.com/kirinonakar" target="_blank" rel="noopener">GitHub ↗</a>
-                    <a href="index.html">Classic 버전 ↗</a>
-                    <a href="index_light.html">Light 버전 ↗</a>
+                    <a href="index.html">Classic ↗</a>
+                    <a href="index_light.html">Light ↗</a>
                 </div>
             </aside>
         </header>
@@ -523,25 +605,25 @@
             <div class="sec-head reveal">
                 <div>
                     <p class="sec-kicker">// 01 — About</p>
-                    <h2>어떻게 만드는가</h2>
+                    <h2>How I build</h2>
                 </div>
-                <p>기술 스택보다 문제를 먼저 봅니다. 그리고 완성도까지 책임집니다.</p>
+                <p>I look at the problem before the tech stack — and take responsibility for the finish.</p>
             </div>
             <div class="pillars">
                 <article class="pillar reveal">
                     <span class="num">01 / BUILD</span>
-                    <h3>필요한 것은 직접</h3>
-                    <p>복잡한 렌더링, 파일 처리, AI 추론까지. 언어와 플랫폼을 가리지 않고 가장 적합한 조합을 선택합니다.</p>
+                    <h3>Build what is missing</h3>
+                    <p>Complex rendering, file processing, AI inference. I pick whichever language and platform fits best.</p>
                 </article>
                 <article class="pillar reveal">
                     <span class="num">02 / SHIP</span>
-                    <h3>끝까지 완성</h3>
-                    <p>프로토타입에서 멈추지 않습니다. 페이지네이션, 캐싱, 가상화 같은 디테일을 다듬어 실제로 쓸 수 있는 제품으로 만듭니다.</p>
+                    <h3>Ship it fully</h3>
+                    <p>I don’t stop at prototypes. Pagination, caching and virtualization are polished until it is a product you can actually use.</p>
                 </article>
                 <article class="pillar reveal">
                     <span class="num">03 / SHARE</span>
-                    <h3>기록하고 공개</h3>
-                    <p>모든 프로젝트와 스크린샷을 공개 저장소에 남깁니다. 문서와 결과물이 곧 작업 방식입니다.</p>
+                    <h3>Share it openly</h3>
+                    <p>Every project and screenshot stays in a public repository. Docs and results are the work method.</p>
                 </article>
             </div>
             <div class="stack reveal">
@@ -561,17 +643,17 @@
             <div class="sec-head reveal">
                 <div>
                     <p class="sec-kicker">// 02 — Flagship</p>
-                    <h2>주요 프로젝트</h2>
+                    <h2>Flagship projects</h2>
                 </div>
-                <p>가장 많은 시간을 쏟은 4개의 제품. 이미지는 각 저장소의 실제 스크린샷입니다.</p>
+                <p>Four products that took most of my time. The images are real screenshots from each repository.</p>
             </div>
 
             <div class="flagship-grid">
                 <article class="f-card reveal">
                     <a class="f-shot" href="https://github.com/kirinonakar/Uviewer" target="_blank" rel="noopener">
-                        <img src="https://raw.githubusercontent.com/kirinonakar/Uviewer/main/Uviewer/Assets/screenshot.jpg" alt="Uviewer 데스크톱 뷰어 스크린샷" loading="lazy" decoding="async">
-                        <img class="f-app-icon" src="https://raw.githubusercontent.com/kirinonakar/Uviewer/main/Uviewer/Assets/Uviewer2.png" alt="Uviewer 앱 아이콘" loading="lazy" decoding="async">
-                        <span class="f-app-label">앱 아이콘</span>
+                        <img src="https://raw.githubusercontent.com/kirinonakar/Uviewer/main/Uviewer/Assets/screenshot.jpg" alt="Uviewer screenshot" loading="lazy" decoding="async">
+                        <img class="f-app-icon" src="https://raw.githubusercontent.com/kirinonakar/Uviewer/main/Uviewer/Assets/Uviewer2.png" alt="Uviewer app icon" loading="lazy" decoding="async">
+                        <span class="f-app-label">App icon</span>
                         <span class="f-badge">★ Flagship · Viewer</span>
                     </a>
                     <div class="f-body">
@@ -580,25 +662,20 @@
                             <span>C# · WinUI 3</span><span class="f-stars">★ 19</span>
                         </div>
                         <h3 class="f-title"><a href="https://github.com/kirinonakar/Uviewer" target="_blank" rel="noopener">Uviewer</a></h3>
-                        <p class="f-desc">이미지 · PDF · EPUB · 텍스트(소설)를 하나의 앱에서. Win2D 캔버스에 커스텀 페이지네이션과 스크롤 엔진을 직접 구현한 데스크톱 뷰어.</p>
-                        <ul class="pills"><li class="pill">Win2D</li><li class="pill">PDF 렌더링</li><li class="pill">아오조라 포맷</li><li class="pill">가상화</li><li class="pill">세마포어 프리로드</li></ul>
-                        <ul class="points">
-                            <li>가상화로 대용량 텍스트도 끊김 없이 탐색</li>
-                            <li>DirectWrite 기반 아오조라 가로쓰기 · 세로쓰기 렌더링</li>
-                            <li>이미지 캐싱 최적화와 빠른 페이지 이동</li>
-                        </ul>
+                        <p class="f-desc">Images, PDF, EPUB and text (novels) in one app — a desktop viewer with a custom pagination and scroll engine on a Win2D canvas.</p>
+                        <ul class="pills"><li class="pill">Win2D</li><li class="pill">PDF Rendering</li><li class="pill">Aozora Format</li><li class="pill">Virtualization</li><li class="pill">Semaphore Preload</li></ul>
+                        <ul class="points"><li>Virtualization keeps large texts scrolling without stutter</li><li>DirectWrite-based Aozora horizontal and vertical text rendering</li><li>Optimized image caching and fast page navigation</li></ul>
                     </div>
                     <div class="f-foot">
-                        <span>Windows · WinUI 3 · Win2D</span>
-                        <span><a href="https://github.com/kirinonakar/Uviewer" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://raw.githubusercontent.com/kirinonakar/Uviewer/main/Uviewer/Assets/screenshot.jpg" target="_blank" rel="noopener">스크린샷 원본 ↗</a></span>
+                        <span>C# · WinUI 3</span>
+                        <span><a href="https://github.com/kirinonakar/Uviewer" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://raw.githubusercontent.com/kirinonakar/Uviewer/main/Uviewer/Assets/screenshot.jpg" target="_blank" rel="noopener">Original screenshot ↗</a></span>
                     </div>
                 </article>
-
                 <article class="f-card reveal">
                     <a class="f-shot" href="https://github.com/kirinonakar/TxtAIEditor" target="_blank" rel="noopener">
-                        <img src="https://raw.githubusercontent.com/kirinonakar/TxtAIEditor/main/screenshot.png" alt="TxtAIEditor AI 텍스트 에디터 스크린샷" loading="lazy" decoding="async">
-                        <img class="f-app-icon" src="https://raw.githubusercontent.com/kirinonakar/TxtAIEditor/main/TxtAIEditor/Assets/TxtAIEditor.png" alt="TxtAIEditor 앱 아이콘" loading="lazy" decoding="async">
-                        <span class="f-app-label">앱 아이콘</span>
+                        <img src="https://raw.githubusercontent.com/kirinonakar/TxtAIEditor/main/screenshot.png" alt="TxtAIEditor screenshot" loading="lazy" decoding="async">
+                        <img class="f-app-icon" src="https://raw.githubusercontent.com/kirinonakar/TxtAIEditor/main/TxtAIEditor/Assets/TxtAIEditor.png" alt="TxtAIEditor app icon" loading="lazy" decoding="async">
+                        <span class="f-app-label">App icon</span>
                         <span class="f-badge">★ Flagship · AI Editor</span>
                     </a>
                     <div class="f-body">
@@ -607,23 +684,18 @@
                             <span>C# · .NET 10</span><span class="f-stars">★ 16</span>
                         </div>
                         <h3 class="f-title"><a href="https://github.com/kirinonakar/TxtAIEditor" target="_blank" rel="noopener">TxtAIEditor</a></h3>
-                        <p class="f-desc">WinUI 3 + WebView2 하이브리드 코어에 AI 에이전트를 통합한 프리미엄 텍스트 에디터. 200MB+ 로그 파일도 부드럽게 편집합니다.</p>
-                        <ul class="pills"><li class="pill">WinUI 3</li><li class="pill">WebView2</li><li class="pill">AI Agent</li><li class="pill">가상 스크롤</li><li class="pill">MCP</li></ul>
-                        <ul class="points">
-                            <li>가상 스크롤로 200MB+ 대용량 파일 고속 렌더링</li>
-                            <li>Gemini · OpenAI 등 다중 프로바이더와 안전한 자격 증명 연동</li>
-                            <li>마크다운 · HTML · LaTeX 미리보기, 터미널 · Git 패널 통합</li>
-                        </ul>
+                        <p class="f-desc">A premium text editor with AI agents built into a hybrid WinUI 3 + WebView2 core. Edits 200MB+ log files smoothly.</p>
+                        <ul class="pills"><li class="pill">WinUI 3</li><li class="pill">WebView2</li><li class="pill">AI Agent</li><li class="pill">Virtual Scroll</li><li class="pill">MCP</li></ul>
+                        <ul class="points"><li>Virtual scrolling renders 200MB+ files at high speed</li><li>Multiple providers such as Gemini and OpenAI with secure credential handling</li><li>Markdown, HTML and LaTeX preview with integrated terminal and Git panels</li></ul>
                     </div>
                     <div class="f-foot">
-                        <span>Windows · .NET 10 · WebView2</span>
-                        <span><a href="https://github.com/kirinonakar/TxtAIEditor" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://raw.githubusercontent.com/kirinonakar/TxtAIEditor/main/TxtAIEditor/Assets/TxtAIEditor.png" target="_blank" rel="noopener">스크린샷 원본 ↗</a></span>
+                        <span>C# · .NET 10</span>
+                        <span><a href="https://github.com/kirinonakar/TxtAIEditor" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://raw.githubusercontent.com/kirinonakar/TxtAIEditor/main/TxtAIEditor/Assets/TxtAIEditor.png" target="_blank" rel="noopener">Original screenshot ↗</a></span>
                     </div>
                 </article>
-
                 <article class="f-card reveal">
                     <a class="f-shot f-shot--contain" href="https://github.com/kirinonakar/Uviewer_android" target="_blank" rel="noopener">
-                        <img src="https://raw.githubusercontent.com/kirinonakar/Uviewer_android/main/assets/screenshot1.jpg" alt="Uviewer Android e-reader 스크린샷" loading="lazy" decoding="async">
+                        <img src="https://raw.githubusercontent.com/kirinonakar/Uviewer_android/main/assets/screenshot1.jpg" alt="Uviewer Android screenshot" loading="lazy" decoding="async">
                         <span class="f-badge">★ Flagship · Android</span>
                     </a>
                     <div class="f-body">
@@ -632,25 +704,20 @@
                             <span>Kotlin · Compose</span><span class="f-stars">★ 1</span>
                         </div>
                         <h3 class="f-title"><a href="https://github.com/kirinonakar/Uviewer_android" target="_blank" rel="noopener">Uviewer Android</a></h3>
-                        <p class="f-desc">Uviewer의 안드로이드 버전. WebView + JavaScript 주입으로 EPUB/소설 e-reader를 구현하고, CSS multi-column 기반 페이지네이션 엔진을 직접 작성했습니다.</p>
-                        <ul class="pills"><li class="pill">Jetpack Compose</li><li class="pill">WebView</li><li class="pill">JS 페이지네이션</li><li class="pill">CSS 세로쓰기</li><li class="pill">RAR5</li></ul>
-                        <ul class="points">
-                            <li>Range.getClientRects() 기반 시각적 라인 단위 정밀 페이지네이션</li>
-                            <li>수직 모드 스크롤 델타 공식 및 마스킹 보정</li>
-                            <li>sevenzipjbinding으로 RAR5 아카이브 추출 지원</li>
-                        </ul>
+                        <p class="f-desc">The Android version of Uviewer. An EPUB/novel e-reader built with WebView and JavaScript injection, with a pagination engine written on top of CSS multi-column.</p>
+                        <ul class="pills"><li class="pill">Jetpack Compose</li><li class="pill">WebView</li><li class="pill">JS Pagination</li><li class="pill">CSS Vertical Text</li><li class="pill">RAR5</li></ul>
+                        <ul class="points"><li>Precise visual line-by-line pagination based on Range.getClientRects()</li><li>Vertical mode scroll delta formula and masking correction</li><li>RAR5 archive extraction via sevenzipjbinding</li></ul>
                     </div>
                     <div class="f-foot">
-                        <span>Android · Kotlin · Compose</span>
-                        <span><a href="https://github.com/kirinonakar/Uviewer_android" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://raw.githubusercontent.com/kirinonakar/Uviewer_android/main/assets/screenshot3.jpg" target="_blank" rel="noopener">스크린샷 원본 ↗</a></span>
+                        <span>Kotlin · Compose</span>
+                        <span><a href="https://github.com/kirinonakar/Uviewer_android" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://raw.githubusercontent.com/kirinonakar/Uviewer_android/main/assets/screenshot3.jpg" target="_blank" rel="noopener">Original screenshot ↗</a></span>
                     </div>
                 </article>
-
                 <article class="f-card reveal">
-                    <a class="f-shot" href="https://github.com/kirinonakar/symvacas" target="_blank" rel="noopener">
-                        <img src="https://raw.githubusercontent.com/kirinonakar/symvacas/main/screenshot.png" alt="SymvaCAS 공학용 계산기 스크린샷" loading="lazy" decoding="async">
-                        <img class="f-app-icon" src="https://raw.githubusercontent.com/kirinonakar/symvacas/main/web/app-icon.png" alt="SymvaCAS 앱 아이콘" loading="lazy" decoding="async">
-                        <span class="f-app-label">앱 아이콘</span>
+                    <a class="f-shot" href="https://kirinonakar.github.io/symvacas/" target="_blank" rel="noopener">
+                        <img src="https://raw.githubusercontent.com/kirinonakar/symvacas/main/screenshot.png" alt="SymvaCAS screenshot" loading="lazy" decoding="async">
+                        <img class="f-app-icon" src="https://raw.githubusercontent.com/kirinonakar/symvacas/main/web/app-icon.png" alt="SymvaCAS app icon" loading="lazy" decoding="async">
+                        <span class="f-app-label">App icon</span>
                         <span class="f-badge">★ Flagship · CAS</span>
                     </a>
                     <div class="f-body">
@@ -659,17 +726,13 @@
                             <span>SymPy · Kotlin · Web</span><span class="f-stars">★ 10</span>
                         </div>
                         <h3 class="f-title"><a href="https://github.com/kirinonakar/symvacas" target="_blank" rel="noopener">SymvaCAS</a></h3>
-                        <p class="f-desc">안드로이드와 웹을 아우르는 올인원 공학용 계산기, 컴퓨터 대수 시스템(CAS), 그래프 작성 도구이자 고급 통계 분석 플랫폼.</p>
-                        <ul class="pills"><li class="pill">SymPy</li><li class="pill">Chaquopy</li><li class="pill">LaTeX 입력</li><li class="pill">WebAssembly</li><li class="pill">Compose</li></ul>
-                        <ul class="points">
-                            <li>SymPy 엔진 내장으로 오프라인 기호 연산 지원</li>
-                            <li>미분 · 적분 · 극한 · 행렬 · ODE · Laplace 변환 워크스페이스</li>
-                            <li>3D 곡면 · 미분방정식 그래프, Python · 통계 · 환율 워크스페이스</li>
-                        </ul>
+                        <p class="f-desc">An all-in-one scientific calculator, computer algebra system (CAS), graphing tool and advanced statistics platform across Android and the web.</p>
+                        <ul class="pills"><li class="pill">SymPy</li><li class="pill">Chaquopy</li><li class="pill">LaTeX Input</li><li class="pill">WebAssembly</li><li class="pill">Compose</li></ul>
+                        <ul class="points"><li>Bundled SymPy engine for offline symbolic computation</li><li>Workspaces for derivatives, integrals, limits, matrices, ODEs and Laplace transforms</li><li>3D surfaces and differential equation graphs plus Python, statistics and currency workspaces</li></ul>
                     </div>
                     <div class="f-foot">
-                        <span>Android · Web · SymPy</span>
-                        <span><a href="https://github.com/kirinonakar/symvacas" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://kirinonakar.github.io/symvacas/" target="_blank" rel="noopener">웹에서 실행 ↗</a></span>
+                        <span>SymPy · Kotlin · Web</span>
+                        <span><a href="https://github.com/kirinonakar/symvacas" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://kirinonakar.github.io/symvacas/" target="_blank" rel="noopener">Run on the web ↗</a></span>
                     </div>
                 </article>
             </div>
@@ -680,47 +743,47 @@
             <div class="sec-head reveal">
                 <div>
                     <p class="sec-kicker">// 03 — Gallery</p>
-                    <h2>스크린샷 &amp; 앱 아이콘</h2>
+                    <h2>Screenshots &amp; app icons</h2>
                 </div>
-                <p>저장소에 포함된 실제 이미지입니다. 클릭하면 원본 크기로 열립니다.</p>
+                <p>Real images included in the repositories. Click to open them at full size.</p>
             </div>
 
             <div class="gal-grid">
                 <a class="gal reveal" href="https://raw.githubusercontent.com/kirinonakar/Uviewer/main/Uviewer/Assets/screenshot.jpg" target="_blank" rel="noopener">
-                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/Uviewer/main/Uviewer/Assets/screenshot.jpg" alt="Uviewer 전체 화면 스크린샷" loading="lazy" decoding="async"></div>
-                    <div class="gal-cap"><img class="gal-ico" src="https://raw.githubusercontent.com/kirinonakar/Uviewer/main/Uviewer/Assets/Uviewer2.png" alt="Uviewer 앱 아이콘" loading="lazy" decoding="async"><span class="gal-name">Uviewer</span><span class="open">원본 ↗</span></div>
+                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/Uviewer/main/Uviewer/Assets/screenshot.jpg" alt="Uviewer screenshot" loading="lazy" decoding="async"></div>
+                    <div class="gal-cap"><img class="gal-ico" src="https://raw.githubusercontent.com/kirinonakar/Uviewer/main/Uviewer/Assets/Uviewer2.png" alt="Uviewer app icon" loading="lazy" decoding="async"><span class="gal-name">Uviewer</span><span class="open">Original ↗</span></div>
                 </a>
                 <a class="gal reveal" href="https://raw.githubusercontent.com/kirinonakar/TxtAIEditor/main/screenshot.png" target="_blank" rel="noopener">
-                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/TxtAIEditor/main/screenshot.png" alt="TxtAIEditor 스크린샷" loading="lazy" decoding="async"></div>
-                    <div class="gal-cap"><img class="gal-ico" src="https://raw.githubusercontent.com/kirinonakar/TxtAIEditor/main/TxtAIEditor/Assets/TxtAIEditor.png" alt="TxtAIEditor 앱 아이콘" loading="lazy" decoding="async"><span class="gal-name">TxtAIEditor</span><span class="open">원본 ↗</span></div>
+                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/TxtAIEditor/main/screenshot.png" alt="TxtAIEditor screenshot" loading="lazy" decoding="async"></div>
+                    <div class="gal-cap"><img class="gal-ico" src="https://raw.githubusercontent.com/kirinonakar/TxtAIEditor/main/TxtAIEditor/Assets/TxtAIEditor.png" alt="TxtAIEditor app icon" loading="lazy" decoding="async"><span class="gal-name">TxtAIEditor</span><span class="open">Original ↗</span></div>
                 </a>
                 <a class="gal reveal" href="https://raw.githubusercontent.com/kirinonakar/PDF_simple_edit/main/screenshot.png" target="_blank" rel="noopener">
-                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/PDF_simple_edit/main/screenshot.png" alt="PDF Simple Editor 스크린샷" loading="lazy" decoding="async"></div>
-                    <div class="gal-cap"><span class="mono-ico">P</span><span class="gal-name">PDF Simple Editor</span><span class="open">원본 ↗</span></div>
+                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/PDF_simple_edit/main/screenshot.png" alt="PDF Simple Editor screenshot" loading="lazy" decoding="async"></div>
+                    <div class="gal-cap"><span class="mono-ico">P</span><span class="gal-name">PDF Simple Editor</span><span class="open">Original ↗</span></div>
                 </a>
                 <a class="gal reveal" href="https://raw.githubusercontent.com/kirinonakar/ArchiveRclick/main/screenshot.png" target="_blank" rel="noopener">
-                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/ArchiveRclick/main/screenshot.png" alt="ArchiveRclick 스크린샷" loading="lazy" decoding="async"></div>
-                    <div class="gal-cap"><span class="mono-ico">A</span><span class="gal-name">ArchiveRclick</span><span class="open">원본 ↗</span></div>
+                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/ArchiveRclick/main/screenshot.png" alt="ArchiveRclick screenshot" loading="lazy" decoding="async"></div>
+                    <div class="gal-cap"><span class="mono-ico">A</span><span class="gal-name">ArchiveRclick</span><span class="open">Original ↗</span></div>
                 </a>
                 <a class="gal reveal" href="https://raw.githubusercontent.com/kirinonakar/AIMediaWorker/main/screenshot.png" target="_blank" rel="noopener">
-                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/AIMediaWorker/main/screenshot.png" alt="AIMediaWorker 플레이어 스크린샷" loading="lazy" decoding="async"></div>
-                    <div class="gal-cap"><img class="gal-ico" src="https://raw.githubusercontent.com/kirinonakar/AIMediaWorker/main/AIMediaWorker/Assets/app.png" alt="AIMediaWorker 앱 아이콘" loading="lazy" decoding="async"><span class="gal-name">AIMediaWorker</span><span class="open">원본 ↗</span></div>
+                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/AIMediaWorker/main/screenshot.png" alt="AIMediaWorker screenshot" loading="lazy" decoding="async"></div>
+                    <div class="gal-cap"><img class="gal-ico" src="https://raw.githubusercontent.com/kirinonakar/AIMediaWorker/main/AIMediaWorker/Assets/app.png" alt="AIMediaWorker app icon" loading="lazy" decoding="async"><span class="gal-name">AIMediaWorker</span><span class="open">Original ↗</span></div>
                 </a>
                 <a class="gal reveal" href="https://raw.githubusercontent.com/kirinonakar/Novelgen/main/screenshot.png" target="_blank" rel="noopener">
-                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/Novelgen/main/screenshot.png" alt="NovelGen AI 스크린샷" loading="lazy" decoding="async"></div>
-                    <div class="gal-cap"><img class="gal-ico" src="https://raw.githubusercontent.com/kirinonakar/Novelgen/main/src-tauri/icons/icon.png" alt="NovelGen 앱 아이콘" loading="lazy" decoding="async"><span class="gal-name">NovelGen AI</span><span class="open">원본 ↗</span></div>
+                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/Novelgen/main/screenshot.png" alt="NovelGen AI screenshot" loading="lazy" decoding="async"></div>
+                    <div class="gal-cap"><img class="gal-ico" src="https://raw.githubusercontent.com/kirinonakar/Novelgen/main/src-tauri/icons/icon.png" alt="NovelGen AI app icon" loading="lazy" decoding="async"><span class="gal-name">NovelGen AI</span><span class="open">Original ↗</span></div>
                 </a>
                 <a class="gal reveal" href="https://raw.githubusercontent.com/kirinonakar/symvacas/main/screenshot.png" target="_blank" rel="noopener">
-                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/symvacas/main/screenshot.png" alt="SymvaCAS 스크린샷" loading="lazy" decoding="async"></div>
-                    <div class="gal-cap"><img class="gal-ico" src="https://raw.githubusercontent.com/kirinonakar/symvacas/main/web/app-icon.png" alt="SymvaCAS 앱 아이콘" loading="lazy" decoding="async"><span class="gal-name">SymvaCAS</span><span class="open">원본 ↗</span></div>
+                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/symvacas/main/screenshot.png" alt="SymvaCAS screenshot" loading="lazy" decoding="async"></div>
+                    <div class="gal-cap"><img class="gal-ico" src="https://raw.githubusercontent.com/kirinonakar/symvacas/main/web/app-icon.png" alt="SymvaCAS app icon" loading="lazy" decoding="async"><span class="gal-name">SymvaCAS</span><span class="open">Original ↗</span></div>
                 </a>
                 <a class="gal reveal" href="https://raw.githubusercontent.com/kirinonakar/WintarotAI/main/screenshot.png" target="_blank" rel="noopener">
-                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/WintarotAI/main/screenshot.png" alt="WintarotAI 스크린샷" loading="lazy" decoding="async"></div>
-                    <div class="gal-cap"><img class="gal-ico" src="https://raw.githubusercontent.com/kirinonakar/WintarotAI/main/app.png" alt="WintarotAI 앱 아이콘" loading="lazy" decoding="async"><span class="gal-name">WintarotAI</span><span class="open">원본 ↗</span></div>
+                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/WintarotAI/main/screenshot.png" alt="WintarotAI screenshot" loading="lazy" decoding="async"></div>
+                    <div class="gal-cap"><img class="gal-ico" src="https://raw.githubusercontent.com/kirinonakar/WintarotAI/main/app.png" alt="WintarotAI app icon" loading="lazy" decoding="async"><span class="gal-name">WintarotAI</span><span class="open">Original ↗</span></div>
                 </a>
                 <a class="gal reveal" href="https://raw.githubusercontent.com/kirinonakar/Three_kingdoms/main/screenshot01.jpg" target="_blank" rel="noopener">
-                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/Three_kingdoms/main/screenshot01.jpg" alt="삼국지 천하통일 게임 스크린샷" loading="lazy" decoding="async"></div>
-                    <div class="gal-cap"><span class="mono-ico">三</span><span class="gal-name">삼국지 : 천하통일</span><span class="open">원본 ↗</span></div>
+                    <div class="gal-shot"><img src="https://raw.githubusercontent.com/kirinonakar/Three_kingdoms/main/screenshot01.jpg" alt="Romance of the Three Kingdoms: Unification screenshot" loading="lazy" decoding="async"></div>
+                    <div class="gal-cap"><span class="mono-ico">三</span><span class="gal-name">Romance of the Three Kingdoms: Unification</span><span class="open">Original ↗</span></div>
                 </a>
             </div>
         </section>
@@ -730,82 +793,82 @@
             <div class="sec-head reveal">
                 <div>
                     <p class="sec-kicker">// 04 — Live Apps</p>
-                    <h2>바로 실행해 보기</h2>
+                    <h2>Try them right now</h2>
                 </div>
-                <p>이 사이트와 연결된 대시보드, 시뮬레이터, 게임 모음.</p>
+                <p>Dashboards, simulators and games linked from this site.</p>
             </div>
 
             <div class="apps-grid">
                 <a class="app app--wide reveal" href="invest_dashboard.html">
                     <div class="app-top"><span class="tag">Featured · Financial Analysis</span><span class="tech">LOCAL</span></div>
                     <h3>Investment Research Dashboard</h3>
-                    <p>글로벌 경제 지표, 포트폴리오 백테스터, 주요 기업 분석 대시보드를 한곳에서 관리하는 리서치 허브.</p>
+                    <p>A research hub for global economic indicators, portfolio backtests and major company analysis in one place.</p>
                     <span class="go">Launch Terminal →</span>
                 </a>
                 <a class="app reveal" href="https://react-portfolio-7td.pages.dev/" target="_blank" rel="noopener" style="--a: rgba(74, 184, 212, .24)">
                     <div class="app-top"><span class="tag">Featured</span><span class="tech">React</span></div>
                     <h3>Global Economic Dashboard</h3>
-                    <p>Recharts · TailwindCSS로 글로벌 경제 지표와 주식 시장 데이터를 시각화.</p>
+                    <p>Global economic indicators and stock market data visualized with Recharts and TailwindCSS.</p>
                     <span class="go">Launch App ↗</span>
                 </a>
                 <a class="app reveal" href="https://react-backtester.pages.dev/" target="_blank" rel="noopener" style="--a: rgba(123, 104, 212, .24)">
                     <div class="app-top"><span class="tag">New</span><span class="tech">React</span></div>
                     <h3>Pro Portfolio Backtester</h3>
-                    <p>주식 · 채권 등 다양한 자산의 수익률 시뮬레이션과 포트폴리오 분석.</p>
+                    <p>Return simulation and portfolio analysis across stocks, bonds and other assets.</p>
                     <span class="go">Launch App ↗</span>
                 </a>
                 <a class="app reveal" href="fire_simulator.html" style="--a: rgba(94, 196, 142, .22)">
                     <div class="app-top"><span class="tag">Tool</span><span class="tech">React</span></div>
                     <h3>FIRE Simulator</h3>
-                    <p>자산 축적과 인출률로 조기 은퇴 재정 현황을 시뮬레이션.</p>
+                    <p>Simulate early retirement finances from asset accumulation and withdrawal rates.</p>
                     <span class="go">Launch App →</span>
                 </a>
                 <a class="app reveal" href="https://kirinonakar.github.io/symvacas/" target="_blank" rel="noopener" style="--a: rgba(224, 178, 90, .24)">
                     <div class="app-top"><span class="tag">New</span><span class="tech">WASM</span></div>
                     <h3>SymvaCAS Web</h3>
-                    <p>브라우저에서 바로 쓰는 CAS · 그래프 · 통계 워크스페이스.</p>
+                    <p>A CAS, graphing and statistics workspace that runs right in the browser.</p>
                     <span class="go">Launch App ↗</span>
                 </a>
                 <a class="app reveal" href="solar_system.html" style="--a: rgba(74, 143, 192, .24)">
                     <div class="app-top"><span class="tag">Tool</span><span class="tech">Three.js</span></div>
                     <h3>Solar System Simulator</h3>
-                    <p>인터랙티브 3D 태양계. 행성 궤도와 자전, 시간 배속을 조절.</p>
+                    <p>An interactive 3D solar system with adjustable orbits, rotation and time scale.</p>
                     <span class="go">Launch App →</span>
                 </a>
                 <a class="app reveal" href="gargantua.html" style="--a: rgba(126, 96, 212, .24)">
                     <div class="app-top"><span class="tag">New</span><span class="tech">WebGL</span></div>
                     <h3>Gargantua Black Hole Simulator</h3>
-                    <p>슈바르츠실트 블랙홀 실시간 광선 추적. 중력 렌즈 · 강착원반 · 도플러 비밍.</p>
+                    <p>Real-time Schwarzschild black hole ray tracing: gravitational lensing, accretion disk and Doppler beaming.</p>
                     <span class="go">Launch App →</span>
                 </a>
                 <a class="app reveal" href="chess.html" style="--a: rgba(192, 104, 74, .22)">
                     <div class="app-top"><span class="tag">Game</span><span class="tech">JavaScript</span></div>
                     <h3>Chess</h3>
-                    <p>순수 JavaScript 체스. 컴퓨터 대전 · 2인 대국 · 난이도 조절 · 무르기.</p>
+                    <p>Pure JavaScript chess with computer play, two-player mode, difficulty levels and undo.</p>
                     <span class="go">Launch App →</span>
                 </a>
                 <a class="app reveal" href="reversi.html" style="--a: rgba(104, 148, 212, .22)">
                     <div class="app-top"><span class="tag">Game</span><span class="tech">JavaScript</span></div>
                     <h3>Reversi</h3>
-                    <p>8×8 리버시(오델로). 컴퓨터 대전 · 난이도 3단계 · 착수 힌트 · 무르기.</p>
+                    <p>8×8 Reversi (Othello) with computer play, three difficulty levels, move hints and undo.</p>
                     <span class="go">Launch App →</span>
                 </a>
                 <a class="app reveal" href="omok.html" style="--a: rgba(212, 176, 96, .22)">
                     <div class="app-top"><span class="tag">Game</span><span class="tech">JavaScript</span></div>
                     <h3>Gomoku</h3>
-                    <p>15×15 오목. 5목 승부 · 컴퓨터 대전 · 무르기 · 캔버스 렌더링.</p>
+                    <p>15×15 Gomoku: five in a row, computer play, undo and canvas rendering.</p>
                     <span class="go">Launch App →</span>
                 </a>
                 <a class="app reveal" href="https://kirinonakar.github.io/Three_kingdoms/" target="_blank" rel="noopener" style="--a: rgba(224, 178, 90, .22)">
                     <div class="app-top"><span class="tag">Game</span><span class="tech">JavaScript</span></div>
-                    <h3>삼국지 : 천하통일</h3>
-                    <p>삼국지5 스타일 턴제 전략. 30개 도시의 외교와 전투로 천하통일을 노립니다.</p>
+                    <h3>Romance of the Three Kingdoms: Unification</h3>
+                    <p>Turn-based strategy in the style of Romance of the Three Kingdoms V. Unify the realm through diplomacy and battles over 30 cities.</p>
                     <span class="go">Launch App ↗</span>
                 </a>
                 <a class="app reveal" href="invest/summary.html" style="--a: rgba(143, 212, 192, .2); grid-column: 1 / -1">
                     <div class="app-top"><span class="tag">Research</span><span class="tech">HTML</span></div>
-                    <h3>투자 리서치 아카이브</h3>
-                    <p>지표별 분석 리포트와 미국 상속세 계산기 등 리서치 도구 모음.</p>
+                    <h3>Investment Research Archive</h3>
+                    <p>Indicator-by-indicator analysis reports and research tools such as a US inheritance tax calculator.</p>
                     <span class="go">Open Archive →</span>
                 </a>
             </div>
@@ -816,26 +879,26 @@
             <div class="sec-head reveal">
                 <div>
                     <p class="sec-kicker">// 05 — Repositories</p>
-                    <h2>저장소 아카이브</h2>
+                    <h2>Repository archive</h2>
                 </div>
-                <p>분야별로 정리한 공개 저장소. 카드의 미리보기는 각 레포의 실제 스크린샷입니다.</p>
+                <p>Public repositories grouped by field. Card previews are real screenshots from each repo.</p>
             </div>
 
-            <div class="chips reveal" id="chips" role="group" aria-label="저장소 분류 필터"></div>
+            <div class="chips reveal" id="chips" role="group" aria-label="Repository category filter"></div>
             <p class="filter-note" id="filterNote"></p>
             <div id="repoList"></div>
-            <noscript><p class="filter-note">저장소 목록은 JavaScript로 표시됩니다. <a href="https://github.com/kirinonakar?tab=repositories" style="color:var(--gold)">GitHub에서 전체 보기 ↗</a></p></noscript>
+            <noscript><p class="filter-note">The repository list is rendered with JavaScript. <a href="https://github.com/kirinonakar?tab=repositories" style="color:var(--gold)">Browse everything on GitHub ↗</a></p></noscript>
         </section>
 
         <!-- CONTACT -->
         <section class="section" id="contact">
             <div class="contact-card reveal">
                 <p class="sec-kicker">// 06 — Contact</p>
-                <h2>함께 만들어요</h2>
-                <p>프로젝트 협업, 기술적 논의, 또는 단순한 인사도 환영합니다.</p>
+                <h2>Let’s build something</h2>
+                <p>Project collaborations, technical discussions or just a hello are all welcome.</p>
                 <div class="actions">
-                    <a href="https://github.com/kirinonakar" class="btn btn-primary" target="_blank" rel="noopener">GitHub 프로필 ↗</a>
-                    <a href="#repos" class="btn btn-ghost">프로젝트 둘러보기</a>
+                    <a href="https://github.com/kirinonakar" class="btn btn-primary" target="_blank" rel="noopener">GitHub profile ↗</a>
+                    <a href="#repos" class="btn btn-ghost">Browse projects</a>
                 </div>
             </div>
         </section>
@@ -865,51 +928,10 @@
             javascript: { label: 'JavaScript',  color: '#d9bb3f' }
         };
 
-        const CATS = [
-            { id: 'viewer', label: '뷰어 · 에디터' },
-            { id: 'ai',     label: 'AI · 미디어' },
-            { id: 'vision', label: '이미지 · 비전' },
-            { id: 'calc',   label: '계산 · 금융' },
-            { id: 'game',   label: '게임 · 시뮬레이션' },
-            { id: 'system', label: '시스템 유틸리티' }
-        ];
-
-        // shot / icon: 저장소 main 브랜치 기준 상대 경로 (검증된 실제 파일)
-        const REPOS = [
-            { cat: 'viewer', name: 'Uviewer',            repo: 'Uviewer',            lang: 'csharp',     stars: 19, shot: 'Uviewer/Assets/screenshot.jpg',          icon: 'Uviewer/Assets/Uviewer2.png',       desc: 'WinUI 3 · Win2D 데스크톱 뷰어 · 이미지/PDF/EPUB/텍스트 통합' },
-            { cat: 'viewer', name: 'TxtAIEditor',        repo: 'TxtAIEditor',        lang: 'csharp',     stars: 16, shot: 'screenshot.png',                          icon: 'TxtAIEditor/Assets/TxtAIEditor.png', desc: 'AI 에이전트 내장 텍스트 에디터 · 200MB+ 가상 스크롤' },
-            { cat: 'viewer', name: 'Uviewer Android',    repo: 'Uviewer_android',    lang: 'kotlin',     stars: 1,  shot: 'assets/screenshot1.jpg', portrait: true,  desc: 'Kotlin · Compose e-reader · JS 페이지네이션 엔진' },
-            { cat: 'viewer', name: 'PDF Simple Editor',  repo: 'PDF_simple_edit',    lang: 'csharp',     stars: 5,  shot: 'screenshot.png',                            icon: 'Assets/pdf_edit.png',               desc: 'WinUI 3 PDF 편집기 · 텍스트/페이지 편집, 주석, 병합·분할' },
-
-            { cat: 'ai', name: 'NovelGen AI',            repo: 'Novelgen',               lang: 'typescript', stars: 40, shot: 'screenshot.png',  icon: 'src-tauri/icons/icon.png',      desc: 'Tauri · LLM 기반 고성능 소설 생성 도구' },
-            { cat: 'ai', name: 'OCR Translator',         repo: 'ocr_trans',              lang: 'rust',       stars: 23, shot: 'screenshot1.png',      desc: 'VLM 기반 실시간 화면 OCR + 번역 · 화면 캡쳐 및 녹화 · 창 확대' },
-            { cat: 'ai', name: 'ocr-rs',                 repo: 'ocr-rs',                 lang: 'rust',       stars: 1,  shot: 'screenshot.png',      icon: 'app.png',                       desc: 'Rust · GPUI 로컬 OCR · PaddleOCR-VL 수식/표/차트 · Markdown/HTML/PDF · CLI/MCP' },
-            { cat: 'ai', name: 'RSeekLite',              repo: 'RSeekLite',              lang: 'rust',       stars: 1,  shot: 'screenshot.png',      icon: 'app.png',                       desc: 'Rust · Slint 초경량 Windows 파일 검색 · 파일명 인덱싱 + 문서 내용 검색 · CLI/MCP' },
-            { cat: 'ai', name: 'rdocs2md',               repo: 'rdocs2md',               lang: 'rust',       stars: 1,  shot: null,                  icon: 'app.png',                       desc: '단일 실행 Rust CLI · 14개 문서 형식 → Markdown/HTML/JSON · MCP 서버 내장' },
-            { cat: 'ai', name: 'AI Translator',          repo: 'AItranslator',           lang: 'typescript', stars: 15, shot: 'screenshot.png',       desc: 'Tauri · Rust · React 기반 데스크톱 번역 및 요약 도구' },
-            { cat: 'ai', name: 'AIMediaWorker',          repo: 'AIMediaWorker',          lang: 'csharp',     stars: 3,  shot: 'screenshot.png',  icon: 'AIMediaWorker/Assets/app.png', desc: 'WinUI 3 · libmpv 플레이어 · Qwen3-ASR 자막 + LLM 번역' },
-            { cat: 'ai', name: 'WintarotAI',             repo: 'WintarotAI',             lang: 'typescript', stars: 1,  shot: 'screenshot.png',  icon: 'app.png',                       desc: 'Tauri 기반 프리미엄 AI 데스크톱 타로 리딩 앱' },
-            { cat: 'ai', name: 'LLM Translator',         repo: 'python_llm_translator',  lang: 'python',     stars: 2,  shot: 'screenshot.png',       desc: 'Python · LLM 기반 지능형 번역 유틸리티' },
-            { cat: 'ai', name: 'AI Novel Generator',     repo: 'Python_novel',           lang: 'python',     stars: 2,  shot: 'screenshot.png',       desc: 'LLM + Gradio · 챕터별 소설 자동 생성' },
-
-            { cat: 'vision', name: 'ImageWorker',               repo: 'ImageWorker',     lang: 'rust',   stars: 1, shot: 'screenshot.png', icon: 'app.png', desc: 'Rust · GPUI 이미지·영상 생성 앱 · stable-diffusion.cpp CUDA · SDXL/FLUX/Wan · CLI/MCP' },
-            { cat: 'vision', name: 'Rust Image Upscaler',        repo: 'rust_upscaler',   lang: 'rust',   stars: 7, shot: 'screenshot.png',      desc: 'ONNX Runtime · DirectML GPU 가속 업스케일링 · Kandinsky ImageSR 2.0 (CUDA)' },
-            { cat: 'vision', name: 'Image Background Removal',    repo: 'rust_rmbg',       lang: 'rust',   stars: 2, shot: 'screenshot.png',      desc: 'Slint GUI · ONNX · DirectML 하드웨어 가속 배경 제거' },
-            { cat: 'vision', name: 'Python AI Image Upscaler',    repo: 'Python_upscaler', lang: 'python', stars: 2, shot: 'screenshot.png',      desc: 'ESRGAN · HAT 모델 지원 · 데스크톱 & 웹 UI' },
-            { cat: 'vision', name: 'ONNX Model Converter',        repo: 'Python_onnx',     lang: 'python', stars: 1, shot: null,                  desc: 'PyTorch 업스케일 모델 → ONNX 변환 & 최적화' },
-            { cat: 'vision', name: 'Alpha PNG → 32-bit BMP',      repo: 'rust_bmp',        lang: 'rust',   stars: 1, shot: 'screenshot1.png',     desc: '삼국지 시리즈 신무장용 알파 채널 BMP 변환기' },
-
-            { cat: 'calc', name: 'SymvaCAS',              repo: 'symvacas',   lang: 'python', stars: 10, shot: 'screenshot.png', portrait: true, icon: 'web/app-icon.png', home: 'https://kirinonakar.github.io/symvacas/', desc: 'CAS · 그래프 · 통계 플랫폼 · Android & Web' },
-            { cat: 'calc', name: 'Pro Portfolio Analyzer', repo: 'Python_PPA', lang: 'python', stars: 3,  shot: 'screenshot1.png',  desc: '백테스팅 · 최적화 · 다중 포트폴리오 비교' },
-
-            { cat: 'game', name: '삼국지 : 천하통일', repo: 'Three_kingdoms', lang: 'javascript', stars: 1, shot: 'screenshot01.jpg', home: 'https://kirinonakar.github.io/Three_kingdoms/', desc: '턴제 전략 시뮬레이션 · 30개 도시 외교 · 격자 전술 전투' },
-
-            { cat: 'system', name: 'JasoFixer',         repo: 'JasoFixer',         lang: 'cpp',  stars: 11, shot: 'screenshot.png',   desc: '맥 → 윈도우 한글 파일명 자소 분리 현상 해결' },
-            { cat: 'system', name: 'GPUtray',           repo: 'GPUtray',           lang: 'cpp',  stars: 8,  shot: 'screenshot02.png', desc: '트레이 상주 · GPU/CPU 실시간 그래프 모니터링' },
-            { cat: 'system', name: 'ArchiveRclick',     repo: 'ArchiveRclick',     lang: 'rust', stars: 4,  shot: 'screenshot.png', icon: 'app.png',      desc: 'Slint GUI · 휴대용 압축 관리자 · 탐색기 우클릭 통합' },
-            { cat: 'system', name: 'Video Encoder',     repo: 'VideoEncoder',      lang: 'rust', stars: 2,  shot: 'screenshot.png', icon: 'src/app.png',  desc: 'FFmpeg + Slint GUI · 드래그&드롭 일괄 인코딩' },
-            { cat: 'system', name: 'Encoding Converter', repo: 'EncodingConverter', lang: 'cpp',  stars: 1,  shot: 'screenshot.png',   desc: '텍스트 파일 인코딩 자동 감지 → UTF-8 변환' }
-        ];
+        const I18N = {"cats": [{"id": "viewer", "label": "Viewer · Editor"}, {"id": "ai", "label": "AI · Media"}, {"id": "vision", "label": "Image · Vision"}, {"id": "calc", "label": "Calc · Finance"}, {"id": "game", "label": "Game · Simulation"}, {"id": "system", "label": "System Utilities"}], "repos": [{"cat": "viewer", "name": "Uviewer", "repo": "Uviewer", "lang": "csharp", "stars": 19, "shot": "Uviewer/Assets/screenshot.jpg", "icon": "Uviewer/Assets/Uviewer2.png", "portrait": false, "home": null, "desc": "A powerful desktop viewer for images and text."}, {"cat": "viewer", "name": "TxtAIEditor", "repo": "TxtAIEditor", "lang": "csharp", "stars": 16, "shot": "screenshot.png", "icon": "TxtAIEditor/Assets/TxtAIEditor.png", "portrait": false, "home": null, "desc": "A premium desktop text editor with integrated AI agents, built on a hybrid WinUI 3 and WebView2 core."}, {"cat": "viewer", "name": "Uviewer Android", "repo": "Uviewer_android", "lang": "kotlin", "stars": 1, "shot": "assets/screenshot1.jpg", "icon": null, "portrait": true, "home": null, "desc": "The mobile version of Uviewer, bringing a viewer experience optimized for Android."}, {"cat": "viewer", "name": "PDF Simple Editor", "repo": "PDF_simple_edit", "lang": "csharp", "stars": 5, "shot": "screenshot.png", "icon": "Assets/pdf_edit.png", "portrait": false, "home": null, "desc": "A light yet powerful PDF editor built on WinUI 3 (.NET 10). Powered by the iText 9 engine, it supports text editing, page management, annotations and signatures."}, {"cat": "ai", "name": "NovelGen AI", "repo": "Novelgen", "lang": "typescript", "stars": 40, "shot": "screenshot.png", "icon": "src-tauri/icons/icon.png", "portrait": false, "home": null, "desc": "A high-performance novel generation tool powered by LLMs."}, {"cat": "ai", "name": "OCR Translator", "repo": "ocr_trans", "lang": "rust", "stars": 23, "shot": "screenshot1.png", "icon": null, "portrait": false, "home": null, "desc": "A VLM-based real-time screen OCR and intelligent translation tool that also offers screen capture, recording and window magnification."}, {"cat": "ai", "name": "ocr-rs", "repo": "ocr-rs", "lang": "rust", "stars": 1, "shot": "screenshot.png", "icon": "app.png", "portrait": false, "home": null, "desc": "A local Windows OCR app built with Rust and GPUI. Using PaddleOCR-VL and PP-OCRv6 it recognizes Korean and Japanese vertical text, formulas, tables and charts, exports to Markdown, HTML and searchable PDF, and ships a GUI, CLI and MCP server."}, {"cat": "ai", "name": "RSeekLite", "repo": "RSeekLite", "lang": "rust", "stars": 1, "shot": "screenshot.png", "icon": "app.png", "portrait": false, "home": null, "desc": "An ultra-light Windows file search tool built with Rust and Slint. It indexes file names and paths, searches document contents (HWP, Office, PDF and more), and supports regex and boolean queries, Explorer integration, a CLI and an MCP server."}, {"cat": "ai", "name": "rdocs2md", "repo": "rdocs2md", "lang": "rust", "stars": 1, "shot": null, "icon": "app.png", "portrait": false, "home": null, "desc": "A lightweight offline document conversion CLI written in Rust. It converts 14 formats including PDF, HWP/HWPX, Office, OpenDocument, RTF and EPUB into Markdown, HTML and JSON, and ships both an MCP server and a CLI."}, {"cat": "ai", "name": "AI Translator", "repo": "AItranslator", "lang": "typescript", "stars": 15, "shot": "screenshot.png", "icon": null, "portrait": false, "home": null, "desc": "A high-performance desktop translation and summarization tool based on Tauri, Rust and React, supporting OpenAI-compatible APIs and Gemini."}, {"cat": "ai", "name": "AIMediaWorker", "repo": "AIMediaWorker", "lang": "csharp", "stars": 3, "shot": "screenshot.png", "icon": "AIMediaWorker/Assets/app.png", "portrait": false, "home": null, "desc": "An AI media player for Windows built on WinUI 3 and libmpv. It generates offline real-time subtitles with Qwen3-ASR, streams subtitle translation and summaries through LLM and the Gemini API, and supports RTX Video Super Resolution plus live camera and microphone subtitles."}, {"cat": "ai", "name": "WintarotAI", "repo": "WintarotAI", "lang": "typescript", "stars": 1, "shot": "screenshot.png", "icon": "app.png", "portrait": false, "home": null, "desc": "A premium AI desktop tarot reading application built with Tauri, Rust and TypeScript, offering various spread layouts and LLM-powered real-time in-depth readings."}, {"cat": "ai", "name": "LLM Translator", "repo": "python_llm_translator", "lang": "python", "stars": 2, "shot": "screenshot.png", "icon": null, "portrait": false, "home": null, "desc": "An intelligent Python translation utility powered by LLM AI."}, {"cat": "ai", "name": "AI Novel Generator", "repo": "Python_novel", "lang": "python", "stars": 2, "shot": "screenshot.png", "icon": null, "portrait": false, "home": null, "desc": "An intelligent tool that automatically generates high-quality novels chapter by chapter using LLMs and Gradio."}, {"cat": "vision", "name": "ImageWorker", "repo": "ImageWorker", "lang": "rust", "stars": 1, "shot": "screenshot.png", "icon": "app.png", "portrait": false, "home": null, "desc": "An image and video generation app for Windows built with Rust and GPUI. Based on stable-diffusion.cpp and GGML CUDA inference it supports SDXL, FLUX, Qwen-Image, Z-Image, Wan 2.2 and many other models along with LoRA, inpainting, region editing, upscaling and Hires fix, and bundles a CLI, batch mode and MCP server."}, {"cat": "vision", "name": "Rust Image Upscaler", "repo": "rust_upscaler", "lang": "rust", "stars": 7, "shot": "screenshot.png", "icon": null, "portrait": false, "home": null, "desc": "A high-performance image upscaler built with Rust and a Slint UI on top of ONNX Runtime. Hardware acceleration works on many GPUs through DirectML, and an optional CUDA build enables the diffusion-based Kandinsky ImageSR 2.0 model."}, {"cat": "vision", "name": "Image Background Removal Tool", "repo": "rust_rmbg", "lang": "rust", "stars": 2, "shot": "screenshot.png", "icon": null, "portrait": false, "home": null, "desc": "A high-performance local image background removal tool using a Slint GUI. It supports a range of ONNX models and provides fast hardware acceleration."}, {"cat": "vision", "name": "Python AI Image Upscaler", "repo": "Python_upscaler", "lang": "python", "stars": 2, "shot": "screenshot.png", "icon": null, "portrait": false, "home": null, "desc": "A tool supporting the latest AI models such as ESRGAN and HAT, making it easy to upscale images to high resolution through desktop and web interfaces."}, {"cat": "vision", "name": "AI Upscale Model ONNX Converter", "repo": "Python_onnx", "lang": "python", "stars": 1, "shot": null, "icon": null, "portrait": false, "home": null, "desc": "A professional toolkit that converts and optimizes PyTorch-based image upscaling models into the ONNX format."}, {"cat": "vision", "name": "Alpha PNG to 32-bit BMP Converter", "repo": "rust_bmp", "lang": "rust", "stars": 1, "shot": "screenshot1.png", "icon": null, "portrait": false, "home": null, "desc": "A tool that converts background-removed PNGs into alpha-channel BMPs for custom officers in the Romance of the Three Kingdoms series."}, {"cat": "calc", "name": "SymvaCAS", "repo": "symvacas", "lang": "python", "stars": 10, "shot": "screenshot.png", "icon": "web/app-icon.png", "portrait": true, "home": "https://kirinonakar.github.io/symvacas/", "desc": "SymvaCAS is an all-in-one scientific calculator, computer algebra system (CAS), graphing tool and advanced statistics platform for Android and the web."}, {"cat": "calc", "name": "Pro Portfolio Analyzer", "repo": "Python_PPA", "lang": "python", "stars": 3, "shot": "screenshot1.png", "icon": null, "portrait": false, "home": null, "desc": "A sophisticated financial analysis tool for backtesting, optimization and comparing multiple portfolios."}, {"cat": "game", "name": "Romance of the Three Kingdoms: Unification", "repo": "Three_kingdoms", "lang": "javascript", "stars": 1, "shot": "screenshot01.jpg", "icon": null, "portrait": false, "home": "https://kirinonakar.github.io/Three_kingdoms/", "desc": "A turn-based strategy simulation in the style of Romance of the Three Kingdoms V. Aim to unify the realm through diplomacy and grid-based tactical battles over 30 cities, running in the browser with no install."}, {"cat": "system", "name": "JasoFixer", "repo": "JasoFixer", "lang": "cpp", "stars": 11, "shot": "screenshot.png", "icon": null, "portrait": false, "home": null, "desc": "A utility that fixes Korean file names whose jamo get separated when files are moved from Mac to Windows."}, {"cat": "system", "name": "GPUtray", "repo": "GPUtray", "lang": "cpp", "stars": 8, "shot": "screenshot02.png", "icon": null, "portrait": false, "home": null, "desc": "A lightweight tool that monitors GPU and CPU status in real time from the system tray, showing utilization, temperature and memory usage as intuitive graphs."}, {"cat": "system", "name": "ArchiveRclick", "repo": "ArchiveRclick", "lang": "rust", "stars": 4, "shot": "screenshot.png", "icon": "app.png", "portrait": false, "home": null, "desc": "A portable Windows x64 archive manager with a Slint GUI. Bundled 7-Zip and libarchive cover ZIP, 7z, RAR, TAR, ISO and more, with extraction, archive creation, encryption and Explorer context-menu integration."}, {"cat": "system", "name": "Video Encoder", "repo": "VideoEncoder", "lang": "rust", "stars": 2, "shot": "screenshot.png", "icon": "src/app.png", "portrait": false, "home": null, "desc": "A high-performance batch video encoding tool built with FFmpeg and a Slint GUI, featuring drag and drop and intuitive progress tracking."}, {"cat": "system", "name": "Encoding Converter", "repo": "EncodingConverter", "lang": "cpp", "stars": 1, "shot": "screenshot.png", "icon": null, "portrait": false, "home": null, "desc": "A utility that detects the encoding of various text files and converts them to UTF-8."}], "labels": {"chipAll": "All", "note": "// {count} repositories shown · click a card to open GitHub or a live demo", "badgeShot": "Screenshot", "badgeRepo": "Repository", "openWeb": "Open on the web", "shotAlt": "screenshot", "iconAlt": "app icon"}};
+        const CATS = I18N.cats;
+        const REPOS = I18N.repos;
+        const L = I18N.labels;
 
         // ── helpers ─────────────────────────────────────────────────────────
         function mono(name) {
@@ -923,20 +945,20 @@
             const href = r.home || 'https://github.com/kirinonakar/' + r.repo;
             const ph = '<span class="ph" aria-hidden="true">' + mono(r.name) + '</span>';
             const img = r.shot
-                ? '<img src="' + RAW + r.repo + '/main/' + r.shot + '" alt="' + r.name + ' 스크린샷" loading="lazy" decoding="async" onerror="this.remove()">'
+                ? '<img src="' + RAW + r.repo + '/main/' + r.shot + '" alt="' + r.name + ' ' + L.shotAlt + '" loading="lazy" decoding="async" onerror="this.remove()">'
                 : '';
             const icon = r.icon
-                ? '<img class="shot-icon" src="' + RAW + r.repo + '/main/' + r.icon + '" alt="' + r.name + ' 앱 아이콘" loading="lazy" decoding="async" onerror="this.remove()">'
+                ? '<img class="shot-icon" src="' + RAW + r.repo + '/main/' + r.icon + '" alt="' + r.name + ' ' + L.iconAlt + '" loading="lazy" decoding="async" onerror="this.remove()">'
                 : '';
             return '<a class="repo-card" href="' + href + '" target="_blank" rel="noopener">' +
                 '<div class="shot' + (r.portrait ? ' shot--portrait' : '') + '">' + ph + img + icon +
-                    '<span class="shot-badge">' + (r.shot ? 'Screenshot' : 'Repository') + '</span>' +
+                    '<span class="shot-badge">' + (r.shot ? L.badgeShot : L.badgeRepo) + '</span>' +
                 '</div>' +
                 '<div class="repo-body">' +
                     '<div class="repo-title"><h4>' + r.name + '</h4><span class="stars">★ ' + r.stars + '</span></div>' +
                     '<p>' + r.desc + '</p>' +
                     '<div class="repo-foot"><span class="lang"><i style="background:' + l.color + '"></i>' + l.label + '</span>' +
-                        (r.home ? '<span class="foot-link">웹에서 열기 ↗</span>' : '<span>GitHub ↗</span>') +
+                        (r.home ? '<span class="foot-link">' + L.openWeb + ' ↗</span>' : '<span>GitHub ↗</span>') +
                     '</div>' +
                 '</div></a>';
         }
@@ -952,7 +974,7 @@
         }).join('');
 
         const chips = document.getElementById('chips');
-        chips.innerHTML = '<button class="chip active" type="button" data-cat="all">전체 <span class="n">' + REPOS.length + '</span></button>' +
+        chips.innerHTML = '<button class="chip active" type="button" data-cat="all">' + L.chipAll + ' <span class="n">' + REPOS.length + '</span></button>' +
             CATS.map(function (c) {
                 const n = REPOS.filter(function (r) { return r.cat === c.id; }).length;
                 return '<button class="chip" type="button" data-cat="' + c.id + '">' + c.label + ' <span class="n">' + n + '</span></button>';
@@ -967,7 +989,7 @@
                 if (match) shown += g.querySelectorAll('.repo-card').length;
             });
             chips.querySelectorAll('.chip').forEach(function (b) { b.classList.toggle('active', b.dataset.cat === cat); });
-            note.textContent = '// ' + shown + '개 저장소 표시 중 · 카드를 누르면 GitHub 또는 라이브 데모로 이동합니다';
+            note.textContent = L.note.replace('{count}', shown);
         }
         chips.addEventListener('click', function (e) {
             const btn = e.target.closest('.chip');

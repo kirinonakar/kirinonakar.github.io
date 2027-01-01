@@ -1,0 +1,415 @@
+{
+    "meta": {
+        "title": "kirinonakar’s Workshop",
+        "description": "A developer’s workshop building practical tools with C#, C++, Kotlin, Python, Rust and more."
+    },
+    "nav": {
+        "language": "Language"
+    },
+    "hero": {
+        "title": "kirinonakar’s Workshop",
+        "subtitle": "A developer’s space for building practical tools in C#, C++, Kotlin, Python, Rust and more — documenting the joy of solving everyday friction with code.",
+        "cta_projects": "Explore Projects",
+        "cta_github": "GitHub Profile"
+    },
+    "sections": {
+        "investment": "Investment Research",
+        "apps": "Web Applications",
+        "repos": "Featured Repositories"
+    },
+    "ui": {
+        "premium": "Premium",
+        "featured": "Featured",
+        "new": "New",
+        "tool": "Tool",
+        "game": "Game",
+        "enter_dashboard": "Enter Dashboard",
+        "launch_app": "Launch App",
+        "research": "Research",
+        "financial_analysis": "Financial Analysis",
+        "launch_terminal": "Launch Terminal",
+        "open_archive": "Open Archive"
+    },
+    "theme": {
+        "light": "Light",
+        "light_title": "Switch to the light theme",
+        "dark": "Dark",
+        "dark_title": "Switch to the dark theme"
+    },
+    "footer": {
+        "copyright": "© 2026 kirinonakar. All rights reserved."
+    },
+    "apps": {
+        "investment_dashboard": {
+            "title": "Investment Research Dashboard",
+            "desc": "Global economic indicators, portfolio backtests and major company analysis dashboards in one place."
+        },
+        "economic_dashboard": {
+            "title": "Global Economic Dashboard",
+            "desc": "A premium dashboard that visualizes global economic indicators and stock market data with React, Recharts and TailwindCSS."
+        },
+        "portfolio_backtester": {
+            "title": "Pro Portfolio Backtester",
+            "desc": "A high-performance portfolio backtesting and analysis tool built on React, Vite and Cloudflare Pages, with historical return simulation and risk metrics."
+        },
+        "fire_simulator": {
+            "title": "FIRE Simulator",
+            "desc": "An advanced web tool that simulates your finances after retirement while taking asset accumulation and withdrawal rates into account."
+        },
+        "symvacas": {
+            "title": "SymvaCAS",
+            "desc": "SymvaCAS is an all-in-one scientific calculator, computer algebra system (CAS), graphing tool and advanced statistics platform for Android and the web."
+        },
+        "solar_system": {
+            "title": "Solar System Simulator",
+            "desc": "An interactive solar system simulator built on Three.js and WebGL. Explore planetary orbits and rotation in 3D and adjust the time scale."
+        },
+        "gargantua": {
+            "title": "Gargantua Black Hole Simulator",
+            "desc": "A real-time Schwarzschild black hole ray-tracing simulator written with WebGL2 shaders. Change gravitational lensing, the accretion disk, Doppler beaming and gravitational redshift with the observation sliders."
+        },
+        "chess": {
+            "title": "Chess",
+            "desc": "An interactive chess game written in pure JavaScript, with computer play, two-player mode, difficulty levels, undo and board flipping."
+        },
+        "reversi": {
+            "title": "Reversi",
+            "desc": "Reversi (Othello) on an 8×8 board with two-player and computer matches, three difficulty levels, legal-move hints and undo, controlled by mouse, touch or keyboard."
+        },
+        "gomoku": {
+            "title": "Gomoku",
+            "desc": "Gomoku on a 15×15 board. Win with five stones in a row horizontally, vertically or diagonally, with two-player and computer matches, undo and mouse, touch and keyboard controls."
+        },
+        "three_kingdoms": {
+            "title": "Romance of the Three Kingdoms: Unification",
+            "desc": "A turn-based strategy simulation in the style of Romance of the Three Kingdoms V. Fight diplomacy and battles between factions over 30 cities to unify the realm, running straight in your browser with no install."
+        }
+    },
+    "repos": {
+        "uviewer": {
+            "title": "Uviewer",
+            "desc": "A powerful desktop viewer for images and text."
+        },
+        "uviewer_android": {
+            "title": "Uviewer Android",
+            "desc": "The mobile version of Uviewer, bringing a viewer experience optimized for Android."
+        },
+        "txtaieditor": {
+            "title": "TxtAIEditor",
+            "desc": "A premium desktop text editor with integrated AI agents, built on a hybrid WinUI 3 and WebView2 core."
+        },
+        "symvacas": {
+            "title": "SymvaCAS",
+            "desc": "SymvaCAS is an all-in-one scientific calculator, computer algebra system (CAS), graphing tool and advanced statistics platform for Android and the web."
+        },
+        "aimediaworker": {
+            "title": "AIMediaWorker",
+            "desc": "An AI media player for Windows built on WinUI 3 and libmpv. It generates offline real-time subtitles with Qwen3-ASR, streams subtitle translation and summaries through LLM and the Gemini API, and supports RTX Video Super Resolution plus live camera and microphone subtitles."
+        },
+        "archiverclick": {
+            "title": "ArchiveRclick",
+            "desc": "A portable Windows x64 archive manager with a Slint GUI. Bundled 7-Zip and libarchive cover ZIP, 7z, RAR, TAR, ISO and more, with extraction, archive creation, encryption and Explorer context-menu integration."
+        },
+        "novelgen": {
+            "title": "NovelGen AI",
+            "desc": "A high-performance novel generation tool powered by LLMs."
+        },
+        "ocr_translator": {
+            "title": "OCR Translator",
+            "desc": "A VLM-based real-time screen OCR and intelligent translation tool that also offers screen capture, recording and window magnification."
+        },
+        "ocr_rs": {
+            "title": "ocr-rs",
+            "desc": "A local Windows OCR app built with Rust and GPUI. Using PaddleOCR-VL and PP-OCRv6 it recognizes Korean and Japanese vertical text, formulas, tables and charts, exports to Markdown, HTML and searchable PDF, and ships a GUI, CLI and MCP server."
+        },
+        "rseeklite": {
+            "title": "RSeekLite",
+            "desc": "An ultra-light Windows file search tool built with Rust and Slint. It indexes file names and paths, searches document contents (HWP, Office, PDF and more), and supports regex and boolean queries, Explorer integration, a CLI and an MCP server."
+        },
+        "rdocs2md": {
+            "title": "rdocs2md",
+            "desc": "A lightweight offline document conversion CLI written in Rust. It converts 14 formats including PDF, HWP/HWPX, Office, OpenDocument, RTF and EPUB into Markdown, HTML and JSON, and ships both an MCP server and a CLI."
+        },
+        "ai_translator": {
+            "title": "AI Translator",
+            "desc": "A high-performance desktop translation and summarization tool based on Tauri, Rust and React, supporting OpenAI-compatible APIs and Gemini."
+        },
+        "wintarotai": {
+            "title": "WintarotAI",
+            "desc": "A premium AI desktop tarot reading application built with Tauri, Rust and TypeScript, offering various spread layouts and LLM-powered real-time in-depth readings."
+        },
+        "pdf_simple_editor": {
+            "title": "PDF Simple Editor",
+            "desc": "A light yet powerful PDF editor built on WinUI 3 (.NET 10). Powered by the iText 9 engine, it supports text editing, page management, annotations and signatures."
+        },
+        "three_kingdoms": {
+            "title": "Romance of the Three Kingdoms: Unification",
+            "desc": "A turn-based strategy simulation in the style of Romance of the Three Kingdoms V. Aim to unify the realm through diplomacy and grid-based tactical battles over 30 cities, running in the browser with no install."
+        },
+        "rmbg": {
+            "title": "Image Background Removal Tool",
+            "desc": "A high-performance local image background removal tool using a Slint GUI. It supports a range of ONNX models and provides fast hardware acceleration."
+        },
+        "rust_bmp": {
+            "title": "Alpha PNG to 32-bit BMP Converter",
+            "desc": "A tool that converts background-removed PNGs into alpha-channel BMPs for custom officers in the Romance of the Three Kingdoms series."
+        },
+        "video_encoder": {
+            "title": "Video Encoder",
+            "desc": "A high-performance batch video encoding tool built with FFmpeg and a Slint GUI, featuring drag and drop and intuitive progress tracking."
+        },
+        "imageworker": {
+            "title": "ImageWorker",
+            "desc": "An image and video generation app for Windows built with Rust and GPUI. Based on stable-diffusion.cpp and GGML CUDA inference it supports SDXL, FLUX, Qwen-Image, Z-Image, Wan 2.2 and many other models along with LoRA, inpainting, region editing, upscaling and Hires fix, and bundles a CLI, batch mode and MCP server."
+        },
+        "rust_upscaler": {
+            "title": "Rust Image Upscaler",
+            "desc": "A high-performance image upscaler built with Rust and a Slint UI on top of ONNX Runtime. Hardware acceleration works on many GPUs through DirectML, and an optional CUDA build enables the diffusion-based Kandinsky ImageSR 2.0 model."
+        },
+        "python_ppa": {
+            "title": "Pro Portfolio Analyzer",
+            "desc": "A sophisticated financial analysis tool for backtesting, optimization and comparing multiple portfolios."
+        },
+        "python_upscaler": {
+            "title": "Python AI Image Upscaler",
+            "desc": "A tool supporting the latest AI models such as ESRGAN and HAT, making it easy to upscale images to high resolution through desktop and web interfaces."
+        },
+        "python_onnx": {
+            "title": "AI Upscale Model ONNX Converter",
+            "desc": "A professional toolkit that converts and optimizes PyTorch-based image upscaling models into the ONNX format."
+        },
+        "llm_translator": {
+            "title": "LLM Translator",
+            "desc": "An intelligent Python translation utility powered by LLM AI."
+        },
+        "python_novel": {
+            "title": "AI Novel Generator",
+            "desc": "An intelligent tool that automatically generates high-quality novels chapter by chapter using LLMs and Gradio."
+        },
+        "encoding_converter": {
+            "title": "Encoding Converter",
+            "desc": "A utility that detects the encoding of various text files and converts them to UTF-8."
+        },
+        "jasofixer": {
+            "title": "JasoFixer",
+            "desc": "A utility that fixes Korean file names whose jamo get separated when files are moved from Mac to Windows."
+        },
+        "gputray": {
+            "title": "GPUtray",
+            "desc": "A lightweight tool that monitors GPU and CPU status in real time from the system tray, showing utilization, temperature and memory usage as intuitive graphs."
+        }
+    },
+    "light": {
+        "title": "kirinonakar’s Workshop (Light Theme)",
+        "description": "kirinonakar’s warm and comfortable workspace."
+    },
+    "alt": {
+        "meta": {
+            "title": "kirinonakar — Portfolio",
+            "description": "Portfolio of kirinonakar, a developer building desktop, Android, web and AI tools with C#, Kotlin, Rust and Python. Project screenshots and repository archive.",
+            "og_title": "kirinonakar’s Workshop",
+            "og_description": "Spot a problem and build it yourself. Projects, screenshots and a repository archive.",
+            "ld_description": "A developer building desktop, Android, web and AI tools"
+        },
+        "nav": {
+            "about": "About",
+            "flagship": "Flagship",
+            "gallery": "Screenshots",
+            "apps": "Web Apps",
+            "repos": "Repositories",
+            "contact": "Contact"
+        },
+        "hero": {
+            "line1": "Spot a problem,",
+            "line2": "build it yourself.",
+            "lede": "C#, Kotlin, Rust, Python — from desktop to Android, the web and AI pipelines. Pick the tool that fits the problem and carry ideas all the way to finished products.",
+            "cta_projects": "See flagship projects",
+            "cta_repos": "Repository archive",
+            "metric_repos": "public repositories",
+            "metric_stars": "GitHub stars",
+            "metric_langs": "languages",
+            "metric_platforms": "platforms"
+        },
+        "id": {
+            "label": "Profile summary",
+            "avatar_alt": "kirinonakar profile icon",
+            "status": "OPEN TO BUILD",
+            "bio": "From rendering engines and file processing to on-device inference — a developer who designs and implements what is needed instead of staying in one lane.",
+            "main_label": "Main",
+            "interest_label": "Focus",
+            "interest": "AI Agent · ONNX · Viewers",
+            "site_label": "Site",
+            "link_classic": "Classic",
+            "link_light": "Light"
+        },
+        "about": {
+            "title": "How I build",
+            "sub": "I look at the problem before the tech stack — and take responsibility for the finish.",
+            "p1_title": "Build what is missing",
+            "p1_desc": "Complex rendering, file processing, AI inference. I pick whichever language and platform fits best.",
+            "p2_title": "Ship it fully",
+            "p2_desc": "I don’t stop at prototypes. Pagination, caching and virtualization are polished until it is a product you can actually use.",
+            "p3_title": "Share it openly",
+            "p3_desc": "Every project and screenshot stays in a public repository. Docs and results are the work method."
+        },
+        "flagship": {
+            "title": "Flagship projects",
+            "sub": "Four products that took most of my time. The images are real screenshots from each repository.",
+            "app_label": "App icon",
+            "shot_link": "Original screenshot",
+            "web_link": "Run on the web",
+            "items": {
+                "uviewer": {
+                    "desc": "Images, PDF, EPUB and text (novels) in one app — a desktop viewer with a custom pagination and scroll engine on a Win2D canvas.",
+                    "pills": [
+                        "Win2D",
+                        "PDF Rendering",
+                        "Aozora Format",
+                        "Virtualization",
+                        "Semaphore Preload"
+                    ],
+                    "points": [
+                        "Virtualization keeps large texts scrolling without stutter",
+                        "DirectWrite-based Aozora horizontal and vertical text rendering",
+                        "Optimized image caching and fast page navigation"
+                    ]
+                },
+                "txtaieditor": {
+                    "desc": "A premium text editor with AI agents built into a hybrid WinUI 3 + WebView2 core. Edits 200MB+ log files smoothly.",
+                    "pills": [
+                        "WinUI 3",
+                        "WebView2",
+                        "AI Agent",
+                        "Virtual Scroll",
+                        "MCP"
+                    ],
+                    "points": [
+                        "Virtual scrolling renders 200MB+ files at high speed",
+                        "Multiple providers such as Gemini and OpenAI with secure credential handling",
+                        "Markdown, HTML and LaTeX preview with integrated terminal and Git panels"
+                    ]
+                },
+                "uviewer_android": {
+                    "desc": "The Android version of Uviewer. An EPUB/novel e-reader built with WebView and JavaScript injection, with a pagination engine written on top of CSS multi-column.",
+                    "pills": [
+                        "Jetpack Compose",
+                        "WebView",
+                        "JS Pagination",
+                        "CSS Vertical Text",
+                        "RAR5"
+                    ],
+                    "points": [
+                        "Precise visual line-by-line pagination based on Range.getClientRects()",
+                        "Vertical mode scroll delta formula and masking correction",
+                        "RAR5 archive extraction via sevenzipjbinding"
+                    ]
+                },
+                "symvacas": {
+                    "desc": "An all-in-one scientific calculator, computer algebra system (CAS), graphing tool and advanced statistics platform across Android and the web.",
+                    "pills": [
+                        "SymPy",
+                        "Chaquopy",
+                        "LaTeX Input",
+                        "WebAssembly",
+                        "Compose"
+                    ],
+                    "points": [
+                        "Bundled SymPy engine for offline symbolic computation",
+                        "Workspaces for derivatives, integrals, limits, matrices, ODEs and Laplace transforms",
+                        "3D surfaces and differential equation graphs plus Python, statistics and currency workspaces"
+                    ]
+                }
+            }
+        },
+        "media": {
+            "shot_alt": "screenshot",
+            "icon_alt": "app icon"
+        },
+        "gallery": {
+            "title": "Screenshots & app icons",
+            "sub": "Real images included in the repositories. Click to open them at full size.",
+            "open": "Original"
+        },
+        "apps": {
+            "title": "Try them right now",
+            "sub": "Dashboards, simulators and games linked from this site.",
+            "investment_dashboard": {
+                "title": "Investment Research Dashboard",
+                "desc": "A research hub for global economic indicators, portfolio backtests and major company analysis in one place."
+            },
+            "economic_dashboard": {
+                "title": "Global Economic Dashboard",
+                "desc": "Global economic indicators and stock market data visualized with Recharts and TailwindCSS."
+            },
+            "portfolio_backtester": {
+                "title": "Pro Portfolio Backtester",
+                "desc": "Return simulation and portfolio analysis across stocks, bonds and other assets."
+            },
+            "fire_simulator": {
+                "title": "FIRE Simulator",
+                "desc": "Simulate early retirement finances from asset accumulation and withdrawal rates."
+            },
+            "symvacas": {
+                "title": "SymvaCAS Web",
+                "desc": "A CAS, graphing and statistics workspace that runs right in the browser."
+            },
+            "solar_system": {
+                "title": "Solar System Simulator",
+                "desc": "An interactive 3D solar system with adjustable orbits, rotation and time scale."
+            },
+            "gargantua": {
+                "title": "Gargantua Black Hole Simulator",
+                "desc": "Real-time Schwarzschild black hole ray tracing: gravitational lensing, accretion disk and Doppler beaming."
+            },
+            "chess": {
+                "title": "Chess",
+                "desc": "Pure JavaScript chess with computer play, two-player mode, difficulty levels and undo."
+            },
+            "reversi": {
+                "title": "Reversi",
+                "desc": "8×8 Reversi (Othello) with computer play, three difficulty levels, move hints and undo."
+            },
+            "gomoku": {
+                "title": "Gomoku",
+                "desc": "15×15 Gomoku: five in a row, computer play, undo and canvas rendering."
+            },
+            "three_kingdoms": {
+                "title": "Romance of the Three Kingdoms: Unification",
+                "desc": "Turn-based strategy in the style of Romance of the Three Kingdoms V. Unify the realm through diplomacy and battles over 30 cities."
+            },
+            "invest_archive": {
+                "title": "Investment Research Archive",
+                "desc": "Indicator-by-indicator analysis reports and research tools such as a US inheritance tax calculator."
+            }
+        },
+        "repos": {
+            "title": "Repository archive",
+            "sub": "Public repositories grouped by field. Card previews are real screenshots from each repo.",
+            "filter_label": "Repository category filter",
+            "chip_all": "All",
+            "note": "// {count} repositories shown · click a card to open GitHub or a live demo",
+            "noscript": "The repository list is rendered with JavaScript.",
+            "noscript_link": "Browse everything on GitHub",
+            "badge_shot": "Screenshot",
+            "badge_repo": "Repository",
+            "open_web": "Open on the web",
+            "cat_viewer": "Viewer · Editor",
+            "cat_ai": "AI · Media",
+            "cat_vision": "Image · Vision",
+            "cat_calc": "Calc · Finance",
+            "cat_game": "Game · Simulation",
+            "cat_system": "System Utilities"
+        },
+        "contact": {
+            "title": "Let’s build something",
+            "sub": "Project collaborations, technical discussions or just a hello are all welcome.",
+            "cta_github": "GitHub profile",
+            "cta_repos": "Browse projects"
+        },
+        "footer": {
+            "classic": "Classic",
+            "light": "Light",
+            "top": "Back to top"
+        }
+    }
+}
